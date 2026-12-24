@@ -15,7 +15,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "pytest-xdist>=3.9.0",
+]
 
 [tool.uv]
 package = false
@@ -25,5 +29,5 @@ link-mode = "copy"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
-addopts = "-m 'not live'"
+addopts = "-m 'not live' -n 3"
 markers = ["live: calls real services and needs API keys"]
