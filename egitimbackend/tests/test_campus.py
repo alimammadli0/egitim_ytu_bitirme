@@ -45,6 +45,28 @@ def test_passages_are_small_complete_and_name_their_university(campus):
     assert any("DAVUTPAŞA" in p.text and "Esenler" in p.text for p in passages)
 
 
+async def test_interrupted_build_continues_where_it_stopped(campus, monkeypatch):
+    embed, sent = llm.embed, []
+
+    async def limited(texts, task="RETRIEVAL_DOCUMENT"):
+        if len(sent) == 2:
+            raise RuntimeError("quota")
+        sent.append(texts)
+        return await embed(texts)
+
+    monkeypatch.setattr(index, "BATCH_CHARACTERS", 1)  # one passage per batch
+    monkeypatch.setattr(llm, "embed", limited)
+    with pytest.raises(RuntimeError):
+        await index.build()
+    monkeypatch.setattr(llm, "embed", embed)
+    left = []
+    monkeypatch.setattr(llm, "embed", lambda texts, **k: left.append(texts) or embed(texts, **k))
+    assert await index.build() == 5
+    assert len(left) == 3 and not {t for b in left for t in b} & {t for b in sent for t in b}
+    found = await index.search("havuz", k=1)
+    assert found[0].university == "ANKARA ÜNİVERSİTESİ"  # vectors still belong to their own passages
+
+
 async def test_named_university_returns_only_its_passages(campus):
     await index.build()
     found = await index.search("yurtlar", universities=["YILDIZ TEKNİK ÜNİVERSİTESİ"])

@@ -20,6 +20,7 @@ from app.universities import match
 
 SOURCES: Path = ROOT / "sources"
 DORMS_PER_PASSAGE = 10
+BATCH_CHARACTERS = 20_000
 
 
 @dataclass(frozen=True)
@@ -52,23 +53,44 @@ def make_passages() -> list[Passage]:
     return passages
 
 
+def _batches(texts: list[str]) -> Iterable[list[str]]:
+    batch: list[str] = []
+    for text in texts:
+        if batch and sum(map(len, batch)) + len(text) > BATCH_CHARACTERS:
+            yield batch
+            batch = []
+        batch.append(text)
+    if batch:
+        yield batch
+
+
+async def _embed_patiently(texts: list[str]) -> np.ndarray:
+    for attempt in range(6):
+        try:
+            return await llm.embed(texts)
+        except ClientError as error:  # the free tier allows 30,000 tokens per minute
+            if error.code != 429 or attempt == 5:
+                raise
+            await asyncio.sleep(20)
+    raise AssertionError("unreachable")
+
+
 async def build() -> int:
+    """Finished batches are kept in a side file, so an interrupted build continues where it stopped."""
     passages = make_passages()
-    vectors = []
-    for start in range(0, len(passages), 50):
-        texts = [p.text for p in passages[start:start + 50]]
-        for attempt in range(5):
-            try:
-                vectors.append(await llm.embed(texts))
-                break
-            except ClientError as error:  # the free tier allows only so many texts per minute
-                if error.code != 429 or attempt == 4:
-                    raise
-                print("Waiting for the Gemini quota...", flush=True)
-                await asyncio.sleep(60)
     settings.data_dir.mkdir(exist_ok=True)
-    np.savez_compressed(settings.data_dir / "campus.npz", vectors=np.vstack(vectors),
+    partial = settings.data_dir / "campus.partial.npz"
+    done: dict[str, np.ndarray] = {}
+    if partial.exists():
+        with np.load(partial) as data:
+            done = dict(zip(data["texts"].tolist(), data["vectors"], strict=True))
+    for batch in _batches([t for t in dict.fromkeys(p.text for p in passages) if t not in done]):
+        done |= zip(batch, await _embed_patiently(batch), strict=True)
+        np.savez(partial, texts=np.array(list(done)), vectors=np.vstack(list(done.values())))
+        print(f"{len(done)}/{len(passages)}", flush=True)
+    np.savez_compressed(settings.data_dir / "campus.npz", vectors=np.vstack([done[p.text] for p in passages]),
                         passages=json.dumps([asdict(p) for p in passages], ensure_ascii=False))
+    partial.unlink(missing_ok=True)
     clear_cache()
     return len(passages)
 
