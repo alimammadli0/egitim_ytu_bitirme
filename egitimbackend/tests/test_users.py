@@ -86,6 +86,13 @@ def test_rename_delete_and_order(client):
     assert client.get(f"/api/sessions/{first}/pairs").status_code == 404
 
 
+def test_messages_keep_the_order_in_which_they_were_sent(client):
+    sid = client.post("/api/sessions", json={"title": "x"}).json()["id"]
+    for text, index in (("ilk", 4), ("ikinci", 0), ("son", 0)):  # the site counts again after a reload
+        client.post(f"/api/sessions/{sid}/pairs", json={"question": text, "pair_index": index})
+    assert [p["question"] for p in client.get(f"/api/sessions/{sid}/pairs").json()] == ["ilk", "ikinci", "son"]
+
+
 def test_preferences_and_recommendations(client):
     prefs, rows = {"university_type": "Devlet", "score_type_rankings": {"SAY": 5000}}, [{"university": "İTÜ"}]
     assert client.get("/api/preferences").json() is None and client.get("/api/recommendations").json() == []

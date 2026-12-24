@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { ChatDatabase } from '../utils/supabase';
+import { ChatDatabase } from '../utils/chatDatabase';
 import { ChatExporter } from '../utils/export';
 import {
   DndContext,
@@ -23,7 +23,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
-import { type Recommendation } from '../utils/supabase';
+import { type Recommendation } from '../utils/chatDatabase';
 
 interface RecommendationsPanelProps {
   isOpen: boolean;

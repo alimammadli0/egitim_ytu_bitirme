@@ -208,7 +208,7 @@ function pickTwoFields(s: string): [string|null,string|null] {
 function parseRank(s: string): number | null {
   const m = s.match(DETECT_RANK);
   if (!m) return null;
-  let num = m[1].replace(/\./g, "");
+  const num = m[1].replace(/\./g, "");
   const n = parseInt(num, 10);
   return isNaN(n) ? null : n;
 }

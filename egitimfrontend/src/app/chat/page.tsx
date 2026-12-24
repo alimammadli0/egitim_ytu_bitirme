@@ -14,7 +14,7 @@ import DepartmentDropdown from '../components/DepartmentDropdown';
 import CityDropdown from '../components/CityDropdown';
 import { useTheme } from '../hooks/useTheme';
 import { useAuth } from '../hooks/useAuth';
-import { ChatDatabase, type Recommendation } from '../utils/supabase';
+import { ChatDatabase, type Recommendation } from '../utils/chatDatabase';
 
 // Types for the UI choice system (different from API ChatMode)
 type UIChatMode = 'choice' | 'regular' | 'preference';
@@ -103,6 +103,8 @@ interface AddDepartmentData {
   max_ranking: number;
 }
 
+const DEFAULT_TITLE = 'Yeni Sohbet';
+
 export default function ChatPage() {
   const router = useRouter();
   const { user, signOut } = useAuth();
@@ -148,7 +150,7 @@ export default function ChatPage() {
   const [hasExistingPreferences, setHasExistingPreferences] = useState<boolean | null>(null);
   const [hasExistingRecommendations, setHasExistingRecommendations] = useState<boolean | null>(null);
   
-  // API mode state for determining which choice to send to RunPod
+  // API mode state for determining which mode to send to the backend
   const [currentApiMode, setCurrentApiMode] = useState<ChatMode>('normal_chat');
   
   // Tool button state for the main modes
@@ -353,7 +355,7 @@ export default function ChatPage() {
       }
 
       if (allRecommendations.length > 0) {
-        // Save recommendations to Supabase
+        // Save recommendations to the server
         const { success: recSuccess, error: recError } = await chatDatabase.saveUserRecommendations(allRecommendations);
         
         if (recSuccess) {
@@ -476,7 +478,7 @@ export default function ChatPage() {
       setIsTyping(true);
       
       try {
-        // Call RunPod API with choice 1 to create recommendation list
+        // Call the backend to create recommendation list
         const { aiMessage, error } = await chatService.sendMessage(
           currentSessionId,
           "Tercih listesi oluştur", // This will be sent as query with choice "1"
@@ -555,8 +557,6 @@ export default function ChatPage() {
 
   const [showWelcome, setShowWelcome] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
-  const [remainingMessages, setRemainingMessages] = useState<number | null>(null);
-  const [isLoadingMessageCount, setIsLoadingMessageCount] = useState(true);
   const { isDarkTheme, toggleTheme } = useTheme();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -713,7 +713,7 @@ export default function ChatPage() {
   }, [chatService, checkUserStatus, getUserFirstName]);
 
   // Functions that depend on loadSession
-  const loadSessionsFromSupabase = useCallback(async (existingSessions?: SessionWithMessages[]) => {
+  const loadSessionsFromServer = useCallback(async (existingSessions?: SessionWithMessages[]) => {
     try {
       const sessionsData = existingSessions || (await chatService.loadUserSessions()).sessions;
       
@@ -742,13 +742,13 @@ export default function ChatPage() {
         setIsInitialized(true);
       }
     } catch (error) {
-      console.error('Error loading sessions from Supabase:', error);
+      console.error('Error loading sessions from the server:', error);
     }
   }, [chatService, currentSessionId, isInitialized, loadSession]);
 
   const createNewSessionWithWelcome = useCallback(async () => {
     try {
-      const { session, error } = await chatService.createNewSession('Yeni Sohbet');
+      const { session, error } = await chatService.createNewSession(DEFAULT_TITLE);
       
       if (error || !session) {
         console.error('Error creating new session:', error);
@@ -801,23 +801,23 @@ export default function ChatPage() {
     }
   }, [chatService, checkUserStatus, getUserFirstName]);
 
-  // Functions that depend on loadSessionsFromSupabase and createNewSessionWithWelcome
+  // Functions that depend on loadSessionsFromServer and createNewSessionWithWelcome
   const initializeChatData = useCallback(async () => {
     try {
       // Always check user status first, regardless of whether we have existing sessions
       await checkUserStatus();
       
-      // First try to load sessions from Supabase
-      const { sessions: supabaseSessions, error } = await chatService.loadUserSessions();
+      // First try to load sessions from the server
+      const { sessions: savedSessions, error } = await chatService.loadUserSessions();
       
       if (error) {
-        console.error('Error loading sessions from Supabase:', error);
+        console.error('Error loading sessions from the server:', error);
         setMigrationStatus('error');
         return;
       }
 
-      // If no sessions in Supabase, check if we have local data to migrate
-      if (supabaseSessions.length === 0) {
+      // If no sessions on the server, check if we have local data to migrate
+      if (savedSessions.length === 0) {
         const localSessions = localStorage.getItem('chatSessions');
         const localSessionData = localStorage.getItem('sessionData');
         
@@ -831,16 +831,16 @@ export default function ChatPage() {
             setMigrationStatus('error');
             return;
           } else {
-            // Reload sessions from Supabase
-            await loadSessionsFromSupabase();
+            // Reload sessions from the server
+            await loadSessionsFromServer();
           }
         } else {
           // No local data, create first session with welcome message
           await createNewSessionWithWelcome();
         }
       } else {
-        // Load sessions from Supabase
-        loadSessionsFromSupabase(supabaseSessions);
+        // Load sessions from the server
+        loadSessionsFromServer(savedSessions);
       }
       
       setMigrationStatus('complete');
@@ -849,7 +849,7 @@ export default function ChatPage() {
       console.error('Error initializing chat data:', error);
       setMigrationStatus('error');
     }
-  }, [chatService, createNewSessionWithWelcome, loadSessionsFromSupabase, checkUserStatus]);
+  }, [chatService, createNewSessionWithWelcome, loadSessionsFromServer, checkUserStatus]);
 
   const deleteSession = async (sessionId: string) => {
     try {
@@ -1531,7 +1531,7 @@ export default function ChatPage() {
       // Prepare data for API
       const queryData = JSON.stringify(formData);
 
-      // Call RunPod API with choice 2
+      // Call the backend
       const { aiMessage, error } = await chatService.sendMessage(
         currentSessionId,
         queryData, // Send the form data as JSON string
@@ -1553,11 +1553,11 @@ export default function ChatPage() {
       } else if (aiMessage) {
         
         try {
-          // Parse the JSON response from RunPod
+          // Parse the JSON response from the backend
           const responseJson = JSON.parse(aiMessage.text);
           
           if (Array.isArray(responseJson) && responseJson.length > 0) {
-            // Transform RunPod format to our Recommendation interface
+            // Transform the Turkish field names to our Recommendation interface
             const newRecommendations = responseJson.map((item: APIRecommendation, index: number) => ({
               id: Date.now() + index, // Generate unique numeric ID
               city: item["İl"] || '',
@@ -1603,7 +1603,7 @@ export default function ChatPage() {
             const normalizedNewRecs = newRecommendations.map(normalizeRecommendation);
             const combinedRecommendations = [...existingRecs, ...normalizedNewRecs];
 
-            // Save combined list to Supabase
+            // Save combined list to the server
             const { success: recSuccess, error: recError } = await chatDatabase.saveUserRecommendations(combinedRecommendations);
             
             if (recSuccess) {
@@ -1884,7 +1884,7 @@ export default function ChatPage() {
     setPreferenceData(newPreferenceData);
 
     if (nextStep === 'complete') {
-      // Show completion message and send to RunPod
+      // Show completion message and send to the backend
       await completePreferenceCollection(newPreferenceData);
     } else if (nextStep) {
       setPreferenceStep(nextStep);
@@ -1970,7 +1970,7 @@ export default function ChatPage() {
         };
         setMessages(prev => [...prev, processingMessage]);
 
-        // Set API mode to create_list and call RunPod API to generate recommendations
+        // Set API mode to create_list and call the backend to generate recommendations
         setCurrentApiMode('create_list');
         setTypingMessage("AI tercih listesi oluşturuyor");
         setIsTyping(true);
@@ -1978,7 +1978,7 @@ export default function ChatPage() {
         try {
           
           if (!sessionIdToUse) {
-            console.error('No current session ID available for RunPod API call');
+            console.error('No current session ID available for the backend call');
             const errorMessage: Message = {
               id: `session-error-${Date.now()}`,
               text: "Oturum hatası: Tercih listesi oluşturulamadı. Lütfen sayfayı yenileyin ve tekrar deneyin.",
@@ -1990,7 +1990,7 @@ export default function ChatPage() {
             return;
           }
           
-          // Call RunPod API with choice 1 to create recommendation list from preferences
+          // Call the backend to create recommendation list from preferences
           const { aiMessage, error } = await chatService.sendMessage(
             sessionIdToUse,
             "Tercih listesi oluştur", // This will be sent as query with choice "1"
@@ -2186,33 +2186,7 @@ export default function ChatPage() {
   }, [currentSessionId, updateCurrentSession]);
 
   useEffect(() => {
-    const loadMessageCount = async () => {
-      if (!user) {
-        setIsLoadingMessageCount(false);
-        return;
-      }
-
-      try {
-        const { tokenCount, error } = await chatDatabase.getUserTokenCount();
-        if (error) {
-          console.error('Error loading token count:', error);
-          setRemainingMessages(0);
-        } else {
-          setRemainingMessages(tokenCount || 0);
-        }
-      } catch (error) {
-        console.error('Error loading token count:', error);
-        setRemainingMessages(0);
-      } finally {
-        setIsLoadingMessageCount(false);
-      }
-    };
-
-    loadMessageCount();
-  }, [user, chatDatabase]);
-
-  useEffect(() => {
-    // Hide welcome screen when Supabase and chat initialization is complete
+    // Hide welcome screen when account and chat initialization is complete
     if (user && migrationStatus === 'complete' && isInitialized) {
       setShowWelcome(false);
     }
@@ -2241,18 +2215,6 @@ export default function ChatPage() {
       return;
     }
 
-    // Check if user has remaining messages
-    if (remainingMessages === null || remainingMessages <= 0) {
-      const errorMessage: Message = {
-        id: `no-messages-${Date.now()}`,
-        text: "Token krediniz tükendi! Yeni token paketi satın almak için planınızı yükseltin.",
-        isUser: false,
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, errorMessage]);
-      return;
-    }
-
     const currentInput = inputText.trim();
     const userMessageTime = new Date();
     
@@ -2264,7 +2226,7 @@ export default function ChatPage() {
       timestamp: userMessageTime
     };
 
-          // Update UI immediately (don't decrease token count yet)
+    // Update UI immediately
     setMessages(prev => [...prev, userMessage]);
     setUserMessageCount(prev => prev + 1);
     setInputText('');
@@ -2272,17 +2234,7 @@ export default function ChatPage() {
     setIsTyping(true);
 
     try {
-      // Send message and get AI response first
-      // Use text conversion for chat modes, regular sendMessage for data processing modes
-      const useChatTextConversion = currentApiMode === 'normal_chat' || currentApiMode === 'chat_about_list';
-      const {aiMessage, error, qaPairId } = useChatTextConversion 
-        ? await chatService.sendMessageWithTextConversion(
-            currentSessionId,
-            currentInput,
-            [...messages, userMessage], // Include the user message we just added
-            currentApiMode // Pass the current API mode
-          )
-        : await chatService.sendMessage(
+      const { aiMessage, error, qaPairId } = await chatService.sendMessage(
         currentSessionId,
         currentInput,
         [...messages, userMessage], // Include the user message we just added
@@ -2292,7 +2244,7 @@ export default function ChatPage() {
       if (error) {
         console.error('Error sending message:', error);
         
-        const errorText = "Şu anda bağlantı sorunları yaşıyorum. Token krediniz düşürülmedi. Lütfen kısa süre sonra tekrar deneyin.";
+        const errorText = "Şu anda bağlantı sorunları yaşıyorum. Lütfen kısa süre sonra tekrar deneyin.";
         
         // Save error message to database for diagnosis if we have a qaPairId
         if (qaPairId) {
@@ -2310,38 +2262,18 @@ export default function ChatPage() {
         return;
       }
 
-      // Only decrease token count after successful AI response
       if (aiMessage) {
-        const { success: decreaseSuccess, remainingCount, error: decreaseError } = await chatDatabase.decreaseTokenCount();
-        
-        if (!decreaseSuccess || decreaseError) {
-          console.error('Error decreasing token count after successful AI response:', decreaseError);
-          // Continue to show AI response but warn user about credit issue
-          const warningMessage: Message = {
-            id: `warning-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-            text: "⚠️ AI yanıtı başarılı fakat token kredisi güncellenemedi. Lütfen destek ile iletişime geçin.",
-            isUser: false,
-            timestamp: new Date()
-          };
-          setMessages(prev => [...prev, aiMessage, warningMessage]);
-        } else {
-          // Update local token count and show AI response
-          setRemainingMessages(remainingCount);
-          setMessages(prev => [...prev, aiMessage]);
+        // Name the chat after its first question
+        if (sessions.find(s => s.id === currentSessionId)?.title === DEFAULT_TITLE) {
+          await chatService.updateSessionTitle(currentSessionId, generateChatTitleYKS(currentInput));
         }
-
-        // Test session name generation for the first message
-        // if (userMessageCount === 1) { // This will be the first message after incrementing
-        const generatedTitle = generateChatTitleYKS(currentInput);
-        console.log('🎯 Generated session name:', generatedTitle);
-        console.log('📝 Original message:', currentInput);
-        // }
+        setMessages(prev => [...prev, aiMessage]);
       }
 
     } catch (error) {
       console.error('Error sending message:', error);
       
-              const errorText = "Özür dilerim, bazı teknik zorluklar yaşıyorum. Token krediniz düşürülmedi. Lütfen bir dakika sonra tekrar deneyin.";
+              const errorText = "Özür dilerim, bazı teknik zorluklar yaşıyorum. Lütfen bir dakika sonra tekrar deneyin.";
       
       // Try to save this unexpected error as well by creating a new Q&A pair
       try {
@@ -2472,10 +2404,6 @@ export default function ChatPage() {
 
   const handleHome = async () => {
     router.push('/');
-  };
-
-  const handleChoosePlan = () => {
-    router.push('/choose-plan');
   };
 
   const handleLogout = async () => {
@@ -2830,20 +2758,6 @@ export default function ChatPage() {
               
               {/* Hamburger Menu - Right Corner */}
               <div className="flex items-center space-x-4">
-                {/* Token Count - Mobile and Desktop */}
-                <div className="text-center group cursor-pointer">
-                  <div className={`text-lg font-bold group-hover:scale-110 transition-transform ${
-                    remainingMessages === null || remainingMessages <= 0
-                      ? 'text-red-500'
-                      : remainingMessages <= 5
-                        ? 'text-orange-500'
-                        : themeStyles.headerText
-                  }`}>
-                    {isLoadingMessageCount ? '...' : remainingMessages || 0}
-                  </div>
-                  <div className={`text-xs ${themeStyles.headerSubText}`}>Token</div>
-                </div>
-                
                 {/* Hamburger Menu Button */}
                 <div className="fixed top-4 right-4 z-50 flex items-center space-x-3">
                   <button
@@ -2900,23 +2814,6 @@ export default function ChatPage() {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                             </svg>
                             <span className="font-medium">Ana Sayfa</span>
-                          </button>
-                          
-                          <button
-                            onClick={() => {
-                              handleChoosePlan();
-                              setIsHamburgerMenuOpen(false);
-                            }}
-                            className={`cursor-pointer w-full px-4 py-3 text-left flex items-center space-x-3 transition-colors ${
-                              isDarkTheme 
-                                ? 'hover:bg-gray-700/50 text-gray-300' 
-                                : 'hover:bg-gray-50 text-gray-700'
-                            }`}
-                          >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                            <span className="font-medium">Plan Seç</span>
                           </button>
                           
                           <button
@@ -3410,12 +3307,11 @@ export default function ChatPage() {
                       !inputText.trim() || 
                       inputText.trim().length === 0 || 
                       inputText.trim().length > 400 || 
-                      isTyping || 
-                      (chatMode === 'regular' && (remainingMessages === null || remainingMessages <= 0))
+                      isTyping
                     }
                     className={`
                       relative overflow-hidden p-4 rounded-2xl transition-all duration-300 flex items-center justify-center group
-                      ${(chatMode === 'regular' && inputText.trim() && inputText.trim().length > 0 && inputText.trim().length <= 400 && !isTyping && remainingMessages !== null && remainingMessages > 0)
+                      ${(chatMode === 'regular' && inputText.trim() && inputText.trim().length > 0 && inputText.trim().length <= 400 && !isTyping)
                         ? isDarkTheme 
                           ? 'bg-gradient-to-r from-purple-500 via-blue-500 to-cyan-500 text-white shadow-xl shadow-purple-500/25 hover:shadow-2xl hover:shadow-purple-500/40 hover:scale-105 active:scale-95 cursor-pointer'
                           : 'bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-600/50 hover:scale-105 active:scale-95 cursor-pointer'
@@ -3443,33 +3339,11 @@ export default function ChatPage() {
                           : 'Göndermek için Enter • Yeni satır için Shift + Enter'
                       }
                     </span>
-                    {chatMode === 'regular' && remainingMessages !== null && remainingMessages <= 0 && (
-                      <span className="text-red-500 font-medium">
-                        • Mesaj krediniz tükendi! 
-                        <button 
-                          onClick={() => router.push('/choose-plan')}
-                          className="cursor-pointer ml-1 underline hover:no-underline"
-                        >
-                          Plan Seç
-                        </button>
-                      </span>
-                    )}
                   </div>
                   <div className="flex items-center space-x-4">
                     <span className={inputText.length > 300 ? 'text-orange-400' : ''}>
                       {inputText.length}/400
                     </span>
-                    {chatMode === 'regular' && remainingMessages !== null && (
-                      <span className={`font-medium ${
-                        remainingMessages <= 0 
-                          ? 'text-red-500' 
-                          : remainingMessages <= 5 
-                            ? 'text-orange-500' 
-                            : 'text-green-500'
-                      }`}>
-                        {remainingMessages} mesaj kaldı
-                      </span>
-                    )}
                   </div>
                   </div>
                 </div>

@@ -4,52 +4,16 @@ import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
-import { createClient, ChatDatabase } from '../utils/supabase';
+import { ChatDatabase, type Recommendation, type UserPreferences } from '../utils/chatDatabase';
 import AuthGuard from '../components/AuthGuard';
 
-interface ProfileData {
-  id: string;
-  full_name: string | null;
-  avatar_url: string | null;
-  created_at: string;
-}
-
-interface UserPreferences {
-  score_type_rankings: Record<string, number>;
-  score_types?: string[];
-  score_type_departments?: Record<string, string[]>;
-  score_type_careers?: Record<string, string>;
-  university_type: string;
-  cities?: string[];
-  languages?: string[];
-  scholarship_types?: string[];
-}
-
-interface Recommendation {
-  id?: number;
-  university: string;
-  department: string;
-  faculty: string;
-  city: string;
-  ranking: number;
-  score_type: string;
-  min_score: string;
-  language: string;
-  scholarship_type: string;
-  university_type: string;
-  category: string;
-  custom_order?: number;
-}
-
 export default function ProfilePage() {
-  const { user, signOut } = useAuth();
+  const { user, signOut, updateProfile, isLoading } = useAuth();
+  const profile = user?.profile;
   const { isDarkTheme } = useTheme();
   const router = useRouter();
-  const supabase = createClient();
   const chatDatabase = useMemo(() => new ChatDatabase(), []);
 
-  const [profile, setProfile] = useState<ProfileData | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -64,67 +28,15 @@ export default function ProfilePage() {
   
   const [formData, setFormData] = useState({
     fullName: '',
-    currentPassword: '',
     newPassword: '',
     confirmPassword: ''
   });
 
   const [activeTab, setActiveTab] = useState<'general' | 'password' | 'data'>('general');
 
-  // Load profile data when component mounts
   useEffect(() => {
-    const loadProfile = async () => {
-      if (!user) {
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        setIsLoading(true);
-        const { data, error } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single();
-
-        if (error && error.code === 'PGRST116') {
-          // Profile doesn't exist, create a basic one
-          const { data: newProfile, error: insertError } = await supabase
-            .from('profiles')
-            .insert({
-              id: user.id,
-              full_name: user.email?.split('@')[0] || 'User',
-              avatar_url: null,
-              created_at: new Date().toISOString(),
-              message_count: 5
-            })
-            .select()
-            .single();
-
-          if (insertError) {
-            console.error('Error creating profile:', insertError);
-            setError('Profil oluşturulamadı');
-          } else {
-            setProfile(newProfile);
-            setFormData(prev => ({ ...prev, fullName: newProfile.full_name || '' }));
-          }
-        } else if (error) {
-          console.error('Error loading profile:', error);
-          setError('Profil yüklenemedi');
-        } else {
-          setProfile(data);
-          setFormData(prev => ({ ...prev, fullName: data.full_name || '' }));
-        }
-      } catch {
-        console.error('Error in loadProfile');
-        setError('Profil yüklenirken bir hata oluştu');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadProfile();
-  }, [user, supabase]);
+    if (profile) setFormData(prev => ({ ...prev, fullName: profile.full_name }));
+  }, [profile]);
 
   // Load user data (preferences and recommendations) when data tab is active
   useEffect(() => {
@@ -228,32 +140,17 @@ export default function ProfilePage() {
     setError('');
     setSuccess('');
 
-    try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .update({ full_name: formData.fullName.trim() })
-        .eq('id', user.id)
-        .select()
-        .single();
-
-      if (error) {
-        setError('Profil güncellenemedi. Lütfen daha sonra tekrar deneyin.');
-      } else {
-        setProfile(data);
-        setSuccess('Profil başarıyla güncellendi!');
-      }
-    } catch {
-      setError('Profil güncellenirken bir hata oluştu');
-    } finally {
-      setIsUpdating(false);
-    }
+    const { success, error } = await updateProfile({ full_name: formData.fullName.trim() });
+    if (success) setSuccess('Profil başarıyla güncellendi!');
+    else setError(error ?? 'Profil güncellenemedi.');
+    setIsUpdating(false);
   };
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (formData.newPassword.length < 6) {
-      setError('Yeni şifre en az 6 karakter olmalıdır');
+    if (formData.newPassword.length < 8) {
+      setError('Yeni şifre en az 8 karakter olmalıdır');
       return;
     }
 
@@ -266,27 +163,14 @@ export default function ProfilePage() {
     setError('');
     setSuccess('');
 
-    try {
-      const { error } = await supabase.auth.updateUser({
-        password: formData.newPassword
-      });
-
-      if (error) {
-        setError('Şifre değiştirilemedi. Lütfen daha sonra tekrar deneyin.');
-      } else {
-        setSuccess('Şifre başarıyla değiştirildi!');
-        setFormData(prev => ({ 
-          ...prev, 
-          currentPassword: '', 
-          newPassword: '', 
-          confirmPassword: '' 
-        }));
-      }
-    } catch {
-      setError('Şifre değiştirilirken bir hata oluştu');
-    } finally {
-      setIsUpdating(false);
+    const { success, error } = await updateProfile({ password: formData.newPassword });
+    if (success) {
+      setSuccess('Şifre başarıyla değiştirildi!');
+      setFormData(prev => ({ ...prev, newPassword: '', confirmPassword: '' }));
+    } else {
+      setError(error ?? 'Şifre değiştirilemedi.');
     }
+    setIsUpdating(false);
   };
 
   const handleSignOut = async () => {

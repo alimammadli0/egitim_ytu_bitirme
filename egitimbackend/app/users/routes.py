@@ -169,7 +169,7 @@ def owned_session(db: Connection, session_id: str, user: User) -> dict:
 
 def session_pairs(db: Connection, session_id: str) -> list[dict]:
     return [_pair(r) for r in db.execute(
-        "select * from pairs where session_id = ? order by pair_index, question_timestamp", [session_id])]
+        "select * from pairs where session_id = ? order by question_timestamp", [session_id])]
 
 
 @routes.get("/sessions")

@@ -141,23 +141,3 @@ export function convertAddDepartmentToQAText(addDepartmentData: AddDepartmentDat
   
   return { question, answer };
 }
-
-/**
- * Convert chat interaction to QA text (for normal chat and list chat)
- */
-export function convertChatToQAText(userInput: string, aiResponse: string): {
-  question: string;
-  answer: string;
-} {
-  // For chat interactions, we save the text as-is but clean it up
-  const question = userInput.trim();
-  // For AI response, we clean up any markdown formatting for storage
-  const answer = aiResponse
-    .replace(/\*\*(.*?)\*\*/g, '$1') // Remove bold formatting
-    .replace(/\*(.*?)\*/g, '$1') // Remove italic formatting
-    .replace(/```[\s\S]*?```/g, '[Kod bloğu]') // Replace code blocks
-    .replace(/#{1,6}\s/g, '') // Remove heading markers
-    .trim();
-  
-  return { question, answer };
-}

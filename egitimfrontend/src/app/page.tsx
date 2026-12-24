@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -9,37 +8,8 @@ import { useAuth } from './hooks/useAuth';
 
 export default function LandingPage() {
   const { isDarkTheme, toggleTheme } = useTheme();
-  const { user, signOut, isLoading, refreshSession } = useAuth();
+  const { user, signOut } = useAuth();
   const router = useRouter();
-
-  // Debug user state
-  useEffect(() => {
-  }, [user, isLoading]);
-
-  // Check for session sync issues on mount
-  useEffect(() => {
-    const checkSessionSync = async () => {
-      // Only check for session sync after initial loading is complete
-      if (isLoading) {
-        return;
-      }
-      
-      // Check if there might be a token in cookies but auth state is not synced
-      const hasAuthCookie = document.cookie.includes('supabase-auth-token') || 
-                           document.cookie.includes('sb-') || 
-                           document.cookie.includes('auth-token');
-      
-      if (hasAuthCookie && !user) {
-        try {
-          await refreshSession();
-        } catch (error) {
-          console.error('❌ Failed to refresh session on home page:', error);
-        }
-      }
-    };
-
-    checkSessionSync();
-  }, [user, isLoading, refreshSession]);
 
   const handleToggleTheme = () => {
     toggleTheme();

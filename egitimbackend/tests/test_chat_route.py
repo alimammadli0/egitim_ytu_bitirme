@@ -67,8 +67,10 @@ def test_normal_chat_sends_the_last_six_answered_messages(client, monkeypatch):
     sid = client.post("/api/sessions", json={"title": "x"}).json()["id"]
     for i in range(9):
         pair = client.post(f"/api/sessions/{sid}/pairs", json={"question": f"s{i}", "pair_index": i}).json()
-        if i < 8:  # the site saves the new question before it asks for the answer
+        if i == 7:  # what the site stores when an answer failed
+            client.patch(f"/api/pairs/{pair['id']}", json={"answer": "[ERROR] bağlantı"})
+        elif i < 8:  # the site saves the new question before it asks for the answer
             client.patch(f"/api/pairs/{pair['id']}", json={"answer": f"y{i}"})
     assert chat(client, "normal_chat", "s8", session_id=sid).json()["message"] == "Yanıt"
-    assert seen[0][0] == "s8" and [h["question"] for h in seen[0][1]] == ["s5", "s6", "s7"]
+    assert seen[0][0] == "s8" and [h["question"] for h in seen[0][1]] == ["s4", "s5", "s6"]
     assert chat(client, "normal_chat", "s", session_id="baska").status_code == 404

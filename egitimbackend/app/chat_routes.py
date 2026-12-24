@@ -94,7 +94,7 @@ async def _normal_chat(request: ChatRequest, user: users.User) -> ChatReply:
         with connect() as db:
             users.owned_session(db, request.session_id, user)
             history = [{"question": p["question"], "answer": p["answer"]}
-                       for p in users.session_pairs(db, request.session_id) if p["answer"]][-REMEMBERED_PAIRS:]
+                       for p in users.session_pairs(db, request.session_id) if p["answer"] and not p["answer"].startswith("[ERROR]")][-REMEMBERED_PAIRS:]
     answer = await _or_busy(agent_router.route(request.query, history))
     return ChatReply(message=answer.text, sources=answer.sources, steps=answer.steps)
 

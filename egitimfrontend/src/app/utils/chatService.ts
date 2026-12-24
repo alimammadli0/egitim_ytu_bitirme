@@ -1,10 +1,9 @@
-import { ChatDatabase, type ChatSession, type ChatQAPair, type DatabaseError, createClient } from './supabase'
+import { ChatDatabase, type ChatSession, type ChatQAPair, type DatabaseError } from './chatDatabase'
 import { ChatAPI, type Message, type ChatMode } from './chat'
 import { 
   convertPreferencesToQAText, 
   convertRecommendationCreationToQAText, 
   convertAddDepartmentToQAText,
-  convertChatToQAText,
   type PreferenceData,
   type AddDepartmentData
 } from './qaTextConverter'
@@ -50,7 +49,8 @@ export class ChatService {
         id: `${qaPair.id}-answer`,
         text: qaPair.answer,
         isUser: false,
-        timestamp: new Date(qaPair.answer_timestamp)
+        timestamp: new Date(qaPair.answer_timestamp),
+        meta: qaPair.meta ?? undefined
       })
     }
     
@@ -194,19 +194,8 @@ export class ChatService {
         timestamp: new Date(qaPair.question_timestamp)
       }
 
-      // Step 3: Get authenticated user ID and send AI response with the specified mode
-      const supabase = createClient()
-      const { data: { user }, error: authError } = await supabase.auth.getUser()
-      if (authError || !user) {
-        return {
-          userMessage,
-          aiMessage: null,
-          error: authError || 'User not authenticated',
-          qaPairId: qaPair.id
-        }
-      }
-
-      const aiResponse = await this.chatAPI.sendMessage(userInput.trim(), user.id, mode)
+      // Step 3: Ask the backend in the given mode
+      const aiResponse = await this.chatAPI.sendMessage(userInput.trim(), mode, sessionId)
 
       if (!aiResponse.success || !aiResponse.message) {
         const error = aiResponse.error as DatabaseError
@@ -222,7 +211,8 @@ export class ChatService {
       // Step 4: Update Q&A pair with AI answer
       const { data: updatedPair, error: updateError } = await this.chatDB.updateQAPairWithAnswer(
         qaPair.id,
-        aiResponse.message
+        aiResponse.message,
+        aiResponse.meta
       )
 
       if (updateError || !updatedPair) {
@@ -240,7 +230,8 @@ export class ChatService {
         id: `${updatedPair.id}-answer`,
         text: updatedPair.answer!,
         isUser: false,
-        timestamp: new Date(updatedPair.answer_timestamp!)
+        timestamp: new Date(updatedPair.answer_timestamp!),
+        meta: updatedPair.meta ?? undefined
       }
 
       return {
@@ -498,39 +489,4 @@ export class ChatService {
        return { data: null, error: `Unexpected error: ${error}` };
      }
    }
-
-  /**
-   * Update the existing sendMessage method to use text conversion for chat interactions
-   */
-  async sendMessageWithTextConversion(
-    sessionId: string, 
-    userInput: string, 
-    currentMessages: Message[], 
-    mode: ChatMode = 'normal_chat'
-  ): Promise<{
-    userMessage: Message | null;
-    aiMessage: Message | null;
-    error: DatabaseError;
-    qaPairId?: string;
-  }> {
-    // For regular chat interactions, use the existing sendMessage but with text conversion
-    const result = await this.sendMessage(sessionId, userInput, currentMessages, mode);
-    
-    // If successful and it's a chat mode (not data processing), convert the QA text
-    if (!result.error && result.qaPairId && result.aiMessage && 
-        (mode === 'normal_chat' || mode === 'chat_about_list')) {
-      try {
-        const { answer } = convertChatToQAText(userInput, result.aiMessage.text);
-        
-        // Update the QA pair with converted text
-        await this.chatDB.updateQAPairWithAnswer(result.qaPairId, answer);
-        // Note: We don't need to update the question as it was already saved correctly
-      } catch (error) {
-        console.error('Error converting chat QA text:', error);
-        // Don't fail the whole operation if text conversion fails
-      }
-    }
-    
-    return result;
-  }
-} 
+}
