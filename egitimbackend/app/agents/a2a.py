@@ -17,6 +17,7 @@ from fastapi import FastAPI
 
 from app.agents import AgentReply
 from app.config import settings
+from app.http import TLS
 
 log = logging.getLogger(__name__)
 
@@ -61,7 +62,7 @@ def mount_agent(app: FastAPI, path: str, name: str, description: str, answer: An
 
 
 async def _ask(path: str, question: str, timeout: float) -> AgentReply:
-    async with httpx.AsyncClient(timeout=timeout) as http:
+    async with httpx.AsyncClient(timeout=timeout, verify=TLS) as http:
         client = await create_client(f"{settings.base_url}{path}", ClientConfig(streaming=False, httpx_client=http))
         request = SendMessageRequest(message=new_text_message(question, role=Role.ROLE_USER))
         async for event in client.send_message(request):

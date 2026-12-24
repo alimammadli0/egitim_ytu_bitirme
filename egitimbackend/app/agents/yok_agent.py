@@ -1,12 +1,17 @@
 """Answers questions about programs, scores, ranks and quotas using the MCP tools."""
 import re
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 
+import httpx2
 from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
 
 from app import llm
 from app.agents import AgentReply, Source
 from app.config import settings
+from app.http import TLS
 
 SYSTEM = """Sen YÖK Atlas verilerini kullanan bir üniversite tercih uzmanısın. Türkçe yanıt ver.
 
@@ -26,8 +31,12 @@ Kurallar:
 NOT_FOUND = "Bu soru için YÖK Atlas verilerinde bir kayıt bulunamadı. Üniversite ve bölüm adını yazarak yeniden sorabilirsiniz."
 
 
-def mcp_target() -> Any:
-    return f"{settings.base_url}/mcp"
+@asynccontextmanager
+async def mcp_target() -> AsyncIterator[Any]:
+    """The same HTTP connection `Client(url)` opens, without loading the certificates again."""
+    async with (httpx2.AsyncClient(timeout=30, verify=TLS) as http,
+                streamable_http_client(f"{settings.base_url}/mcp", http_client=http) as streams):
+        yield streams
 
 
 async def answer(question: str) -> AgentReply:

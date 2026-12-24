@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from app import llm
 from app.agents import AgentReply, Source
 from app.config import settings
+from app.http import TLS
 from app.text import fold
 
 SYSTEM = """Sen üniversiteler hakkında internetten bulunan sayfalara dayanarak yanıt veren bir asistansın. Sayfalar başka dilde olsa bile yalnızca Türkçe yanıt ver.
@@ -48,7 +49,7 @@ def _relevant(page: str, query: str) -> str:
 
 
 async def search(query: str, max_results: int = 5) -> list[WebResult]:
-    async with httpx.AsyncClient(timeout=20, transport=_transport) as http:
+    async with httpx.AsyncClient(timeout=20, transport=_transport, verify=TLS) as http:
         response = await http.post(
             "https://api.tavily.com/search", headers={"Authorization": f"Bearer {settings.tavily_api_key}"},
             json={"query": query[:400], "max_results": max_results, "country": "turkey", "include_raw_content": "text",
