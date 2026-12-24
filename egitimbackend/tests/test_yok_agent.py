@@ -34,3 +34,13 @@ async def test_live_rank_matches_database(monkeypatch):
     real = search_programs("ytü", "bilgisayar mühendisliği")["programs"][0]["siralama"]
     reply = await yok_agent.answer("YTÜ bilgisayar mühendisliği 2026 sıralaması kaç?")
     assert real.replace(".", "") in re.sub(r"[.,\s]", "", reply.text)
+
+
+@pytest.mark.live
+async def test_live_student_is_only_offered_reachable_programs(monkeypatch):
+    monkeypatch.setattr(yok_agent, "mcp_target", lambda: mcp)
+    reply = await yok_agent.answer(
+        "80 bin sıralama ile İzmir'de devlet üniversitesinde hangi EA bölümlerine girebilirim? 5 tane yaz. "
+        "Her satırı yalnızca şu biçimde yaz: Üniversite | Bölüm | Sıralama")
+    ranks = [int(m.replace(".", "")) for m in re.findall(r"\|\s*([\d.]{5,})\s*$", reply.text, re.M)]
+    assert len(ranks) == 5 and min(ranks) >= 80_000, reply.text

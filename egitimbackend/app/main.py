@@ -1,10 +1,18 @@
 """The whole backend in one process. Start with: uv run uvicorn app.main:app"""
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.agents import yok_agent
+from app.agents.a2a import mount_agent
+from app.chat_routes import routes as chat_routes
 from app.yok.mcp_server import mcp
+
+# One line per model or agent request would bury the useful messages.
+for noisy in ("httpx", "httpx2", "google_genai", "mcp"):
+    logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
 @asynccontextmanager
@@ -20,6 +28,10 @@ app = FastAPI(title="AI Rehberim", lifespan=lifespan)
 def health() -> dict:
     return {"ok": True}
 
+
+app.include_router(chat_routes)
+mount_agent(app, "/agents/yok", "YÖK Atlas ajanı",
+            "Taban puanı, sıralama, kontenjan ve bölüm bilgisi (MCP araçlarıyla)", yok_agent.answer)
 
 # Must stay last: this mount answers every path that no route above has taken.
 app.mount("/", mcp.streamable_http_app())
