@@ -26,7 +26,7 @@ uv run pytest -n 0 -m live                           # calls real services
 uv run python -m app.cli "soru"                      # ask the running backend
 uv run python -m app.yok.importer                    # rebuild data/yok.db
 uv run python -m app.campus.index                    # rebuild data/campus.npz
-uv run python -m evals.web_accuracy run --limit 50 --parallel 2 --pause 8
+uv run python -m evals.web_accuracy run --parallel 3
 ```
 
 Frontend (in `egitimfrontend/`): `npm run dev`, `npm run build`, `npm run lint`, `npx tsc --noEmit`. Do not run `tsc` and `build` at the same time: the build rewrites `.next/types`. There are no frontend tests, so check changes in a browser.
@@ -60,7 +60,8 @@ On another port, the backend needs `BASE_URL` (it calls its own agents over HTTP
 - Local campus texts are undated. The router prompt sends numbers that change (prices, capacity, hours) to the web agent.
 - Web pages are quoted as untrusted text, and links the model invents are removed.
 - The YÖK Supabase project belongs to another application. Read only the tables listed in `importer.py`, and never write.
-- The free Gemini tier allows 15 requests a minute and 500 a day, and one question needs two or more.
+- The measurements need a paid Gemini key: the free tier allows 15 requests a minute and 500 a day, and one question needs two or more.
+- Pass `verify=TLS` from `app/http.py` to every HTTP client. Without it each client loads the certificates again, which stops all other requests for about 30 ms.
 - A name that is not in the data must give "not found", never a similar university or department. `similar()` in `app/text.py` is only for suggestions.
 - Lists leave out reserved quotas (KKTC Uyruklu, M.T.O.K., ministry) unless the student picks that exact name.
 

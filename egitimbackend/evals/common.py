@@ -9,6 +9,7 @@ from typing import Any
 import httpx
 
 from app.config import settings
+from app.http import TLS
 
 HERE = Path(__file__).parent
 DATA, REPORTS, RUNS = HERE / "data", HERE / "reports", HERE / "runs"
@@ -27,7 +28,7 @@ def usable(reply: dict) -> dict:
 
 async def ask(question: str, timeout: float = 180) -> dict:
     """Send a question the way the website does. Returns text, sources and steps."""
-    async with httpx.AsyncClient(timeout=timeout) as http:
+    async with httpx.AsyncClient(timeout=timeout, verify=TLS) as http:
         response = await http.post(f"{settings.base_url}/api/ask", json={"question": question})
         response.raise_for_status()
         return usable(response.json())

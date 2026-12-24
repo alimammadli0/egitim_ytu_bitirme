@@ -1,99 +1,111 @@
 {
-  "date": "2026-12-25 02:26",
+  "date": "2026-12-25 02:38",
   "model": "gemini-3.5-flash-lite",
-  "sample": 110,
-  "accuracy": 0.8454545454545455,
+  "sample": 200,
+  "accuracy": 0.845,
   "unseen": {
-    "sample": 61,
-    "accuracy": 0.7868852459016393
+    "sample": 150,
+    "accuracy": 0.82
   },
   "checked": {
     "sample": 0,
     "accuracy": null
   },
   "unchecked": {
-    "sample": 110,
-    "accuracy": 0.8454545454545455
+    "sample": 200,
+    "accuracy": 0.845
   },
-  "with_links": 0.9454545454545454,
+  "with_links": 0.95,
   "by_topic": {
     "ders programı": {
-      "sample": 3,
-      "accuracy": 0.6666666666666666
+      "sample": 29,
+      "accuracy": 0.896551724137931
     },
     "hazırlık": {
-      "sample": 4,
-      "accuracy": 0.5
+      "sample": 20,
+      "accuracy": 0.7
     },
     "kampüs": {
-      "sample": 15,
-      "accuracy": 0.9333333333333333
+      "sample": 16,
+      "accuracy": 0.9375
     },
     "kütüphane": {
-      "sample": 18,
-      "accuracy": 0.8333333333333334
+      "sample": 31,
+      "accuracy": 0.8387096774193549
     },
     "tarihçe": {
-      "sample": 14,
-      "accuracy": 0.9285714285714286
+      "sample": 21,
+      "accuracy": 0.9047619047619048
+    },
+    "ulaşım": {
+      "sample": 2,
+      "accuracy": 1.0
     },
     "yemekhane": {
       "sample": 4,
       "accuracy": 0.75
     },
     "yurt": {
-      "sample": 31,
-      "accuracy": 0.8064516129032258
+      "sample": 35,
+      "accuracy": 0.8
+    },
+    "yönetmelik": {
+      "sample": 2,
+      "accuracy": 1.0
+    },
+    "öğretmenler": {
+      "sample": 15,
+      "accuracy": 0.8
     },
     "ücret": {
-      "sample": 21,
-      "accuracy": 0.9047619047619048
+      "sample": 25,
+      "accuracy": 0.88
     }
   },
   "by_university": {
     "Ankara": {
-      "sample": 11,
-      "accuracy": 0.8181818181818182
+      "sample": 20,
+      "accuracy": 0.8
     },
     "Bilkent": {
-      "sample": 11,
-      "accuracy": 0.7272727272727273
+      "sample": 20,
+      "accuracy": 0.75
     },
     "Boğaziçi": {
-      "sample": 8,
-      "accuracy": 0.875
+      "sample": 20,
+      "accuracy": 0.9
     },
     "Ege": {
-      "sample": 11,
-      "accuracy": 0.9090909090909091
+      "sample": 20,
+      "accuracy": 0.95
     },
     "Hacettepe": {
-      "sample": 10,
-      "accuracy": 0.7
+      "sample": 20,
+      "accuracy": 0.8
     },
     "Koç": {
-      "sample": 12,
-      "accuracy": 0.9166666666666666
+      "sample": 20,
+      "accuracy": 0.8
     },
     "Marmara": {
-      "sample": 11,
-      "accuracy": 0.9090909090909091
+      "sample": 20,
+      "accuracy": 0.9
     },
     "ODTÜ": {
-      "sample": 11,
-      "accuracy": 0.9090909090909091
+      "sample": 20,
+      "accuracy": 0.95
     },
     "YTÜ": {
-      "sample": 13,
-      "accuracy": 0.7692307692307693
+      "sample": 20,
+      "accuracy": 0.75
     },
     "İTÜ": {
-      "sample": 12,
-      "accuracy": 0.9166666666666666
+      "sample": 20,
+      "accuracy": 0.85
     }
   },
   "target": 0.85,
-  "not_asked": 90,
+  "not_asked": 0,
   "answers": [
     {
       "id": "YTU-01",
@@ -755,6 +767,26 @@
       "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
     },
     {
+      "id": "MU-04",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi Spor Bilimleri Fakültesi, Anadoluhisarı Yerleşkesi'ndedir.\nANAHTAR: Anadoluhisarı Yerleşkesi",
+      "links": 4,
+      "urls": [
+        "https://meobs.marmara.edu.tr/ProgramTanitim/spor-bilimleri-fakultesi/beden-egitimi-ve-spor-ogretmenligi-1093-807-0",
+        "https://aday.marmara.edu.tr/spor-bilimleri-fakultesi",
+        "https://sporbilimleri.marmara.edu.tr/en/contact",
+        "https://avesis.marmara.edu.tr/yayin/ee98dfe0-fc3d-4f03-883d-963df7c7afcd/spor-yonetiminde-secme-konular-i/document.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Spor Bilimleri Fakültesi hangi yerleşkededir?",
+      "expected": "Anadoluhisarı|Anadolu Hisarı",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
       "id": "KU-04",
       "university": "Koç",
       "topic": "kütüphane",
@@ -1004,6 +1036,62 @@
       "question": "İTÜ yurt kontenjanlarının yüzde kaçı üniversiteyi yeni kazanan öğrencilere ayrılır?",
       "expected": "75",
       "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-06",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "ODTÜ Yurtlar Müdürlüğü TSE EN ISO 9001:2000 belgesini 2005 yılında almıştır.\n\nANAHTAR: 2005",
+      "links": 3,
+      "urls": [
+        "https://www.metu.edu.tr/tr/barinma",
+        "https://yurtlar.metu.edu.tr/tr/yurtlarin-tarihcesi",
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Yurtlar Müdürlüğü TSE EN ISO 9001:2000 belgesini hangi yıl almıştır?",
+      "expected": "2005",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-06",
+      "university": "Boğaziçi",
+      "topic": "kütüphane",
+      "text": "Boğaziçi Üniversitesi merkez kütüphanesi Kuzey Kampüs'te bulunmaktadır.\n\nANAHTAR: Kuzey Kampüs",
+      "links": 2,
+      "urls": [
+        "https://library.bogazici.edu.tr/tr/sikca-sorulan-sorular-0",
+        "https://intl.bogazici.edu.tr/campus-life"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi merkez kütüphanesi hangi kampüstedir?",
+      "expected": "Kuzey",
+      "source_url": "https://library.bogazici.edu.tr/tr/pages/kutuphanenin-tarihcesi/4797"
+    },
+    {
+      "id": "HU-06",
+      "university": "Hacettepe",
+      "topic": "yurt",
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu 928 öğrenciye barınma imkânı sağlamaktadır.\nANAHTAR: 928",
+      "links": 3,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
+        "https://sksdb.hacettepe.edu.tr/bidbnew/post.php?id=16&title=beytepe-ogrenci-yurtlari",
+        "https://hacettepe.edu.tr/yerleskedeyasam/barinma"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu kaç öğrenciye barınma imkânı sağlıyor?",
+      "expected": "928",
+      "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
     },
     {
       "id": "AU-06",
@@ -1266,6 +1354,25 @@
       "question": "Koç Üniversitesi Suna Kıraç Kütüphanesi'ndeki grup çalışma odaları kaç kişiliktir?",
       "expected": "6|altı",
       "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-07",
+      "university": "Bilkent",
+      "topic": "yurt",
+      "text": "Bilkent Üniversitesi yurtları, sayfalardaki güncel verilere göre yaklaşık 4.800 ila 4.904 öğrenciye ev sahipliği yapmaktadır.\n\nANAHTAR: 4.800 - 4.904",
+      "links": 3,
+      "urls": [
+        "http://www.yurtlar.bilkent.edu.tr",
+        "https://yurtlar.bilkent.edu.tr/tr/yurtlar",
+        "https://yurtlar.bilkent.edu.tr/tr/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Bilkent Üniversitesi yurtları kaç öğrenciye ev sahipliği yapıyor?",
+      "expected": "4886",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/yurtlar"
     },
     {
       "id": "YTU-08",
@@ -1534,6 +1641,44 @@
       "source_url": "https://library.hacettepe.edu.tr/oduncverme"
     },
     {
+      "id": "AU-09",
+      "university": "Ankara",
+      "topic": "yurt",
+      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Yurdu'nda başarı düzeylerine göre seçilmiş çoğunluğu son sınıf öğrencisi olmak üzere 240 kişi barınmaktadır.\n\nANAHTAR: 240",
+      "links": 1,
+      "urls": [
+        "https://www.law.ankara.edu.tr/hizmetler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Yurdu'nda kaç kişi barınıyor?",
+      "expected": "240",
+      "source_url": "https://www.law.ankara.edu.tr/hizmetler"
+    },
+    {
+      "id": "EGE-09",
+      "university": "Ege",
+      "topic": "tarihçe",
+      "text": "Ege Üniversitesi, Türkiye'nin dördüncü üniversitesi olarak kurulmuştur.\n\nANAHTAR: 4.",
+      "links": 5,
+      "urls": [
+        "https://www.ege.edu.tr/tr-1/dunden_bugune_ege_universitesi.html",
+        "https://sbf.ege.edu.tr/files/sbf/icerik/kurum_geri_bil_rap_2017.pdf",
+        "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
+        "https://mezun.ege.edu.tr/tr-946/gecmisimiz.html",
+        "https://sgdb.ege.edu.tr/files/sgdb/icerik/2020performansmin.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Türkiye'nin kaçıncı üniversitesi olarak kuruldu?",
+      "expected": "4|dördüncü",
+      "source_url": "https://70yil.ege.edu.tr/tarihce.html"
+    },
+    {
       "id": "MU-09",
       "university": "Marmara",
       "topic": "yurt",
@@ -1632,6 +1777,42 @@
       "question": "ODTÜ Ankara'daki bugünkü yerleşkesine hangi yıl taşınmıştır?",
       "expected": "1963",
       "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "BOUN-10",
+      "university": "Boğaziçi",
+      "topic": "kütüphane",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden yüksek lisans ve doktora öğrencileri toplamda en fazla 20 kitap ödünç alabilirler.\n\nANAHTAR: 20 kitap",
+      "links": 2,
+      "urls": [
+        "https://library.bogazici.edu.tr/tr/sikca-sorulan-sorular-0",
+        "https://library.bogazici.edu.tr/tr/pages/sss/4837"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Kütüphanesi'nden yüksek lisans ve doktora öğrencileri en fazla kaç kitap ödünç alabilir?",
+      "expected": "20|yirmi",
+      "source_url": "https://library.bogazici.edu.tr/tr/pages/odunc-alma-ve-iade-kosullari/4807"
+    },
+    {
+      "id": "HU-10",
+      "university": "Hacettepe",
+      "topic": "kütüphane",
+      "text": "Hacettepe Üniversitesi kütüphanelerinde kitaplar için belirli sabit bir gün sınırı verilmemiş olup günlük olarak ücretlendirildiği belirtilmektedir (Sayfa 1 ve 2'deki tablolarda Kitap maddesinin karşısında süre olarak \"Günlük\" ibaresi yer almaktadır).\n\nANAHTAR: Günlük",
+      "links": 2,
+      "urls": [
+        "https://library.hacettepe.edu.tr/oduncverme",
+        "https://library.hacettepe.edu.tr/yeni_sablon/sablon2021/oduncverme"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Hacettepe Üniversitesi kütüphanelerinde lisans öğrencileri kitapları kaç gün süreyle ödünç alabilir?",
+      "expected": "30|otuz",
+      "source_url": "https://library.hacettepe.edu.tr/oduncverme"
     },
     {
       "id": "AU-10",
@@ -1778,6 +1959,24 @@
       "question": "ODTÜ Eğitim Fakültesi hangi yıl öğretime başlamıştır?",
       "expected": "1982",
       "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "BOUN-11",
+      "university": "Boğaziçi",
+      "topic": "hazırlık",
+      "text": "Boğaziçi Üniversitesi'nde 12 Haziran 2026 tarihinden itibaren geçerli olmak üzere yeni puanlamalı TOEFL iBT ile İngilizce hazırlıktan muaf olmak veya yeterliliği sağlamak için genel puanın en az 4.5 olması, ayrıca Okuma, Dinleme, Konuşma ve Yazma bölümlerinin her birinden en az 4.5 puan alınması (veya yazma puanı 4.5'in altındaysa TWE sınavından geçer not alınması) gerekmektedir.\n\nANAHTAR: 4.5",
+      "links": 2,
+      "urls": [
+        "https://adaylar.bogazici.edu.tr/en-EN/Page/ApplicationDocuments/Graduate",
+        "https://globalstudents.bogazici.edu.tr/tr/pages/ingilizce-yeterlik-ve-muafiyet/3018"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nde 2026'da İngilizce hazırlıktan muaf olmak için yeni puanlamalı TOEFL iBT'den genel puan olarak en az kaç gerekir?",
+      "expected": "4,5",
+      "source_url": "https://universiteyekayit.bogazici.edu.tr/tr/pages/ingilizce-yeterlik-sinavi-muafiyeti/3347"
     },
     {
       "id": "HU-11",
@@ -1947,6 +2146,24 @@
       "source_url": "https://www.metu.edu.tr/tr/tarihce"
     },
     {
+      "id": "BOUN-12",
+      "university": "Boğaziçi",
+      "topic": "hazırlık",
+      "text": "Boğaziçi Üniversitesi'nin kendi İngilizce yeterlik sınavında (BUEPT/BÜYES) hazırlıktan muafiyet için en az \"C\" harf notu gerekmektedir.\n\nANAHTAR: C",
+      "links": 2,
+      "urls": [
+        "https://oidb.bogazici.edu.tr/tr/announcements/2026-yili-7592-sayili-af-kanunu-basvurusu-hak/4275",
+        "https://adaylar.boun.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Klinik_Psikoloji"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nin kendi İngilizce yeterlik sınavında (BUEPT/BÜYES) hazırlıktan muafiyet için en az hangi harf notu gerekir?",
+      "expected": "C",
+      "source_url": "https://universiteyekayit.bogazici.edu.tr/tr/pages/ingilizce-yeterlik-sinavi-muafiyeti/3347"
+    },
+    {
       "id": "HU-12",
       "university": "Hacettepe",
       "topic": "kütüphane",
@@ -2075,6 +2292,1429 @@
       "question": "YTÜ'de İngilizce hazırlıktan muaf olmak için PTE Akademik sınavından en az kaç puan gerekir (İngilizce Öğretmenliği dışındaki programlar)?",
       "expected": "55",
       "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    },
+    {
+      "id": "ITU-13",
+      "university": "İTÜ",
+      "topic": "kütüphane",
+      "text": "İstanbul Teknik Üniversitesi'nde 7/24 hizmet veren kütüphane Mustafa İnan Kütüphanesi'dir.\n\nANAHTAR: İTÜ Mustafa İnan Kütüphanesi",
+      "links": 1,
+      "urls": [
+        "https://kutuphane.itu.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ'de akademik dönemde 7/24 açık olan kütüphanenin adı nedir?",
+      "expected": "Mustafa İnan",
+      "source_url": "https://kutuphane.itu.edu.tr/en/about/opening-hours"
+    },
+    {
+      "id": "ODTU-13",
+      "university": "ODTÜ",
+      "topic": "kütüphane",
+      "text": "ODTÜ Kütüphanesi'nde lisans öğrencileri kitapların süresini başka bir okuyucu tarafından ayırtılmamış olması koşuluyla 2 kez uzatabilirler.\n\nANAHTAR: 2 kez",
+      "links": 2,
+      "urls": [
+        "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular",
+        "https://odtu101.com/101/kampus-101/kutuphane/kitap-odunc-alma"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Kütüphanesi'nde lisans öğrencileri ödünç aldıkları kitabın süresini kaç kez uzatabilir?",
+      "expected": "2|iki",
+      "source_url": "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BOUN-13",
+      "university": "Boğaziçi",
+      "topic": "hazırlık",
+      "text": "Boğaziçi Üniversitesi'nde İngilizce yeterlik muafiyeti için IELTS Akademik genel puanı en az 6.5 ve Akademik Yazma Bölümü puanı en az 6.5 olmalıdır.\n\nANAHTAR: 6.5",
+      "links": 5,
+      "urls": [
+        "https://adaylar.bogazici.edu.tr/tr-TR/Arsiv/Agustos2025/Lisansustu/isletme",
+        "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/lisansustu/Tarih",
+        "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/II_Ogretim/isletme_Bilisim_sistemleri",
+        "https://adaylar.bogazici.edu.tr/tr-TR/Arsiv/Agustos2025/Lisansustu/Yabanci_Diller_Egitimi_(ingiliz_Dili_Egitimi)",
+        "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Yonetim_Bilisim_sistemleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nde İngilizce yeterlik muafiyeti için IELTS Academic genel puanı en az kaç olmalıdır?",
+      "expected": "6,5",
+      "source_url": "https://universiteyekayit.bogazici.edu.tr/tr/pages/ingilizce-yeterlik-sinavi-muafiyeti/3347"
+    },
+    {
+      "id": "HU-13",
+      "university": "Hacettepe",
+      "topic": "kütüphane",
+      "text": "Hacettepe Üniversitesi Sağlık Bilimleri Kütüphanesi'ndeki grup çalışma odaları saat 22:00'ye kadar açıktır.\n\nANAHTAR: 22:00",
+      "links": 1,
+      "urls": [
+        "https://library.hacettepe.edu.tr/gcalismaodalari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Sağlık Bilimleri Kütüphanesi'ndeki grup çalışma odaları saat kaça kadar açıktır?",
+      "expected": "22:00|22.00",
+      "source_url": "https://library.hacettepe.edu.tr/gcalismaodalari"
+    },
+    {
+      "id": "AU-13",
+      "university": "Ankara",
+      "topic": "öğretmenler",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde Staj Komisyonu Başkanı Prof. Dr. Recep Eryiğit'tir.\n\nANAHTAR: Prof. Dr. Recep Eryiğit",
+      "links": 4,
+      "urls": [
+        "https://comp.eng.ankara.edu.tr/akademik-personel",
+        "https://comp.eng.ankara.edu.tr/home",
+        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi",
+        "https://comp.eng.ankara.edu.tr/komisyonlar"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde Staj Komisyonu Başkanı kimdir?",
+      "expected": "Eryiğit",
+      "source_url": "https://comp.eng.ankara.edu.tr/akademik-personel"
+    },
+    {
+      "id": "EGE-13",
+      "university": "Ege",
+      "topic": "kütüphane",
+      "text": "Ege Üniversitesi kütüphane yönergesine göre ödünç alınan yayınların süresi 2 kez uzatılabilir.\n\nANAHTAR: 2",
+      "links": 2,
+      "urls": [
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi kütüphane yönergesine göre ödünç alınan yayının süresi kaç kez uzatılabilir?",
+      "expected": "2|iki",
+      "source_url": "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+    },
+    {
+      "id": "MU-13",
+      "university": "Marmara",
+      "topic": "kütüphane",
+      "text": "Marmara Üniversitesi kütüphanelerinde merkezi sisteme bağlı olarak kütüphane otomasyonu kullanılmaktadır.\n\nANAHTAR: Kütüphane otomasyonu",
+      "links": 1,
+      "urls": [
+        "https://kutuphane.marmara.edu.tr/dosya/kutuphane/Kalite/KDDB2021.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Marmara Üniversitesi kütüphanesinde hangi otomasyon sistemi kullanılıyor?",
+      "expected": "YORDAM",
+      "source_url": "https://kutuphane.marmara.edu.tr/baskanlik/tarihce"
+    },
+    {
+      "id": "KU-13",
+      "university": "Koç",
+      "topic": "ücret",
+      "text": "Koç Üniversitesi'nde taksitli ödemeler yalnızca Yapı ve Kredi Bankası aracılığıyla yapılmakta olup, taksit planları sayfalarda 4 taksit (Güz dönemi taksit tablosuna göre) olarak belirtilmiştir.\n\nANAHTAR: 4",
+      "links": 2,
+      "urls": [
+        "https://fad.ku.edu.tr/announcement/2024-2025-akademik-yil-guz-somestr-kayit-yenileme-duyurusu-uluslararasi-tc-vatandasi-ogrenciler-icin",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/odeme-bilgileri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Koç Üniversitesi eğitim ücreti kredi kartına en fazla kaç taksitle ödenebilir?",
+      "expected": "8|sekiz",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+    },
+    {
+      "id": "BILKENT-13",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Üniversitesi yaz okulunda uluslararası öğrenciler için 3 kredili dersin ücreti 1.640 ABD Dolarıdır.\n\nANAHTAR: 1.640 ABD Doları",
+      "links": 1,
+      "urls": [
+        "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi yaz okulunda uluslararası öğrenciler için 3 kredili dersin ücreti kaç ABD dolarıdır?",
+      "expected": "1640",
+      "source_url": "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri"
+    },
+    {
+      "id": "YTU-14",
+      "university": "YTÜ",
+      "topic": "hazırlık",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "YTÜ İngilizce Yeterlik Sınavı'nda (İYS) AA notu almak için en az kaç puan gerekir?",
+      "expected": "90",
+      "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    },
+    {
+      "id": "ITU-14",
+      "university": "İTÜ",
+      "topic": "kütüphane",
+      "text": "İTÜ Denizcilik Fakültesi kütüphanesinin çalışma saatleri ve kütüphane bilgileri İTÜ Gemi İnşaatı ve Deniz Bilimleri Fakültesi kütüphanesi sayfasında yer almaktadır. Bu sayfaya göre kütüphane hafta içi 08.30 - 12.00 ve 13.00 - 17.00 saatleri arasında hizmet vermektedir; yani akşam saat 17.00'de kapanmaktadır.\nANAHTAR: 17.00",
+      "links": 1,
+      "urls": [
+        "https://gidb.itu.edu.tr/arastirma/fakulte-kutuphanesi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Denizcilik Fakültesi Kütüphanesi akademik dönemde hafta içi saat kaçta kapanır?",
+      "expected": "17:00|17.00",
+      "source_url": "https://kutuphane.itu.edu.tr/en/about/opening-hours"
+    },
+    {
+      "id": "ODTU-14",
+      "university": "ODTÜ",
+      "topic": "kütüphane",
+      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden A tipi ders kitapları 3 saat süreyle ödünç verilir; saat 16:00'dan sonra alınan ders kitabı ertesi sabah saat 11:00'e kadar iade edilmelidir.\n\nANAHTAR: 3 saat",
+      "links": 1,
+      "urls": [
+        "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Kütüphanesi Rezerv Birimi'nden A tipi ders kitapları kaç saat süreyle ödünç verilir?",
+      "expected": "3|üç",
+      "source_url": "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BOUN-14",
+      "university": "Boğaziçi",
+      "topic": "ders programı",
+      "text": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği'nin 2025 öğretim programında CMPE160 kodlu dersin adı \"Nesne Tabanlı Programlamaya Giriş\"tir.\n\nANAHTAR: Nesne Tabanlı Programlamaya Giriş",
+      "links": 1,
+      "urls": [
+        "http://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Bilgisayar Mühendisliği'nin 2025 öğretim programında CMPE160 kodlu dersin adı nedir?",
+      "expected": "Nesne Tabanlı Programlamaya Giriş|Object Oriented Programming",
+      "source_url": "http://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
+    },
+    {
+      "id": "HU-14",
+      "university": "Hacettepe",
+      "topic": "tarihçe",
+      "text": "Hacettepe Üniversitesi 8 Temmuz 1967 tarihinde kurulmuştur.\n\nANAHTAR: 1967",
+      "links": 5,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/tarihce-en",
+        "https://orsanocal@hacettepe.edu.tr/hakkinda/tarihce",
+        "https://universitem.hacettepe.edu.tr/tarihce",
+        "https://www.hacettepe.edu.tr/about/history",
+        "http://www.kalitekomisyonu.hacettepe.edu.tr/Kgbr060320.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi hangi yıl kuruldu?",
+      "expected": "1967",
+      "source_url": "https://www.hacettepe.edu.tr/hakkinda/tarihce"
+    },
+    {
+      "id": "AU-14",
+      "university": "Ankara",
+      "topic": "öğretmenler",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde Donanım Anabilim Dalı Başkanı kimdir?",
+      "expected": "Bostancı",
+      "source_url": "https://comp.eng.ankara.edu.tr/akademik-personel"
+    },
+    {
+      "id": "EGE-14",
+      "university": "Ege",
+      "topic": "ders programı",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans eğitimi 1982-1983 eğitim-öğretim yılında başlamıştır.\n\nANAHTAR: 1982-1983",
+      "links": 5,
+      "urls": [
+        "https://bilmuh.ege.edu.tr/files/bilmuh/icerik/tanitim/Brosur_2020.pdf",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/2626/932001",
+        "https://bilmuh.ege.edu.tr/tr-4069/genel_bilgiler.html",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Bilgisayar Mühendisliği lisans eğitimi hangi eğitim-öğretim yılında başladı?",
+      "expected": "1982-1983|1982",
+      "source_url": "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+    },
+    {
+      "id": "MU-14",
+      "university": "Marmara",
+      "topic": "ders programı",
+      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE1241 kodlu dersin adı Computer Programming I'dir.\n\nANAHTAR: Computer Programming I",
+      "links": 3,
+      "urls": [
+        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/documents/syllabus_tr/fall/v0/CSE1241.pdf",
+        "https://meobs.marmara.edu.tr/Ders/computer-programming-i/cse1241-79576-4199",
+        "https://cse-eng.marmara.edu.tr/en/undergraduate-program/curriculum"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE1241 kodlu dersin adı nedir?",
+      "expected": "Computer Programming I|Computer Programming 1|Bilgisayar Programlama I",
+      "source_url": "https://cse-eng.marmara.edu.tr/lisans-programi/bolum-mufredati"
+    },
+    {
+      "id": "KU-14",
+      "university": "Koç",
+      "topic": "ders programı",
+      "text": "Koç Üniversitesi Bilgisayar Mühendisliği ders planındaki COMP 106 kodlu ders \"Bilgisayar Bilimleri ve Mühendisliği için Ayrık Matematik\" konusundadır. Ders içeriğinde mantık, matematiksel akıl yürütme, kümeler, fonksiyonların büyüme hızı, algoritma karmaşıklık analizi, sayı kuramı, matematiksel tümevarım, kombinatorik, yineleme, çıkaran fonksiyonlar, bağıntılar, çizgeler ve hesaplama modelleri konuları işlenmektedir.\nANAHTAR: Ayrık Matematik",
+      "links": 2,
+      "urls": [
+        "https://eng.ku.edu.tr?p=15263",
+        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-tanimlari/zorunlu-alan"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Bilgisayar Mühendisliği ders planındaki COMP 106 kodlu ders hangi konudadır?",
+      "expected": "Ayrık Matematik|Discrete Mathematics",
+      "source_url": "https://eng.ku.edu.tr?p=15263"
+    },
+    {
+      "id": "BILKENT-14",
+      "university": "Bilkent",
+      "topic": "ders programı",
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programında 2 yaz stajı bulunmaktadır. Ders programına göre 3. yıl güz döneminde CS 299 Yaz Stajı I ve 4. yıl güz döneminde CS 399 Yaz Stajı II olmak üzere toplamda iki yaz stajı yer almaktadır.\n\nANAHTAR: 2",
+      "links": 1,
+      "urls": [
+        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Bilgisayar Mühendisliği lisans programında kaç yaz stajı vardır?",
+      "expected": "2|iki",
+      "source_url": "https://catalog.bilkent.edu.tr/dep/d11.html"
+    },
+    {
+      "id": "YTU-15",
+      "university": "YTÜ",
+      "topic": "ders programı",
+      "text": "YTÜ Modern Diller Bölümü tarafından verilen tüm derslerde yüzde 70 devam zorunluluğu vardır.\n\nANAHTAR: %70",
+      "links": 1,
+      "urls": [
+        "http://ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Modern Diller Bölümü (MDB) derslerinde devam zorunluluğu yüzde kaçtır?",
+      "expected": "70",
+      "source_url": "http://www.ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
+    },
+    {
+      "id": "ITU-15",
+      "university": "İTÜ",
+      "topic": "hazırlık",
+      "text": "İTÜ Yabancı Diller Yüksekokulu Yeterlik Sınavı'nda başarılı sayılabilmek için öğrencilerin birinci aşamadan yeterli puanı (25/50) alması ve ikinci aşama puanlarının da en az 25/50 olması gerekmektedir.\n\nANAHTAR: 25/50",
+      "links": 1,
+      "urls": [
+        "https://ydy.itu.edu.tr/programlar/lisans-hazirlik-programi/yeterlilik-sinavi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "İTÜ'de lisans hazırlığı geçmek için İTÜ YDY Yeterlik sınavından en az kaç puan gerekir?",
+      "expected": "60",
+      "source_url": "https://www.sis.itu.edu.tr/TR/mevzuat/ingilizce-gecerli-sinavlar.php"
+    },
+    {
+      "id": "ODTU-15",
+      "university": "ODTÜ",
+      "topic": "kütüphane",
+      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden alınan ders kitaplarının saatlik gecikme bedeli 5 TL'dir.\n\nANAHTAR: 5 TL",
+      "links": 1,
+      "urls": [
+        "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Kütüphanesi Rezerv Birimi'nden alınan ders kitaplarının saatlik gecikme bedeli kaç TL'dir?",
+      "expected": "5|beş",
+      "source_url": "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BOUN-15",
+      "university": "Boğaziçi",
+      "topic": "ders programı",
+      "text": "Boğaziçi Bilgisayar Mühendisliği'nin 2025 öğretim programında \"Veri Tabanı Sistemlerine Giriş\" dersinin kodu CMPE222'dir.\n\nANAHTAR: CMPE222",
+      "links": 2,
+      "urls": [
+        "https://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum-pre-2025",
+        "https://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Bilgisayar Mühendisliği'nin 2025 öğretim programında \"Veri Tabanı Sistemlerine Giriş\" dersinin kodu nedir?",
+      "expected": "CMPE222",
+      "source_url": "http://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
+    },
+    {
+      "id": "HU-15",
+      "university": "Hacettepe",
+      "topic": "tarihçe",
+      "text": "Hacettepe Tıp Fakültesi'nin başlangıcı sayılan Çocuk Sağlığı Kürsüsü, 2 Şubat 1954 tarihinde Prof. Dr. İhsan Doğramacı tarafından kurulmuştur.\nANAHTAR: Prof. Dr. İhsan Doğramacı",
+      "links": 5,
+      "urls": [
+        "https://mkurudayioglu@hacettepe.edu.tr/hakkinda/tarihce",
+        "https://sgdb.hacettepe.edu.tr/sayfa_dosyalari/raporlar/performans_programi/2021performansprogrami.pdf",
+        "https://kalite.hacettepe.edu.tr/fs_/files/Raporlar/KIDR2024.pdf",
+        "https://universitem.hacettepe.edu.tr/tarihce",
+        "https://tip.hacettepe.edu.tr/tr/tarihce-6"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Tıp Fakültesi'nin başlangıcı sayılan Çocuk Sağlığı Kürsüsü'nü 1954'te kim kurdu?",
+      "expected": "Doğramacı",
+      "source_url": "https://www.hacettepe.edu.tr/hakkinda/tarihce"
+    },
+    {
+      "id": "AU-15",
+      "university": "Ankara",
+      "topic": "öğretmenler",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği öğretim üyelerinden Doç. Dr. Yılmaz AR, Mühendislik Fakültesi Dekan Yardımcısıdır.\n\nANAHTAR: Doç. Dr. Yılmaz AR",
+      "links": 4,
+      "urls": [
+        "https://www.eng.ankara.edu.tr/idari-yapi",
+        "https://www.eng.ankara.edu.tr/en/administrative-structure",
+        "https://www.eng.ankara.edu.tr/degisim-programlari",
+        "https://www.eng.ankara.edu.tr/2025/05/23/fakultemiz-akademik-genel-kurul-toplantisi-emeklilik-ve-odul-toreni-gerceklestirildi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği öğretim üyelerinden hangisi Mühendislik Fakültesi Dekan Yardımcısıdır?",
+      "expected": "Yılmaz Ar",
+      "source_url": "https://comp.eng.ankara.edu.tr/akademik-personel"
+    },
+    {
+      "id": "EGE-15",
+      "university": "Ege",
+      "topic": "ders programı",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans programı toplam 240 AKTS'dir.\n\nANAHTAR: 240 AKTS",
+      "links": 1,
+      "urls": [
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Bilgisayar Mühendisliği lisans programı toplam kaç AKTS'dir?",
+      "expected": "240",
+      "source_url": "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+    },
+    {
+      "id": "MU-15",
+      "university": "Marmara",
+      "topic": "ders programı",
+      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE2225 kodlu dersin adı Data Structures dersidir.\nANAHTAR: Data Structures",
+      "links": 3,
+      "urls": [
+        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/documents/syllabus_tr/fall/v0/CSE2225.pdf",
+        "https://cse-eng.marmara.edu.tr/lisans-programi/bolum-mufredati",
+        "https://meobs.marmara.edu.tr/Ders/data-structures/cse2225-79493-4199"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE2225 kodlu dersin adı nedir?",
+      "expected": "Data Structures|Veri Yapıları",
+      "source_url": "https://cse-eng.marmara.edu.tr/lisans-programi/bolum-mufredati"
+    },
+    {
+      "id": "KU-15",
+      "university": "Koç",
+      "topic": "ders programı",
+      "text": "Koç Üniversitesi Bilgisayar Mühendisliği ders planında yer alan COMP 132 kodlu dersin adı \"İleri Programlama\"dır.\n\nANAHTAR: İleri Programlama",
+      "links": 2,
+      "urls": [
+        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-tanimlari/zorunlu-alan",
+        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-plani"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Bilgisayar Mühendisliği ders planındaki COMP 132 kodlu dersin adı nedir?",
+      "expected": "İleri Programlama|Advanced Programming",
+      "source_url": "https://eng.ku.edu.tr?p=15263"
+    },
+    {
+      "id": "BILKENT-15",
+      "university": "Bilkent",
+      "topic": "ders programı",
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği bölümü ile ilgili sağlanan metinlerde her bir yaz stajının (CS 299 ve CS 399) kaç hafta sürmesi gerektiğine dair açık bir hafta bilgisi yer almamaktadır; metinlerde sadece CS 299 Yaz Stajı I ve CS 399 Yaz Stajı II derslerinin alındığı belirtilmektedir. ANAHTAR: Belirtilmemiş",
+      "links": 1,
+      "urls": [
+        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Bilkent Bilgisayar Mühendisliği'nde her yaz stajı en az kaç hafta sürmelidir?",
+      "expected": "4|dört",
+      "source_url": "https://catalog.bilkent.edu.tr/dep/d11.html"
+    },
+    {
+      "id": "YTU-16",
+      "university": "YTÜ",
+      "topic": "ders programı",
+      "text": "Yıldız Teknik Üniversitesi Modern Diller Bölümü'nün 3 kredilik derslerinde toplam devamsızlık hakkı 12 ders saatidir.\n\nANAHTAR: 12 ders saati",
+      "links": 1,
+      "urls": [
+        "http://www.ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Modern Diller Bölümü'nün 3 kredilik derslerinde toplam devamsızlık hakkı kaç ders saatidir?",
+      "expected": "12",
+      "source_url": "http://www.ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
+    },
+    {
+      "id": "ITU-16",
+      "university": "İTÜ",
+      "topic": "hazırlık",
+      "text": "İTÜ lisans hazırlık muafiyeti için 21 Ocak 2026'dan önce girilen TOEFL iBT sınavından en az 91 puan gerekmektedir.\n\nANAHTAR: 91",
+      "links": 1,
+      "urls": [
+        "https://www.sis.itu.edu.tr/TR/mevzuat/ingilizce-gecerli-sinavlar.php"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "İTÜ lisans hazırlık muafiyeti için 21 Ocak 2026'dan önce girilen TOEFL iBT sınavından en az kaç puan gerekir?",
+      "expected": "72",
+      "source_url": "https://www.sis.itu.edu.tr/TR/mevzuat/ingilizce-gecerli-sinavlar.php"
+    },
+    {
+      "id": "ODTU-16",
+      "university": "ODTÜ",
+      "topic": "ücret",
+      "text": "ODTÜ Ankara Mühendislik Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen ve programlarına 2023-2024 Güz Dönemi veya sonrasında başlayan lisans öğrencileri için 2026-2027 akademik yılı dönemlik öğrenim ücreti 1200 USD'dir.\n\nANAHTAR: 1200 USD",
+      "links": 2,
+      "urls": [
+        "https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf",
+        "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Ankara Mühendislik Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen lisans öğrencileri için 2026-2027 dönemlik öğrenim ücreti kaç USD'dir (2023-2024 ve sonrasında başlayanlar)?",
+      "expected": "1200",
+      "source_url": "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
+    },
+    {
+      "id": "BOUN-16",
+      "university": "Boğaziçi",
+      "topic": "öğretmenler",
+      "text": "Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği bölüm başkanı Günhan Dündar'dır.\nANAHTAR: Günhan Dündar",
+      "links": 2,
+      "urls": [
+        "http://www.boun.edu.tr/tr/pages/lisans-programlari/56",
+        "http://www.boun.edu.tr/en/pages/lisans-programlari/528"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği bölüm başkanı kimdir?",
+      "expected": "Günhan Dündar",
+      "source_url": "https://bogazici.edu.tr/tr/pages/bolum-baskanliklari/676"
+    },
+    {
+      "id": "HU-16",
+      "university": "Hacettepe",
+      "topic": "ders programı",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü 1977 yılında lisans eğitimi vermeye başlamıştır.\n\nANAHTAR: 1977",
+      "links": 4,
+      "urls": [
+        "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html",
+        "https://akts.hacettepe.edu.tr/program_detay.php?prg_oid=PRGRAM_0000000000000000000010070&birim_kod=2010&programduzey=5&submenuheader=2&durum=&prg_kod=20102",
+        "https://cs.hacettepe.edu.tr/tanitim",
+        "https://akts.hacettepe.edu.tr/program_detay.php?prg_oid=410c626453af0ef8015867af56ac3730&birim_kod=2010&programduzey=5&submenuheader=2&durum=&prg_kod=20104"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Bilgisayar Mühendisliği Bölümü hangi yıl lisans eğitimi vermeye başladı?",
+      "expected": "1977",
+      "source_url": "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+    },
+    {
+      "id": "AU-16",
+      "university": "Ankara",
+      "topic": "tarihçe",
+      "text": "Ankara Üniversitesi'nin temelini oluşturan Ankara Hukuk Mektebi 1925 yılında açılmıştır.\n\nANAHTAR: 1925",
+      "links": 4,
+      "urls": [
+        "https://www.law.ankara.edu.tr/wp-content/uploads/sites/190/2019/10/Atat%C3%BCrk%C3%BCn-konusmas%C4%B1.pdf",
+        "https://www.law.ankara.edu.tr/tarihce-2",
+        "https://www.law.ankara.edu.tr/en/about-the-faculty",
+        "https://tomer.ankara.edu.tr/kalite"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi'nin temelini oluşturan Ankara Hukuk Mektebi hangi yıl açıldı?",
+      "expected": "1925",
+      "source_url": "https://iso.ankara.edu.tr/en/brief-history"
+    },
+    {
+      "id": "EGE-16",
+      "university": "Ege",
+      "topic": "öğretmenler",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümü'nde 2026 itibarıyla toplam 17 öğretim üyesi görev yapmaktadır.\n\nANAHTAR: 17",
+      "links": 3,
+      "urls": [
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/2626/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Bilgisayar Mühendisliği'nde 2026 itibarıyla kaç öğretim üyesi görev yapıyor?",
+      "expected": "17",
+      "source_url": "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+    },
+    {
+      "id": "MU-16",
+      "university": "Marmara",
+      "topic": "ders programı",
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği'nde toplam staj süresi 60 iş günüdür.\n\nANAHTAR: 60 iş günü",
+      "links": 1,
+      "urls": [
+        "https://cse-eng.marmara.edu.tr/lisans-programi/staj"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği'nde toplam staj süresi kaç iş günüdür?",
+      "expected": "60|altmış",
+      "source_url": "https://cse-eng.marmara.edu.tr/lisans-programi/staj"
+    },
+    {
+      "id": "KU-16",
+      "university": "Koç",
+      "topic": "ders programı",
+      "text": "Sayfalardaki bilgilere göre Koç Üniversitesi Bilgisayar Mühendisliği programında COMP 132 dersinin ön koşulu açıkça belirtilmemiştir; ancak COMP 132 dersi bazı diğer derslerin (örn. COMP 416, COMP 429, COMP 319A, COMP 319B) ön koşulu olarak geçmektedir.\n\nANAHTAR: Belirtilmemiş",
+      "links": 1,
+      "urls": [
+        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/uzmanlik-alanlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Koç Üniversitesi Bilgisayar Mühendisliği'nde COMP 132 dersinin ön koşulu olan dersin kodu nedir?",
+      "expected": "COMP 100|COMP100",
+      "source_url": "https://eng.ku.edu.tr?p=15263"
+    },
+    {
+      "id": "BILKENT-16",
+      "university": "Bilkent",
+      "topic": "ders programı",
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği müfredatında CS 102 kodlu dersin adı \"Algoritmalar ve Programlama II / Algorithms and Programming II\" olarak geçmektedir.\n\nANAHTAR: Algoritmalar ve Programlama II",
+      "links": 1,
+      "urls": [
+        "https://w3.bilkent.edu.tr/web/kalite_guvencesi/YillikFaaliyetRaporlari/2025-2026/CS2025-2026YillikRaporu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Bilgisayar Mühendisliği müfredatında CS 102 kodlu dersin adı nedir?",
+      "expected": "Algorithms and Programming II|Algorithms and Programming 2|Algoritmalar ve Programlama II",
+      "source_url": "https://catalog.bilkent.edu.tr/dep/d11.html"
+    },
+    {
+      "id": "YTU-17",
+      "university": "YTÜ",
+      "topic": "kütüphane",
+      "text": "Yıldız Teknik Üniversitesi Kütüphanesi’nin Yıldız Kampüsü'ndeki şube kütüphanesinin adı Şevket Sabancı Şube Kütüphanesidir.\n\nANAHTAR: Şevket Sabancı Şube Kütüphanesi",
+      "links": 1,
+      "urls": [
+        "https://ktp.yildiz.edu.tr/https:/ktp.yildiz.edu.tr/hakkinda/tarihce/tarihce"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Yıldız Yerleşkesi'ndeki şube kütüphanenin adı nedir?",
+      "expected": "Şevket Sabancı",
+      "source_url": "https://ktp.yildiz.edu.tr/node/14775"
+    },
+    {
+      "id": "ITU-17",
+      "university": "İTÜ",
+      "topic": "öğretmenler",
+      "text": "İTÜ Bilgisayar ve Bilişim Fakültesi'nin dekanı Prof. Dr. Abdül Halim Zaim'dir.\n\nANAHTAR: Prof. Dr. Abdül Halim Zaim",
+      "links": 1,
+      "urls": [
+        "https://bbf.itu.edu.tr/docs/librariesprovider62/faaliyet_raporlari/2025_yili_raporu.pdf?sfvrsn=1d3254bd_6"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Bilgisayar ve Bilişim Fakültesi'nin dekanı kimdir?",
+      "expected": "Zaim",
+      "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
+    },
+    {
+      "id": "ODTU-17",
+      "university": "ODTÜ",
+      "topic": "ücret",
+      "text": "ODTÜ Ankara Eğitim Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen ve programına 2023-2024 Güz Dönemi ve sonrasında başlayan lisans öğrencileri için 2026-2027 dönemlik öğrenim ücreti 800 USD'dir.\n\nANAHTAR: 800 USD",
+      "links": 1,
+      "urls": [
+        "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Ankara Eğitim Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen lisans öğrencileri için 2026-2027 dönemlik öğrenim ücreti kaç USD'dir (2023-2024 ve sonrasında başlayanlar)?",
+      "expected": "800",
+      "source_url": "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
+    },
+    {
+      "id": "BOUN-17",
+      "university": "Boğaziçi",
+      "topic": "öğretmenler",
+      "text": "Boğaziçi Üniversitesi İnşaat Mühendisliği bölüm başkanı Serdar Soyöz'dür.\n\nANAHTAR: Serdar Soyöz",
+      "links": 1,
+      "urls": [
+        "http://www.boun.edu.tr/en/pages/lisans-programlari/521"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi İnşaat Mühendisliği bölüm başkanı kimdir?",
+      "expected": "Soyöz",
+      "source_url": "https://bogazici.edu.tr/tr/pages/bolum-baskanliklari/676"
+    },
+    {
+      "id": "HU-17",
+      "university": "Hacettepe",
+      "topic": "ders programı",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü'nde lisans programı için Bilgisayar Bilimleri, Bilgisayar Donanımı, Bilgisayar Yazılımı ve Yapay Zeka olmak üzere 4 anabilim dalı bulunmaktadır.\n\nANAHTAR: 4",
+      "links": 1,
+      "urls": [
+        "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Bilgisayar Mühendisliği Bölümü'nde kaç anabilim dalı bulunuyor?",
+      "expected": "4|dört",
+      "source_url": "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+    },
+    {
+      "id": "AU-17",
+      "university": "Ankara",
+      "topic": "tarihçe",
+      "text": "Ankara Üniversitesi'nin temelini oluşturan Yüksek Ziraat Enstitüsü, Cumhuriyet'in 10. yılında Atatürk’ün direktifleriyle 2524 sayılı kanunla kurularak 30 Ekim 1933 tarihinde öğretime açılmıştır.\n\nANAHTAR: 1933",
+      "links": 3,
+      "urls": [
+        "https://www.agri.ankara.edu.tr/tarihce-2",
+        "https://turkmaarifansiklopedisi.org.tr/ankara-yuksek-ziraat-enstitusu",
+        "https://tomer.ankara.edu.tr/kalite"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi'nin temelini oluşturan Yüksek Ziraat Enstitüsü hangi yıl kuruldu?",
+      "expected": "1933",
+      "source_url": "https://iso.ankara.edu.tr/en/brief-history"
+    },
+    {
+      "id": "EGE-17",
+      "university": "Ege",
+      "topic": "öğretmenler",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği bölüm başkanı Prof. Dr. Hasan Bulut'tur.\n\nANAHTAR: Prof. Dr. Hasan Bulut",
+      "links": 4,
+      "urls": [
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
+        "https://bilmuh.ege.edu.tr/tr-4114/yonetim.html",
+        "https://ceng.ege.edu.tr/tr-2821/ogretim_uyeleri.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Bilgisayar Mühendisliği bölüm başkanı kimdir?",
+      "expected": "Hasan Bulut",
+      "source_url": "https://ceng.ege.edu.tr/tr-4114/yonetim.html"
+    },
+    {
+      "id": "MU-17",
+      "university": "Marmara",
+      "topic": "hazırlık",
+      "text": "Marmara Üniversitesi yabancı dil yeterlilik sınavı MÜYYES'in geçme notu 60'tır.\n\nANAHTAR: 60",
+      "links": 4,
+      "urls": [
+        "https://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular",
+        "http://dosya.marmara.edu.tr/www/mevzuat/2019/yabanc_dil_ve_t_rk_e_haz_rl_k_s_n_flar_e_itim_retim_ve_s_nav_y_nergesi.pdf",
+        "https://ydil.marmara.edu.tr/birimler/ingilizce-hazirlik-birimi/birim-bilgileri",
+        "http://ydil.marmara.edu.tr/uluslararasi-esdeger-yeterlilik-sinavlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi yabancı dil yeterlilik sınavı MÜYYES'in geçme notu kaçtır?",
+      "expected": "60",
+      "source_url": "http://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
+    },
+    {
+      "id": "KU-17",
+      "university": "Koç",
+      "topic": "hazırlık",
+      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından muaf olmak ve hazırlığı geçmek için Koç İngilizce Yeterlilik Sınavı'ndan (KUEPE) 100 üzerinden en az 60 puan almanız gerekir.\n\nANAHTAR: 60",
+      "links": 2,
+      "urls": [
+        "https://englishtestlab.com.tr/blog",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/ingilizce-dil-hazirlik-elc"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nde İngilizce hazırlığı geçmek için KUEPE sınavından en az kaç puan gerekir?",
+      "expected": "60",
+      "source_url": "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
+    },
+    {
+      "id": "BILKENT-17",
+      "university": "Bilkent",
+      "topic": "ders programı",
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programı, ABD merkezli ABET (Accreditation Board of Engineering and Technology / Accreditation Board for Engineering and Technology) kuruluşu tarafından akredite edilmiştir.\n\nANAHTAR: ABET",
+      "links": 4,
+      "urls": [
+        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf",
+        "https://adaybilgi.bilkent.edu.tr/index.php/muhendislik-fakultesi",
+        "https://w3.bilkent.edu.tr/web/kalite_guvencesi/YillikFaaliyetRaporlari/2025-2026/CS2025-2026YillikRaporu.pdf",
+        "https://catalog.bilkent.edu.tr/dep/d11.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Bilgisayar Mühendisliği lisans programı hangi kuruluş tarafından akredite edilmiştir?",
+      "expected": "ABET",
+      "source_url": "https://catalog.bilkent.edu.tr/dep/d11.html"
+    },
+    {
+      "id": "YTU-18",
+      "university": "YTÜ",
+      "topic": "ders programı",
+      "text": "YTÜ Bilgisayar Mühendisliği Bölümü'nün temeli 1970 yılında kurulan Elektronik Hesap Bilimleri Kürsüsü'ne dayanmaktadır.\n\nANAHTAR: Elektronik Hesap Bilimleri Kürsüsü",
+      "links": 1,
+      "urls": [
+        "https://tanitim.yildiz.edu.tr/sayfa/elektrik-elektronik-fakultesi.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Bilgisayar Mühendisliği Bölümü'nün temeli 1970'te kurulan hangi kürsüye dayanır?",
+      "expected": "Elektronik Hesap Bilimleri",
+      "source_url": "https://www.ce.yildiz.edu.tr"
+    },
+    {
+      "id": "ITU-18",
+      "university": "İTÜ",
+      "topic": "öğretmenler",
+      "text": "İstanbul Teknik Üniversitesi Bilgisayar Mühendisliği Bölüm Başkanı Prof. Dr. Burak Berk Üstündağ'dır.\n\nANAHTAR: Prof. Dr. Burak Berk Üstündağ",
+      "links": 1,
+      "urls": [
+        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Bilgisayar Mühendisliği bölüm başkanı kimdir?",
+      "expected": "Üstündağ",
+      "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
+    },
+    {
+      "id": "ODTU-18",
+      "university": "ODTÜ",
+      "topic": "ders programı",
+      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatında yer alan CENG140 kodlu dersin adı C Programlama dersidir.\n\nANAHTAR: C Programlama",
+      "links": 2,
+      "urls": [
+        "https://ceng.metu.edu.tr/tr/lisans-mufredati",
+        "https://intncc.metu.edu.tr/sites/default/files/bilgisayar_muhendisligi.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Bilgisayar Mühendisliği lisans müfredatındaki CENG140 kodlu dersin adı nedir?",
+      "expected": "C Programming|C Programlama",
+      "source_url": "https://ceng.metu.edu.tr/tr/lisans-mufredati"
+    },
+    {
+      "id": "BOUN-18",
+      "university": "Boğaziçi",
+      "topic": "öğretmenler",
+      "text": "Boğaziçi Üniversitesi Kimya Mühendisliği bölüm başkanı Prof. Dr. Sezen Soyer Uzun'dur.\n\nANAHTAR: Sezen Soyer Uzun",
+      "links": 2,
+      "urls": [
+        "http://che.boun.edu.tr/tr/faculty-people",
+        "http://www.boun.edu.tr/en/pages/lisans-programlari/452"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Kimya Mühendisliği bölüm başkanı kimdir?",
+      "expected": "Soyer Uzun|Sezen Soyer",
+      "source_url": "https://bogazici.edu.tr/tr/pages/bolum-baskanliklari/676"
+    },
+    {
+      "id": "HU-18",
+      "university": "Hacettepe",
+      "topic": "ders programı",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği lisans programında bulunan derslerin tamamı İngilizcedir.\n\nANAHTAR: İngilizce",
+      "links": 1,
+      "urls": [
+        "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Bilgisayar Mühendisliği lisans programındaki derslerin dili nedir?",
+      "expected": "İngilizce",
+      "source_url": "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+    },
+    {
+      "id": "AU-18",
+      "university": "Ankara",
+      "topic": "tarihçe",
+      "text": "Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi'nin şimdiki binası 1940 Kasım ayında öğretime açılmıştır. Ayrıca fakülte 14 Haziran 1935'te kabul edilen kanunla kurulmuş, 1.10.1935'te Evkaf Apartmanı'nın bir bölümünde eğitime başlamıştır.\nANAHTAR: 1940",
+      "links": 2,
+      "urls": [
+        "https://www.ankara.edu.tr/dizin/Fakulteler/dil-ve-tarih-cografya-fakultesi",
+        "https://www.dtcf.ankara.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi hangi yıl açıldı?",
+      "expected": "1935",
+      "source_url": "https://iso.ankara.edu.tr/en/brief-history"
+    },
+    {
+      "id": "EGE-18",
+      "university": "Ege",
+      "topic": "öğretmenler",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği bölüm başkan yardımcılarından biri Prof. Dr. Orhan Dağdeviren'dir (veya Doç. Dr. Şebnem Bora).\n\nANAHTAR: Prof. Dr. Orhan Dağdeviren",
+      "links": 1,
+      "urls": [
+        "https://bilmuh.ege.edu.tr/tr-4114/yonetim.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Bilgisayar Mühendisliği'nin bölüm başkan yardımcılarından biri kimdir?",
+      "expected": "Dağdeviren|Bora",
+      "source_url": "https://ceng.ege.edu.tr/tr-4114/yonetim.html"
+    },
+    {
+      "id": "MU-18",
+      "university": "Marmara",
+      "topic": "hazırlık",
+      "text": "Marmara Üniversitesi'nde MÜYYES sınavı, MÜYYES - Güz, MÜYYES - Kış, MÜYYES - Bahar ve MÜYYES - Yaz olmak üzere yıl boyunca dört kez yapılır.\n\nANAHTAR: 4",
+      "links": 1,
+      "urls": [
+        "https://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi'nde MÜYYES sınavı yılda kaç kez yapılır?",
+      "expected": "4|dört",
+      "source_url": "http://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
+    },
+    {
+      "id": "KU-18",
+      "university": "Koç",
+      "topic": "hazırlık",
+      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından muaf olmak için YDS veya e-YDS'den 100 üzerinden en az 80 puan almak gerekmektedir.\n\nANAHTAR: 80",
+      "links": 2,
+      "urls": [
+        "https://englishtestlab.com.tr/blog",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/ingilizce-dil-hazirlik-elc"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nde İngilizce hazırlığı geçmek için YDS veya e-YDS'den en az kaç puan gerekir?",
+      "expected": "80",
+      "source_url": "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
+    },
+    {
+      "id": "BILKENT-18",
+      "university": "Bilkent",
+      "topic": "hazırlık",
+      "text": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için TOEFL iBT sınavından en az 87 puan alınması gerekmektedir.\n\nANAHTAR: 87",
+      "links": 4,
+      "urls": [
+        "https://prep.bilkent.edu.tr/en/exemption-through-external-exams",
+        "https://prep.bilkent.edu.tr/en/frequently-asked-questions-faqs",
+        "http://prep.bilkent.edu.tr/sss",
+        "http://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için TOEFL iBT'den en az kaç puan gerekir?",
+      "expected": "87",
+      "source_url": "https://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik"
+    },
+    {
+      "id": "YTU-19",
+      "university": "YTÜ",
+      "topic": "ders programı",
+      "text": "Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği bünyesinde 4 yüksek lisans programı bulunmaktadır.\n\nANAHTAR: 4",
+      "links": 1,
+      "urls": [
+        "https://ce.yildiz.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Bilgisayar Mühendisliği bünyesinde kaç yüksek lisans programı bulunuyor?",
+      "expected": "4|dört",
+      "source_url": "https://www.ce.yildiz.edu.tr"
+    },
+    {
+      "id": "ITU-19",
+      "university": "İTÜ",
+      "topic": "ders programı",
+      "text": "İTÜ Bilgisayar ve Bilişim Fakültesi'nde 4 lisans programı bulunmaktadır.\n\nANAHTAR: 4",
+      "links": 3,
+      "urls": [
+        "https://bbf.itu.edu.tr/docs/librariesprovider62/faaliyet_raporlari/2025_yili_raporu.pdf?sfvrsn=1d3254bd_6",
+        "http://sayilarla.itu.edu.tr",
+        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Bilgisayar ve Bilişim Fakültesi'nde kaç lisans programı vardır?",
+      "expected": "4|dört",
+      "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
+    },
+    {
+      "id": "ODTU-19",
+      "university": "ODTÜ",
+      "topic": "ders programı",
+      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatındaki CENG213 kodlu dersin adı Veri Yapıları'dır (Data Structures).\n\nANAHTAR: Veri Yapıları",
+      "links": 3,
+      "urls": [
+        "https://ceng.metu.edu.tr/tr/lisans-mufredati",
+        "https://www.cs.bilkent.edu.tr/~ys/ceng213-ds/ceng213-syllabus.pdf",
+        "https://intncc.metu.edu.tr/sites/default/files/bilgisayar_muhendisligi.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Bilgisayar Mühendisliği lisans müfredatındaki CENG213 kodlu dersin adı nedir?",
+      "expected": "Data Structures|Veri Yapıları",
+      "source_url": "https://ceng.metu.edu.tr/tr/lisans-mufredati"
+    },
+    {
+      "id": "BOUN-19",
+      "university": "Boğaziçi",
+      "topic": "öğretmenler",
+      "text": "Boğaziçi Üniversitesi Yönetim Bilişim Sistemleri Bölüm Başkanı Prof. Dr. Bilgin Metin'dir.\n\nANAHTAR: Prof. Dr. Bilgin Metin",
+      "links": 1,
+      "urls": [
+        "https://www.inbusiness.com.tr/in-business/2022/10/25/future-of-technology-webinarinda-bulut-uygulamalari-konusuldu"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Boğaziçi Üniversitesi Yönetim Bilişim Sistemleri bölüm başkanı kimdir?",
+      "expected": "Mehmet Nafiz Aydın|Mehmet N Aydın",
+      "source_url": "https://bogazici.edu.tr/tr/pages/bolum-baskanliklari/676"
+    },
+    {
+      "id": "HU-19",
+      "university": "Hacettepe",
+      "topic": "ders programı",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği bölümünde her biri dört haftalık olmak üzere iki tane zorunlu staj bulunmaktadır.\n\nANAHTAR: 2",
+      "links": 1,
+      "urls": [
+        "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Bilgisayar Mühendisliği'nde kaç zorunlu staj vardır?",
+      "expected": "2|iki",
+      "source_url": "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+    },
+    {
+      "id": "AU-19",
+      "university": "Ankara",
+      "topic": "tarihçe",
+      "text": "Mekteb-i Mülkiye, 1936-1937 ders yılında Atatürk'ün isteğiyle Ankara'ya taşınarak Siyasal Bilgiler Okulu adını almıştır.\nANAHTAR: 1936",
+      "links": 3,
+      "urls": [
+        "https://open.metu.edu.tr/bitstream/handle/11511/40498/index.pdf",
+        "https://www.politics.ankara.edu.tr/en/anasayfa-english/institutional/deans-message",
+        "https://dergipark.org.tr/tr/download/article-file/36646"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Mekteb-i Mülkiye hangi yıl Siyasal Bilgiler Okulu olarak Ankara'da yeniden kuruldu?",
+      "expected": "1936",
+      "source_url": "https://iso.ankara.edu.tr/en/brief-history"
+    },
+    {
+      "id": "EGE-19",
+      "university": "Ege",
+      "topic": "ulaşım",
+      "text": "Ege Üniversitesi Kampüsü'nün şehir merkezine uzaklığı 15 km'dir.\n\nANAHTAR: 15 km",
+      "links": 3,
+      "urls": [
+        "https://obys.ege.edu.tr/ogrenci/ebp/tr/isim-ve-adres.htm",
+        "http://egetercih.ege.edu.tr/sorular.php",
+        "http://www.ege.edu.tr/tr-8187/merkez_yerleske_haritasi.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Kampüsü şehir merkezine kaç km uzaklıktadır?",
+      "expected": "15",
+      "source_url": "http://egetercih.ege.edu.tr/sorular.php"
+    },
+    {
+      "id": "MU-19",
+      "university": "Marmara",
+      "topic": "hazırlık",
+      "text": "Marmara Üniversitesi'nde İngilizce hazırlık muafiyeti için TOEFL iBT sınavından en az 72 puan almak gerekmektedir.\n\nANAHTAR: 72",
+      "links": 2,
+      "urls": [
+        "http://ydil.marmara.edu.tr/uluslararasi-esdeger-yeterlilik-sinavlari",
+        "https://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi'nde İngilizce hazırlık muafiyeti için TOEFL iBT'den kaç puan gerekir?",
+      "expected": "72",
+      "source_url": "http://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
+    },
+    {
+      "id": "KU-19",
+      "university": "Koç",
+      "topic": "hazırlık",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Koç Üniversitesi'nde İngilizce hazırlığı geçmek için PTE Academic'ten en az kaç puan gerekir?",
+      "expected": "67",
+      "source_url": "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
+    },
+    {
+      "id": "BILKENT-19",
+      "university": "Bilkent",
+      "topic": "hazırlık",
+      "text": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için IELTS akademik sınavının genel ortalaması en az 6.5 olmalıdır (her bir bölümden en az 5.5 koşuluyla).\n\nANAHTAR: 6.5",
+      "links": 5,
+      "urls": [
+        "http://prep.bilkent.edu.tr/yeni-kayit-olacak-ogrenciler",
+        "https://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik",
+        "http://prep.bilkent.edu.tr/sss",
+        "https://prep.bilkent.edu.tr/en/exemption-through-external-exams",
+        "http://prep.bilkent.edu.tr/ielts"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için IELTS Akademik genel ortalaması en az kaç olmalıdır?",
+      "expected": "6,5",
+      "source_url": "https://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik"
+    },
+    {
+      "id": "YTU-20",
+      "university": "YTÜ",
+      "topic": "öğretmenler",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "YTÜ Bilgisayar Mühendisliği Bölümü'nün kendi sitesine göre bölümde kaç öğretim üyesi var?",
+      "expected": "21",
+      "source_url": "https://www.ce.yildiz.edu.tr"
+    },
+    {
+      "id": "ITU-20",
+      "university": "İTÜ",
+      "topic": "ders programı",
+      "text": "İTÜ Bilgisayar Mühendisliği Bölümü ilk olarak 1980 yılında \"Kontrol ve Bilgisayar Mühendisliği\" adıyla kurulmuştur.\n\nANAHTAR: 1980",
+      "links": 4,
+      "urls": [
+        "https://bm.itu.edu.tr",
+        "https://bbf.itu.edu.tr",
+        "https://bbf.itu.edu.tr/hakkimizda",
+        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Bilgisayar Mühendisliği Bölümü ilk olarak hangi yıl \"Kontrol ve Bilgisayar Mühendisliği\" adıyla kuruldu?",
+      "expected": "1980",
+      "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
+    },
+    {
+      "id": "ODTU-20",
+      "university": "ODTÜ",
+      "topic": "hazırlık",
+      "text": "ODTÜ-SUNY ortak lisans programlarına başlayan bir öğrencinin hazırlıktan muaf olabilmesi için ODTÜ İngilizce Yeterlik Sınavı'ndan (İYS) en az 65 puan alması gerekmektedir.\n\nANAHTAR: 65",
+      "links": 2,
+      "urls": [
+        "https://suny.metu.edu.tr/egitim-dili",
+        "https://ncc.metu.edu.tr/tr/sfl/iys_genel_bilgiler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ-SUNY ortak lisans programlarına başlayan bir öğrencinin hazırlıktan muaf olması için ODTÜ İngilizce Yeterlik Sınavı'ndan en az kaç puan alması gerekir?",
+      "expected": "65",
+      "source_url": "https://suny.metu.edu.tr/egitim-dili"
+    },
+    {
+      "id": "BOUN-20",
+      "university": "Boğaziçi",
+      "topic": "yönetmelik",
+      "text": "Boğaziçi Üniversitesi'nde lisans programlarının azami süresi, İngilizce hazırlık programında geçirilen süre hariç on dört yarıyıldır.\n\nANAHTAR: On dört yarıyıl",
+      "links": 2,
+      "urls": [
+        "http://www.boun.edu.tr/tr/pages/bogazici-universitesi-lisans-egitim-ve-ogreti/657",
+        "https://ogrenciler.bogazici.edu.tr/Home/SubPage/harclarveucretler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nde lisans programlarının azami süresi, hazırlık hariç kaç yarıyıldır?",
+      "expected": "14|on dört",
+      "source_url": "http://www.boun.edu.tr/tr/pages/bogazici-universitesi-lisans-egitim-ve-ogreti/657"
+    },
+    {
+      "id": "HU-20",
+      "university": "Hacettepe",
+      "topic": "öğretmenler",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği'nde Yapay Zeka Anabilim Dalı Başkanı Prof. Dr. Ebru Akçapınar Sezer'dir.\n\nANAHTAR: Prof. Dr. Ebru Akçapınar Sezer",
+      "links": 1,
+      "urls": [
+        "https://tanitim.cs.hacettepe.edu.tr/akademik_kadro.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Bilgisayar Mühendisliği'nde Yapay Zeka Anabilim Dalı Başkanı kimdir?",
+      "expected": "Sezer",
+      "source_url": "https://tanitim.cs.hacettepe.edu.tr/akademik_kadro.html"
+    },
+    {
+      "id": "AU-20",
+      "university": "Ankara",
+      "topic": "kütüphane",
+      "text": "Ankara Üniversitesi öğrencileri kütüphane üyeliğini OBS sisteminden kütüphane kaydı sekmesine tıklayarak bilgilerini doğrulayıp online olarak yapabilir.\n\nANAHTAR: OBS",
+      "links": 3,
+      "urls": [
+        "https://kutuphane.ankara.edu.tr/sss",
+        "https://kutuphane.ankara.edu.tr/faq_category/genel-bilgi",
+        "https://adaletmyo.ankara.edu.tr/kutuphane"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi öğrencileri kütüphane üyeliğini çevrim içi olarak hangi sistemden yapar?",
+      "expected": "OBS|Öğrenci Bilgi Sistemi",
+      "source_url": "https://kutuphane.ankara.edu.tr/sss"
+    },
+    {
+      "id": "EGE-20",
+      "university": "Ege",
+      "topic": "ulaşım",
+      "text": "Ege Üniversitesi Kampüsü'ne şehir merkezinden metro, kamu toplu taşıma araçları ve dolmuş gibi çeşitli kitle ulaşım araçlarından yararlanarak ortalama 20 dakikada ulaşılan kampüs içinde de ücretsiz otobüs seferleri düzenlenmektedir.\n\nANAHTAR: 20 dakika",
+      "links": 2,
+      "urls": [
+        "https://ebp.ege.edu.tr/sayfa/isim-ve-adres",
+        "http://egetercih.ege.edu.tr/sorular.php"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Kampüsü'ne şehir merkezinden toplu taşımayla ortalama kaç dakikada ulaşılır?",
+      "expected": "20|yirmi",
+      "source_url": "http://egetercih.ege.edu.tr/sorular.php"
+    },
+    {
+      "id": "MU-20",
+      "university": "Marmara",
+      "topic": "öğretmenler",
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği bölüm başkan yardımcısı olan doçentler Doç. Dr. Ömer Korçak ve Doç. Dr. Betül Demiröz Boz'dur.\nANAHTAR: Doç. Dr. Ömer Korçak, Doç. Dr. Betül Demiröz Boz",
+      "links": 2,
+      "urls": [
+        "https://cse-eng.marmara.edu.tr/akademik-kadro/ogretim-uyeleri",
+        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/2013/Tanitim%202021/brosur_TR_Agustos2021.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği bölüm başkan yardımcısı olan doçent kimdir?",
+      "expected": "Korçak",
+      "source_url": "https://cse-eng.marmara.edu.tr/akademik-kadro/ogretim-uyeleri"
+    },
+    {
+      "id": "KU-20",
+      "university": "Koç",
+      "topic": "yönetmelik",
+      "text": "Koç Üniversitesi'nin lisans yönetmeliğine göre öğrenim dili İngilizcedir.\n\nANAHTAR: İngilizce",
+      "links": 3,
+      "urls": [
+        "https://www.lexpera.com.tr/resmi-gazete/metin/koc-universitesi-lisans-egitim-ve-ogretim-yonetmeligi-22244",
+        "https://registrar.ku.edu.tr/wp-content/uploads/2024/07/Koc-Universitesi-Lisans-ve-Onlisans-Egitim-ve-Ogretim-Yonetmeligi-1.pdf",
+        "https://www.lexpera.com.tr/mevzuat/yonetmelikler/koc-universitesi-lisans-egitim-ve-ogretim-yonetmeligi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nin lisans yönetmeliğine göre öğrenim dili nedir?",
+      "expected": "İngilizce",
+      "source_url": "https://registrar.ku.edu.tr/yonetmelikler/lisans-egitim-ve-ogretim-yonetmeligi"
+    },
+    {
+      "id": "BILKENT-20",
+      "university": "Bilkent",
+      "topic": "hazırlık",
+      "text": "Bilkent Üniversitesi'nde İngilizce Hazırlık Programı muafiyeti için sunulan dış sınav sonuçları, girildiği tarihten itibaren 2 yıl geçerlidir.\n\nANAHTAR: 2 yıl",
+      "links": 4,
+      "urls": [
+        "http://prep.bilkent.edu.tr/yeni-kayit-olacak-ogrenciler",
+        "http://prep.bilkent.edu.tr/sss",
+        "https://w3.bilkent.edu.tr/www/af-kanunu-uygulama-esaslari",
+        "https://prep.bilkent.edu.tr/en/frequently-asked-questions-faqs"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi'nde hazırlık muafiyeti için sunulan dış sınav sonuçları kaç yıl geçerlidir?",
+      "expected": "2|iki",
+      "source_url": "https://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik"
     }
   ]
 }

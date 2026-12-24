@@ -83,17 +83,19 @@ cd egitimfrontend && npx tsc --noEmit && npm run lint && npm run build
 
 | Ölçüm | Hedef | Sonuç | Örnek |
 |---|---|---|---|
-| Veritabanı doğruluğu | %90 | **%99,0** | 5.000 programın ilk 200'ü |
-| Web doğruluğu | %85 | **%84,5** | 200 sorunun 110'u |
-| Hız, 10 kullanıcı | %80 | ölçülmedi | |
+| Veritabanı doğruluğu | %90 | **%99,4** | 5.000 program |
+| Web doğruluğu | %85 | **%84,5** | 200 soru |
+| Hız, 5 kullanıcı | – | **%86,4** | 20 tur |
+| Hız, 10 kullanıcı | %80 | **%82,5** | 20 tur |
 
-- Web ölçümünde yönergeler ilk 50 soruya bakılarak iyileştirildi. Hiç bakılmamış 61 soruda doğruluk %78,7'dir.
+- Web doğruluğu hedefin bir yanıt altındadır: 200 sorunun 169'u doğru, hedef 170.
+- Web ölçümünde yönergeler ilk 50 soruya bakılarak iyileştirildi. Hiç bakılmamış 150 soruda doğruluk %82,0'dır. İlk 110 yanıt, son düzeltmelerden önceki sürümle toplandı.
 - Web sorularının doğru yanıtlarını henüz bir kişi kontrol etmedi. Bu yanıtlar, asistanın da kullandığı Tavily aramasıyla bulundu; sonuç bir miktar iyimser olabilir.
-- Kalan 90 soru, 4.800 program ve hız ölçümü ücretsiz Gemini kotası (dakikada 15, günde 500 istek) yüzünden yapılamadı.
+- Hız, tek isteğin ortalama süresinin (1,75 sn) aynı anda gelen isteklerin tamamının bitme süresine (10 kullanıcıda 2,12 sn) oranıdır. Yalnızca YÖK verisi soruları kullanıldı; web aramalı sorular ölçülmedi.
 
-Ayrıntılar: [veritabanı](egitimbackend/evals/reports/db_accuracy.md), [web](egitimbackend/evals/reports/web_accuracy.md).
+Ayrıntılar: [veritabanı](egitimbackend/evals/reports/db_accuracy.md), [web](egitimbackend/evals/reports/web_accuracy.md), [hız](egitimbackend/evals/reports/speed.md).
 
-Ölçümler arka uç çalışırken yapılır. Yarıda kalan ölçüm aynı komutla kaldığı yerden sürer. Ücretsiz Gemini kotasında `--parallel 2 --pause 8` ekleyin.
+Ölçümler arka uç çalışırken yapılır. Yarıda kalan ölçüm aynı komutla kaldığı yerden sürer. Ücretsiz Gemini kotası (dakikada 15, günde 500 istek) tam ölçüme yetmez; ücretli anahtar gerekir.
 
 ```bash
 cd egitimbackend

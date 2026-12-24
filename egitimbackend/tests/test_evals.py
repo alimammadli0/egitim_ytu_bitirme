@@ -1,5 +1,7 @@
 import json
+import ssl
 
+import httpx
 import pytest
 
 from app.yok import queries
@@ -185,3 +187,14 @@ async def test_grading_alone_asks_nothing(tmp_path, monkeypatch):
     await web_accuracy.run(limit=200, parallel=1, pause=0, fresh=False, grade_only=True)
     report = json.loads((tmp_path / "web_accuracy.json").read_text("utf-8"))
     assert (report["sample"], report["not_asked"], report["accuracy"]) == (1, 199, 1.0)
+
+
+async def test_asking_loads_no_certificates(monkeypatch):
+    """The measuring script's own work would count as the assistant's time."""
+    loads = []
+    real = ssl.create_default_context
+    monkeypatch.setattr(ssl, "create_default_context", lambda *a, **k: loads.append(1) or real(*a, **k))
+    monkeypatch.setattr(common.settings, "base_url", "http://127.0.0.1:1")  # nothing listens here
+    with pytest.raises(httpx.ConnectError):
+        await common.ask("x")
+    assert len(loads) == 0
