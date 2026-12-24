@@ -14,12 +14,23 @@ HERE = Path(__file__).parent
 DATA, REPORTS, RUNS = HERE / "data", HERE / "reports", HERE / "runs"
 
 
+class AgentFailed(Exception):
+    """An agent could not be reached, usually because of the model's quota."""
+
+
+def usable(reply: dict) -> dict:
+    failed = [step["agent"] for step in reply["steps"] if not step["ok"]]
+    if failed:
+        raise AgentFailed(", ".join(failed))
+    return reply
+
+
 async def ask(question: str, timeout: float = 180) -> dict:
     """Send a question the way the website does. Returns text, sources and steps."""
     async with httpx.AsyncClient(timeout=timeout) as http:
         response = await http.post(f"{settings.base_url}/api/ask", json={"question": question})
         response.raise_for_status()
-        return response.json()
+        return usable(response.json())
 
 
 class ResumableRun:

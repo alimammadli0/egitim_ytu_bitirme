@@ -93,7 +93,8 @@ def report(programs: list[dict], run: common.ResumableRun, batch: int) -> None:
 | {len(rows)} | {count['correct']} | {count['wrong']} | {count['unanswered']} | {len(programs) - len(rows)} |
 
 Programlar 2026 YÖK Atlas verisinden rastgele seçildi (seed 42, `evals/data/programs_5000.csv`), {batch}'li gruplar
-hâlinde soruldu ve verilen sıralamalar SQL ile karşılaştırıldı.
+hâlinde soruldu ve verilen sıralamalar SQL ile karşılaştırıldı. Model kotası yüzünden hata veren istekler
+değerlendirilmedi, yeniden soruldu.
 
 ## Hatalı örnekler
 

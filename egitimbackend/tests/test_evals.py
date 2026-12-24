@@ -80,3 +80,11 @@ def test_report_states_sample_date_and_model(tmp_path, monkeypatch):
 @pytest.mark.parametrize("value, shown", [(0.9049, "%90,5"), (1, "%100,0")])
 def test_percent(value, shown):
     assert common.percent(value) == shown
+
+
+def test_an_answer_with_a_failed_agent_is_a_failed_request():
+    """A quota error inside an agent says nothing about accuracy, so it must be asked again, not graded."""
+    good = {"text": "x", "steps": [{"agent": "yok", "ok": True}]}
+    assert common.usable(good) is good
+    with pytest.raises(common.AgentFailed):
+        common.usable({"text": "YÖK Atlas kaynağına ulaşılamadı", "steps": [{"agent": "yok", "ok": False}]})
