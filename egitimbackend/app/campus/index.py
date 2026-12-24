@@ -16,7 +16,6 @@ from google.genai.errors import ClientError
 from app import llm
 from app.config import ROOT, settings
 from app.text import fold
-from app.universities import match
 
 SOURCES: Path = ROOT / "sources"
 DORMS_PER_PASSAGE = 10
@@ -113,11 +112,11 @@ def university_names() -> list[str]:
 
 
 async def search(question: str, universities: Iterable[str] | None = None, k: int = 8) -> list[Passage]:
-    """The passages closest in meaning, limited to `universities` when given."""
+    """The passages closest in meaning, limited to `universities` (full names) when given."""
     passages, vectors = _load()
     rows = np.arange(len(passages))
     if universities is not None:
-        wanted = {fold(n) for u in universities for n in match(u, university_names())}
+        wanted = {fold(u) for u in universities}
         rows = np.array([i for i, p in enumerate(passages) if fold(p.university) in wanted], dtype=int)
     if len(rows) <= k:  # everything fits, so ranking would change nothing
         return [passages[i] for i in rows]

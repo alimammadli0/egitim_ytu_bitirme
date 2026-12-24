@@ -74,3 +74,19 @@ def test_normal_chat_sends_the_last_six_answered_messages(client, monkeypatch):
     assert chat(client, "normal_chat", "s8", session_id=sid).json()["message"] == "Yanıt"
     assert seen[0][0] == "s8" and [h["question"] for h in seen[0][1]] == ["s4", "s5", "s6"]
     assert chat(client, "normal_chat", "s", session_id="baska").status_code == 404
+
+
+def test_lists_saved_as_data_are_not_sent_as_conversation(client, monkeypatch):
+    seen = []
+
+    async def route(question, history=None):
+        seen.append(history)
+        return router.RoutedAnswer(text="Yanıt")
+
+    monkeypatch.setattr(router, "route", route)
+    sid = client.post("/api/sessions", json={"title": "x"}).json()["id"]
+    for i, answer in enumerate(["y0", '{"SAY": []}', "[]"]):
+        pair = client.post(f"/api/sessions/{sid}/pairs", json={"question": f"s{i}", "pair_index": i}).json()
+        client.patch(f"/api/pairs/{pair['id']}", json={"answer": answer})
+    chat(client, "normal_chat", "son", session_id=sid)
+    assert [h["answer"] for h in seen[0]] == ["y0"]

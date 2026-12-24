@@ -4,12 +4,11 @@ All matching goes through text.fold, so Turkish letters and case never matter.
 """
 import re
 import sqlite3
-from difflib import get_close_matches
 from functools import lru_cache
 
 from app import universities
 from app.config import settings
-from app.text import base, containing, fold
+from app.text import base, containing, fold, similar
 
 DEFAULT_YEAR = 2026
 
@@ -73,9 +72,7 @@ def resolve_departments(query: str, year: int = DEFAULT_YEAR) -> list[str]:
     exact = [n for n in names if base(n) == base(q)]
     if exact:
         return exact
-    return containing(q, names) or [
-        n for close in get_close_matches(q, [base(n) for n in names], n=1, cutoff=0.8)
-        for n in names if base(n) == close]
+    return containing(q, names)
 
 
 def _resolve_values(column: str, query: str, year: int) -> list[str]:
@@ -148,6 +145,10 @@ def search_programs(
     unknown = result.pop("unknown")
     if unknown:
         result["note"] = "Veritabanında bulunamadı: " + ", ".join(unknown)
+        maybe = [name for text, column in ((university, "uni_fold"), (department, "bolum_fold")) if text in unknown
+                 for name in similar(fold(text), _distinct(column, year))]
+        if maybe:
+            result["note"] += ". Yazım hatası varsa benzer adlar: " + ", ".join(maybe)
     return result
 
 

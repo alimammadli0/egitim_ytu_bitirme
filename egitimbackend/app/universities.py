@@ -1,6 +1,5 @@
 """Recognises universities by full name, part of a name, or abbreviation."""
 import re
-from difflib import get_close_matches
 
 from app.text import base, containing, fold
 
@@ -37,20 +36,23 @@ def _initials(name: str) -> str:
 
 
 def match(query: str, names: list[str]) -> list[str]:
-    """The universities a short piece of text refers to. Usually one, sometimes several, or none."""
+    """The universities a short piece of text refers to. Usually one, sometimes several, or none.
+
+    A name that is only similar is not a match: the answer would be about another university.
+    """
     folded = {fold(n): n for n in names}
     q = fold(query)
-    q = ALIASES.get(q, q)
+    q = ALIASES.get(q.removesuffix(" universitesi"), q)
     if not q:
         return []
     found = [n for n in folded if n == q or base(n) in (q, f"{q} universitesi")]
     if not found:
         same_initials = [n for n in folded if _initials(n) == q]
         found = same_initials if len(same_initials) == 1 else []
-    if not found:  # "ytu davutpasa": let the short name decide
+    if not found and "universitesi" not in q:  # "ytu davutpasa": let the short name decide
         found = [ALIASES[w] for w in q.split() if ALIASES.get(w) in folded][:1]
     if not found:
-        found = containing(q, list(folded)) or get_close_matches(q, list(folded), n=1, cutoff=0.8)
+        found = containing(q, list(folded))
     return [folded[n] for n in found]
 
 

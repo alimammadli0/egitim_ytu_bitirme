@@ -5,6 +5,7 @@ import pytest
 from app.yok import queries
 from evals import common, db_accuracy, web_accuracy
 from evals.common import ResumableRun
+from evals.speed import scores as speed_scores
 from evals.speed import speed
 
 
@@ -126,6 +127,19 @@ def test_web_report_counts_checked_and_unchecked_facts_separately():
     assert result["with_links"] == 0.5
 
 
+def test_web_report_shows_the_score_with_unanswered_requests_too():
+    rows = [{"id": "1", "university": "YTÜ", "topic": "yurt", "correct": True, "links": 1, "tools": []}]
+    data = web_accuracy.summary(rows, {"1": {"university": "YTÜ", "checked_by": ""}})
+    data |= {"target": 0.85, "not_asked": 1, "answers": []}
+    text = web_accuracy.markdown(data)
+    assert "%100,0" in text and "%50,0" in text and "Tavily" in text
+
+
+def test_speed_uses_averages_so_one_slow_round_is_not_hidden():
+    result = speed_scores({1: [3.0, 3.0, 3.0], 10: [3.0, 3.0, 9.0]})
+    assert result[10] == {"all_done": 5.0, "median": 3.0, "speed": 0.6}
+
+
 def test_questions_used_for_improving_are_scored_apart():
     """The prompts were improved after reading the first answers, so only the later ones are a fair test."""
     questions = {f"{u}-{n:02}": {"university": u, "checked_by": ""} for u in "ABCDEFGHIJ" for n in range(1, 7)}
@@ -156,3 +170,18 @@ def test_source_text_is_read_from_html_and_pdf():
     writer.add_blank_page(100, 100)
     writer.write(buffer)
     assert web_accuracy.page_text(buffer.getvalue(), "application/pdf") == ""  # not the raw bytes of the file
+
+
+async def test_grading_alone_asks_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "RUNS", tmp_path)
+    monkeypatch.setattr(common, "REPORTS", tmp_path)
+
+    async def ask(question):
+        raise AssertionError("asked a question")
+
+    monkeypatch.setattr(common, "ask", ask)
+    row = {"id": "YTU-01", "university": "YTÜ", "topic": "yurt", "text": "ANAHTAR: 72", "links": 1, "urls": [], "tools": []}
+    (tmp_path / "web_accuracy.jsonl").write_text(json.dumps(row) + "\n", "utf-8")
+    await web_accuracy.run(limit=200, parallel=1, pause=0, fresh=False, grade_only=True)
+    report = json.loads((tmp_path / "web_accuracy.json").read_text("utf-8"))
+    assert (report["sample"], report["not_asked"], report["accuracy"]) == (1, 199, 1.0)

@@ -125,3 +125,8 @@ async def test_agent_without_passages_says_so_without_asking_the_model(campus, m
     monkeypatch.setattr(llm, "generate", generate)
     reply = await campus_agent.answer("Koç Üniversitesi yurtları")
     assert reply.found is False and reply.sources == [] and "bulunamadı" in reply.text
+
+
+async def test_a_known_university_without_texts_does_not_get_a_similar_ones_texts(campus):
+    await index.build()
+    assert await index.search("yurt", universities=["YILDIZ TEKNİKER ÜNİVERSİTESİ"]) == []

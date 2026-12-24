@@ -1,5 +1,6 @@
 """Decides which agents answer a question, asks them in parallel and joins the answers."""
 import asyncio
+import logging
 import time
 from typing import Literal
 
@@ -8,6 +9,7 @@ from pydantic import BaseModel
 from app import llm
 from app.agents import AgentReply, Source, a2a
 
+log = logging.getLogger(__name__)
 AgentName = Literal["yok", "campus", "web"]
 LABELS = {"yok": "YÖK Atlas", "campus": "Kampüs/Yurt", "web": "Web"}
 
@@ -99,7 +101,11 @@ async def route(question: str, history: list[dict[str, str]] | None = None) -> R
         text = answered[0][1].text
     else:
         parts = "\n\n".join(f"[{LABELS[s.agent]}] {s.question}\n{r.text}" for s, r in answered)
-        text = await llm.generate(f"Kullanıcının sorusu: {question}\n\nYanıtlar:\n{parts}", MERGER)
+        try:
+            text = await llm.generate(f"Kullanıcının sorusu: {question}\n\nYanıtlar:\n{parts}", MERGER)
+        except Exception:  # the answers are already there; showing them unjoined is better than an error
+            log.exception("Could not join the answers")
+            text = "\n\n".join(f"**{LABELS[s.agent]}:** {r.text}" for s, r in answered)
     if missing:
         text += f"\n\nNot: {', '.join(missing)} kaynağına şu anda ulaşılamadı, bu yüzden yanıt eksik olabilir."
 

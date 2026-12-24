@@ -1,4 +1,5 @@
 """Answers questions about programs, scores, ranks and quotas using the MCP tools."""
+import re
 from typing import Any
 
 from mcp import Client
@@ -19,8 +20,10 @@ Kurallar:
 - Aynı bölümün burs, dil veya fakülte farkı olan satırları varsa hepsini farkıyla birlikte yaz. Soruda burs, dil veya fakülte belirtilmişse yalnızca ona uyan satırı kullan.
 - "(%30)" gibi ekleri olan öğretim dillerini aynen yaz.
 - siralama boşsa programın sıralaması olmadığını ya da dolmadığını söyle.
-- Kayıt bulunamazsa bunu açıkça söyle, sayı uydurma.
+- Kayıt bulunamazsa bunu açıkça söyle, sayı uydurma. Sorulan üniversite ya da bölümün yerine başka birinin verisini verme; yazım hatası açıksa doğru adla yeniden ara.
 - Soruda özel bir yanıt biçimi isteniyorsa yalnızca o biçimi kullan. Yoksa kısa ve düzenli yaz."""
+
+NOT_FOUND = "Bu soru için YÖK Atlas verilerinde bir kayıt bulunamadı. Üniversite ve bölüm adını yazarak yeniden sorabilirsiniz."
 
 
 def mcp_target() -> Any:
@@ -37,8 +40,12 @@ async def answer(question: str) -> AgentReply:
             return {"error": text} if result.is_error else result.structured_content or {"result": text}
 
         run = await llm.run_with_tools(question, SYSTEM, tools, call_tool)
+        if not run.calls and re.search(r"\d", run.text):  # a number the model did not look up
+            run = await llm.run_with_tools(f"{question}\n\nYanıtlamadan önce mutlaka araçlarla ara.", SYSTEM, tools, call_tool)
+            if not run.calls:
+                return AgentReply(text=NOT_FOUND, found=False)
 
-    years = sorted({c.arguments.get("year", 2026) for c in run.calls if c.name != "departments_for_career"})
+    years = sorted({c.arguments.get("year") or 2026 for c in run.calls if c.name != "departments_for_career"})
     if any(c.name == "compare_years" for c in run.calls):
         years = [2024, 2025, 2026]
     sources = [Source(kind="yok", title=f"YÖK Atlas {', '.join(str(int(y)) for y in years)}".strip(),

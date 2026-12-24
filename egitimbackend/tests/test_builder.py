@@ -105,3 +105,51 @@ def test_find_departments_without_ranks_and_with_several_cities(db):
     assert {r["İl"] for r in rows} == {"Iğdır", "İstanbul"}
     assert json.dumps(rows)
     assert all(r["Sıralama"] for r in rows)  # programs nobody entered have no rank to show
+
+
+@pytest.fixture
+def quotas(db):
+    """Ordinary programs next to quotas and universities most students cannot or did not choose."""
+    names = ["Tıp", "Tıp (KKTC Uyruklu)", "Tıp (M.T.O.K.)", "Tıp (Ankara) (Erkek) (Milli Savunma Bakanlığı Adına)",
+             "Tıp (İngilizce)"]
+    rows = [program(f"70000000{i}", "X ÜNİVERSİTESİ", n, f"1.{i}00") for i, n in enumerate(names)]
+    rows += [program("700000010", "Y ÜNİVERSİTESİ", "Tıp", "1.200", universite_turu="KKTC"),
+             program("700000011", "Z ÜNİVERSİTESİ", "Tıp", "1.250", universite_turu="Vakıf")]
+    build(db, TABLES | {"2026_YOK_ATLAS_VERILERI": rows})
+    queries.clear_cache()
+
+
+async def test_quotas_reserved_for_others_are_not_recommended(quotas):
+    rows = (await builder.build_list(prefs(1_000)))["SAY"]
+    assert {r["department"] for r in rows} == {"Tıp", "Tıp (İngilizce)"}
+    assert {r["Bölüm Adı"] for r in builder.find_departments(criteria(departments=["Tıp"]))} == {"Tıp", "Tıp (İngilizce)"}
+
+
+async def test_a_reserved_quota_is_kept_when_the_student_chose_exactly_that(quotas):
+    chosen = {"score_type_departments": {"SAY": ["Tıp (M.T.O.K.)"]}}
+    assert {r["department"] for r in (await builder.build_list(prefs(1_000, **chosen)))["SAY"]} == {"Tıp (M.T.O.K.)"}
+
+
+@pytest.mark.parametrize("both", ["Her İkisi", "Her Ikisi"])
+async def test_both_means_state_and_foundation_but_not_cyprus_or_abroad(quotas, both):
+    rows = (await builder.build_list(prefs(1_000, university_type=both)))["SAY"]
+    assert {r["university_type"] for r in rows} == {"Devlet", "Vakıf"}
+
+
+async def test_career_whose_departments_are_not_in_the_data_gives_no_other_departments(db):
+    tables = TABLES | {"meslek_bolum": [{"meslek_id": "muzik-ogretmeni", "bolum_adi": "Müzik Öğretmenliği",
+                                         "ogretim_duzeyi": "Lisans", "yakin_yol": False}]}
+    tables["2026_YOK_ATLAS_VERILERI"] = [program("710000001", "X ÜNİVERSİTESİ", "Fizik Öğretmenliği", "1.500")]
+    build(db, tables)
+    queries.clear_cache()
+    result = await builder.build_list(prefs(1_000, score_type_careers={"SAY": "müzik öğretmeni olmak istiyorum"}))
+    assert result["SAY"] == []
+
+
+async def test_department_names_with_a_comma_stay_whole(db):
+    name = "İngilizce, Fransızca Mütercim ve Tercümanlık"
+    build(db, TABLES | {"2026_YOK_ATLAS_VERILERI": [program("720000001", "X ÜNİVERSİTESİ", name, "1.500"),
+                                                  program("720000002", "X ÜNİVERSİTESİ", "İngilizce Öğretmenliği", "1.600")]})
+    queries.clear_cache()
+    result = await builder.build_list(prefs(1_000, score_type_departments={"SAY": [name]}))
+    assert [r["department"] for r in result["SAY"]] == [name]

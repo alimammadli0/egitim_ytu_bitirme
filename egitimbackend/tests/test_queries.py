@@ -86,3 +86,25 @@ def test_career_sentence_finds_departments(db):
 
 def test_filler_words_do_not_match_a_career(db):
     assert departments_for_career("doktor olmak istiyorum") == []
+
+
+@pytest.mark.parametrize("asked", ["Hogwarts Üniversitesi", "Oxford Üniversitesi", "Zirve Üniversitesi",
+                                   "Yıldırım Teknik Üniversitesi", "İTÜ Bilim Üniversitesi"])
+def test_a_university_we_do_not_have_is_never_replaced_by_another(db, asked):
+    result = search_programs(university=asked)
+    assert result["total"] == 0 and asked in result["note"]
+
+
+@pytest.mark.parametrize("asked", ["Oyun Mühendisliği", "Astroloji", "Resim Öğretmenliği", "Tarih Ekonomisi"])
+def test_a_department_we_do_not_have_is_never_replaced_by_another(db, asked):
+    assert search_programs(department=asked)["total"] == 0
+
+
+def test_a_typo_gets_a_suggestion_instead_of_a_silent_replacement(db):
+    result = search_programs(university="yıldzı teknik", department="bilgisayr mühendisliği")
+    assert result["total"] == 0
+    assert "yildiz teknik universitesi" in result["note"] and "bilgisayar muhendisligi" in result["note"]
+
+
+def test_abbreviation_with_the_word_university_still_works(db):
+    assert unis(university="İTÜ Üniversitesi") == {ITU}

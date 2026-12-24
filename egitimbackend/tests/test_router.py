@@ -108,3 +108,18 @@ async def test_campus_reply_stays_when_web_cannot_help_either(agents, web):
     result = await router.route("X yurdu?")
     assert result.text.startswith("yerelde bulunamadı")
     assert [s.agent for s in result.steps] == ["campus", "web"]
+
+
+async def test_answers_survive_when_joining_them_fails(agents, monkeypatch):
+    agents.plan, agents.replies = two_tasks(), {"yok": "31.961", "web": "Metro ile gidilir."}
+    plan = llm.generate
+
+    async def generate(prompt, system=None, schema=None):
+        if schema:
+            return await plan(prompt, system, schema)
+        raise RuntimeError("429")
+
+    monkeypatch.setattr(llm, "generate", generate)
+    result = await router.route("İTÜ sıralaması ve ulaşımı?")
+    assert "31.961" in result.text and "Metro ile gidilir." in result.text
+    assert [s.kind for s in result.sources] == ["yok", "web"]

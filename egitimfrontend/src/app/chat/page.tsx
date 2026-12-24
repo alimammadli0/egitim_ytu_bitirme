@@ -326,7 +326,7 @@ export default function ChatPage() {
       // Since ChatAPI now ensures response is always a JSON string, parse it directly
       const responseJson = JSON.parse(responseText);
       
-      // Extract recommendations from all score types (EA, SAY, SOZ, DİL, TYT, ÖZEL YETENEK)
+      // Extract recommendations from all score types (EA, SAY, SÖZ, DİL, TYT)
       let allRecommendations: Recommendation[] = [];
       
       // Check if response has the wrapping "response" key or is direct
@@ -417,7 +417,7 @@ export default function ChatPage() {
         
         const noRecMessage: Message = {
           id: `no-rec-${Date.now()}`,
-          text: "Tercih listesi oluşturulamadı. Uygun bölüm bulunamadı, kriterlerinizi genişletin.",
+          text: "Tercih listesi oluşturulamadı. Uygun bölüm bulunamadı, kriterlerinizi genişletin. Müzik, resim gibi özel yetenek sınavıyla öğrenci alan bölümler bu asistanda yer almaz.",
           isUser: false,
           timestamp: new Date()
         };
@@ -934,7 +934,7 @@ export default function ChatPage() {
     
     switch (step) {
       case 'score_types':
-        questionText = "🎯 **TEMEL BİLGİLER**\n\n📚 Hangi puan türlerinde sınava girdiniz? (Birden fazla seçebilirsiniz)";
+        questionText = "🎯 **TEMEL BİLGİLER**\n\n📚 Hangi puan türlerinde sınava girdiniz? (Birden fazla seçebilirsiniz)\n\nℹ️ Özel yetenek sınavıyla öğrenci alan bölümler bu asistanda yer almaz.";
         hasChoices = true;
         break;
       case 'rankings':
@@ -1202,7 +1202,6 @@ export default function ChatPage() {
             { value: 'SÖZ', text: 'SÖZ' },
             { value: 'DİL', text: 'DİL' },
             { value: 'TYT', text: 'TYT' },
-            { value: 'ÖZEL YETENEK', text: 'ÖZEL YETENEK' },
             { value: 'COMPLETE', text: '✅ Seçimi Tamamla' }
           ];
         case 'university_type':
@@ -1271,7 +1270,6 @@ export default function ChatPage() {
             { value: 'SÖZ', text: 'SÖZ' },
             { value: 'DİL', text: 'DİL' },
             { value: 'TYT', text: 'TYT' },
-            { value: 'ÖZEL YETENEK', text: 'ÖZEL YETENEK' },
             { value: 'COMPLETE', text: '✅ Seçimi Tamamla' }
           ];
         default:
@@ -1383,7 +1381,7 @@ export default function ChatPage() {
       });
     }
     // Reuse existing preference handler to keep flow/summary consistent
-    await handlePreferenceResponse(departments.join(', '), departments.join(', '));
+    await handlePreferenceResponse(departments.join(', '), departments.join(', '), departments);
     // Reset local selection for next score type iteration
     setSelectedDepartments([]);
   };
@@ -1701,7 +1699,7 @@ export default function ChatPage() {
   };
 
   // Function to handle preference responses
-  const handlePreferenceResponse = async (response: string, displayText?: string) => {
+  const handlePreferenceResponse = async (response: string, displayText?: string, chosenDepartments?: string[]) => {
     // Allow empty responses for optional steps like career, cities, and languages
     if (!response.trim() && !['career', 'cities', 'languages'].includes(preferenceStep)) return;
 
@@ -1772,7 +1770,8 @@ export default function ChatPage() {
         if (!newPreferenceData.score_type_departments) {
           newPreferenceData.score_type_departments = {};
         }
-        newPreferenceData.score_type_departments[currentScoreTypeForDept] = response.split(',').map(dept => dept.trim()).filter(dept => dept);
+        // Some names contain a comma, so a selection from the list is used as it is.
+        newPreferenceData.score_type_departments[currentScoreTypeForDept] = chosenDepartments ?? response.split(',').map(dept => dept.trim()).filter(dept => dept);
         
         // Check if we need to ask for more departments
         if (currentDepartmentStep < selectedScoreTypes.length - 1) {
@@ -2246,7 +2245,7 @@ export default function ChatPage() {
       if (error) {
         console.error('Error sending message:', error);
         
-        const errorText = "Şu anda bağlantı sorunları yaşıyorum. Lütfen kısa süre sonra tekrar deneyin.";
+        const errorText = error; // already a clear Turkish message
         
         // Save error message to database for diagnosis if we have a qaPairId
         if (qaPairId) {
