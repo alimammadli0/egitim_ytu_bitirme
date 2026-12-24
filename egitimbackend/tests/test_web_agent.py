@@ -1,3 +1,5 @@
+import json
+
 import httpx
 import pytest
 
@@ -103,3 +105,17 @@ async def test_search_keeps_the_relevant_part_of_a_long_page(monkeypatch):
     first, second = await web_agent.search("yemekhane ücreti ne kadar")
     assert "40 TL" in first.text and "kısa özet" in first.text and len(first.text) < 7000
     assert second.text == "yalnızca özet" and seen["auth"] == "Bearer gizli"
+
+
+async def test_search_prefers_university_sites_and_leaves_out_tavilys_own_pages(monkeypatch):
+    """Tavily also returns its own summaries as pages; they are not a source a student can check."""
+    sent = {}
+
+    def tavily(request):
+        sent.update(json.loads(request.content))
+        return httpx.Response(200, json={"results": []})
+
+    monkeypatch.setattr(web_agent, "_transport", httpx.MockTransport(tavily))
+    await web_agent.search("yurt")
+    assert sent["exclude_domains"] == ["tavily.com"]
+    assert (sent["include_domains"], sent["include_domains_mode"]) == (["edu.tr"], "prefer")

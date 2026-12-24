@@ -3,7 +3,7 @@ import json
 import pytest
 
 from app.yok import queries
-from evals import common, db_accuracy
+from evals import common, db_accuracy, web_accuracy
 from evals.common import ResumableRun
 from evals.speed import speed
 
@@ -88,3 +88,71 @@ def test_an_answer_with_a_failed_agent_is_a_failed_request():
     assert common.usable(good) is good
     with pytest.raises(common.AgentFailed):
         common.usable({"text": "YÖK Atlas kaynağına ulaşılamadı", "steps": [{"agent": "yok", "ok": False}]})
+
+
+@pytest.mark.parametrize("answer, keywords, ok", [
+    ("Açıklama.\nANAHTAR: 1911", "1911", True),
+    ("Açıklama.\n**ANAHTAR:** Ayazağa Kampüsü", "ayazaga", True),           # case, accents and bold are ignored
+    ("ANAHTAR: İTÜ Gölet", "itu golet", True),
+    ("ANAHTAR: Davutpaşa'da", "Davutpaşa", True),                            # suffix after an apostrophe
+    ("ANAHTAR: 1.500 kişi", "1500", True),
+    ("ANAHTAR: 4.500,00 ₺", "4500", True),
+    ("ANAHTAR: ₺2.180.000,00", "2180000", True),
+    ("ANAHTAR: 6.5", "6,5", True),
+    ("ANAHTAR: 60,00 TL", "60", True),
+    ("ANAHTAR: 17.00", "17:00|17.00", True),
+    ("ANAHTAR: 6,0", "6,5", False),
+    ("ANAHTAR: tıp", "hukuk|tıp", True),                                     # any alternative
+    ("ANAHTAR: 120", "12", False),
+    ("ANAHTAR: 12,5", "12", False),
+    ("1911 yılında kuruldu.\nANAHTAR: bilinmiyor", "1911", False),           # only the last line counts
+    ("1911 yılında kuruldu.", "1911", False),                                # line missing
+    ("ANAHTAR:", "1911", False),
+    ("ANAHTAR: 1908, 1909, 1910, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918", "1911", False),  # a list of guesses
+])
+def test_keyword_match(answer, keywords, ok):
+    assert web_accuracy.keyword_match(answer, keywords) is ok
+
+
+def test_web_report_counts_checked_and_unchecked_facts_separately():
+    rows = [{"id": "1", "university": "YTÜ", "topic": "yurt", "correct": True, "links": 2, "tools": ["web_search"]},
+            {"id": "2", "university": "YTÜ", "topic": "ulaşım", "correct": False, "links": 0, "tools": []}]
+    questions = {"1": {"university": "YTÜ", "checked_by": "Ali"}, "2": {"university": "YTÜ", "checked_by": ""}}
+    result = web_accuracy.summary(rows, questions)
+    assert result["accuracy"] == 0.5 and result["sample"] == 2
+    assert result["checked"] == {"sample": 1, "accuracy": 1.0}
+    assert result["unchecked"] == {"sample": 1, "accuracy": 0.0}
+    assert result["by_topic"]["yurt"] == {"sample": 1, "accuracy": 1.0}
+    assert result["with_links"] == 0.5
+
+
+def test_questions_used_for_improving_are_scored_apart():
+    """The prompts were improved after reading the first answers, so only the later ones are a fair test."""
+    questions = {f"{u}-{n:02}": {"university": u, "checked_by": ""} for u in "ABCDEFGHIJ" for n in range(1, 7)}
+    rows = [{"id": key, "correct": key.endswith("06"), "links": 1, "topic": "yurt", "university": key[0]}
+            for key in questions]
+    assert web_accuracy.summary(rows, questions)["unseen"] == {"sample": 10, "accuracy": 1.0}
+
+
+def test_web_questions_are_complete():
+    rows = web_accuracy.load()
+    assert len(rows) == 200 and len({r["question"] for r in rows.values()}) == 200
+    universities = [r["university"] for r in rows.values()]
+    assert len(set(universities)) == 10 and all(universities.count(u) == 20 for u in universities)
+    assert all(r["keywords"] and r["collected_on"] and r["source_url"].startswith("http") for r in rows.values())
+    first = web_accuracy.spread(rows, 50)
+    assert len({rows[i]["university"] for i in first}) == 10  # a small run covers every university
+
+
+def test_source_text_is_read_from_html_and_pdf():
+    page = b"<style>x{}</style><td>\xc3\x9c\xc3\xa7&nbsp;Ki\xc5\x9filik</td><td>80.730 TL</td><script>51600</script>"
+    text = web_accuracy.page_text(page, "text/html; charset=utf-8")
+    assert web_accuracy.contains(text, "80730") and web_accuracy.contains(text, "üç kişilik")
+    assert not web_accuracy.contains(text, "51600")
+    from pypdf import PdfWriter
+    import io
+    buffer = io.BytesIO()
+    writer = PdfWriter()
+    writer.add_blank_page(100, 100)
+    writer.write(buffer)
+    assert web_accuracy.page_text(buffer.getvalue(), "application/pdf") == ""  # not the raw bytes of the file

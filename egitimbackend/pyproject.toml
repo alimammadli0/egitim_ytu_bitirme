@@ -16,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pypdf>=7.4.2",
     "pytest>=8",
     "pytest-asyncio>=0.24",
     "pytest-xdist>=3.9.0",
