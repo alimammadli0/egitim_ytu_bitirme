@@ -1,6 +1,6 @@
 # AI Rehberim revival: design
 
-Date: 2026-12-24. Status: waiting for approval.
+Date: 2026-12-24. Status: approved 2026-12-25, with Ali's test definitions and git decision added.
 
 ## Why
 
@@ -96,23 +96,34 @@ Career goals use `meslek_bolum` first, and the model only when nothing matches.
 
 ## Tests from the proposal
 
-| Test | How | Proposal target |
-|---|---|---|
-| Database accuracy | Questions generated from random `yok.db` rows, with numbers compared by code | 5,000 questions, 90% |
-| Web accuracy | 200 questions on 10 universities, with reference answers checked by a person | 85% |
-| Speed | Several users at once, response times recorded | 80% |
+Defined by Ali on 2026-12-25.
 
-- Runs can be stopped and resumed, and the number of questions is a setting. We start with about 200 database and 50 web questions and grow from there.
-- The proposal does not define "80% speed". Definition used here: 80% of answers arrive within 10 seconds with 10 users at once.
-- Every report states the sample size, date and model.
+**1. Database accuracy. Target: 4,500 of 5,000 (90%).**
+- 5,000 programs are picked at random from the YÖK Atlas data and kept in a fixed CSV file.
+- The system is asked about them in batches and must answer in a fixed form: `Üniversite - Bölüm - Sıralama`.
+- A plain SQL lookup compares each answer with the real rank.
+- The 2026 table has 18,251 programs with a rank, so there are enough. University and department alone identify only about half of them, so each question also gives faculty, fee type, language and teaching type.
+
+**2. Web accuracy. Target: 170 of 200 (85%).**
+- 10 universities, 20 questions each, about dorms, campus, curriculum, fees, teaching staff and similar topics.
+- The facts are collected from the internet first and stored with their links.
+- Each answer records which tools were used and, for web search, the links.
+- The model ends its answer with a keyword line, and code compares that keyword with the stored fact.
+
+**3. Speed. Target: 80% at 10 users.**
+- `speed = average time of a single request / time until all N simultaneous requests finish`
+- Ali's example: 3 s for one user, 3.3 s for 5 users (91%) and 3.5 s for 10 users (86%). With a 3 s single request, 10 users must finish within 3.75 s.
+- Requests run in parallel and must not wait for each other.
+
+Runs can be stopped and resumed, and the number of questions is a setting. Every report states the sample size, date and model. A small run is reported as a small run.
 
 Ordinary automated tests cover data import, MCP tools, the list formula and accounts.
 
 ## Builder's calls, open to correction
 
-- ACP has merged into A2A, so the A2A SDK is used. The report should explain this in one paragraph.
+- ACP has merged into A2A, so the A2A SDK is used (approved by Ali). The report should explain this in one paragraph.
 - Main model: Gemini Flash-Lite, which answered in 0.6 seconds in a quick check. The model name is a setting.
-- `egitimbackend` gets its own git repository, with `.env` ignored. Website work happens on a branch named `revive`, and nothing is pushed without asking.
+- One new git repository at the project root holds both parts, with a fresh history. Claude commits; Ali creates the GitHub repository and pushes (decided by Ali). `.env` files and the proposal PDF, which contains phone numbers, are ignored.
 - `last_final3_runpod.py`, its Dockerfile, `uniler_tamami.db` and the old notes stay until the new backend replaces them, then go.
 
 ## Risks

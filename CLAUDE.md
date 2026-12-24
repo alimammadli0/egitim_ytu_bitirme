@@ -6,14 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 AI Rehberim (airehberim.com): a Turkish-language assistant that turns a YKS exam ranking into a university preference list and answers questions about universities. UI text, prompts, database columns and most backend comments are in Turkish.
 
-This root folder is not a git repository. It holds two separate projects:
+One git repository (started 2026-12-25 with a fresh history) holds two parts:
 
-- `egitimfrontend/`: the product. Next.js 15 App Router, React 19, Tailwind 4. Own git repo.
-- `egitimbackend/`: the answer API. A single-file Python RunPod serverless worker. **Not under version control**, so there is no history to recover edits from.
+- `egitimfrontend/`: the product. Next.js 15 App Router, React 19, Tailwind 4.
+- `egitimbackend/`: the answer API. A single-file Python RunPod serverless worker, being replaced.
 
 `21011907_20011916.pdf` is the approved graduation project proposal and defines the scope: MCP, RAG, ACP, tool calling, multi-agent routing, web search, and accuracy/speed tests.
 
-Run git commands inside the relevant subproject.
+**A rewrite is planned.** Read `docs/superpowers/specs/2026-12-24-revival-design.md` and `docs/superpowers/plans/2026-12-25-revival.md` first. The sections below describe the old code, whose external services (Supabase, OpenAI, Qdrant) no longer work.
+
+Commit locally only. Ali creates the GitHub repository and pushes. The proposal PDF is git-ignored because it contains phone numbers.
 
 ## Commands
 
