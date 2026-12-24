@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# contains student phone numbers and emails
+21011907_20011916.pdf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# generated data (rebuilt by scripts)
+egitimbackend/data/*.db
+egitimbackend/data/*.npz
+
+# node
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# editor / OS
+.history/
+.DS_Store

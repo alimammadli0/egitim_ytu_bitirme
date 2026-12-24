@@ -1,0 +1,410 @@
+{
+  "generated": "2025-07-15T15:11:31.326Z",
+  "totalFiles": 33,
+  "totalUniversities": 205,
+  "files": [
+    {
+      "filename": "atlas_1.json",
+      "universities": [
+        "ABDULLAH GÜL ÜNİVERSİTESİ",
+        "ACIBADEM MEHMET ALİ AYDINLAR ÜNİVERSİTESİ",
+        "ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+        "ADIYAMAN ÜNİVERSİTESİ",
+        "AFYON KOCATEPE ÜNİVERSİTESİ",
+        "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+        "AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ",
+        "AKDENİZ ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_2.json",
+      "universities": [
+        "AKSARAY ÜNİVERSİTESİ",
+        "ALANYA ALAADDİN KEYKUBAT ÜNİVERSİTESİ",
+        "ALANYA ÜNİVERSİTESİ",
+        "ALTINBAŞ ÜNİVERSİTESİ",
+        "AMASYA ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_3.json",
+      "universities": [
+        "ANADOLU ÜNİVERSİTESİ",
+        "ANKARA BİLİM ÜNİVERSİTESİ",
+        "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+        "ANKARA MEDİPOL ÜNİVERSİTESİ",
+        "ANKARA MÜZİK VE GÜZEL SANATLAR ÜNİVERSİTESİ",
+        "ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ"
+      ],
+      "count": 6
+    },
+    {
+      "filename": "atlas_4.json",
+      "universities": [
+        "ANKARA ÜNİVERSİTESİ",
+        "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ",
+        "ANTALYA BELEK ÜNİVERSİTESİ",
+        "ANTALYA BİLİM ÜNİVERSİTESİ",
+        "ARDAHAN ÜNİVERSİTESİ",
+        "ARTVİN ÇORUH ÜNİVERSİTESİ",
+        "ATAŞEHİR ADIGÜZEL MESLEK YÜKSEKOKULU"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_5.json",
+      "universities": [
+        "ATATÜRK ÜNİVERSİTESİ",
+        "ATILIM ÜNİVERSİTESİ",
+        "AVRASYA ÜNİVERSİTESİ"
+      ],
+      "count": 3
+    },
+    {
+      "filename": "atlas_6.json",
+      "universities": [
+        "AYDIN ADNAN MENDERES ÜNİVERSİTESİ",
+        "BAHÇEŞEHİR ÜNİVERSİTESİ",
+        "BALIKESİR ÜNİVERSİTESİ",
+        "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
+        "BARTIN ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_7.json",
+      "universities": [
+        "BAŞKENT ÜNİVERSİTESİ",
+        "BATMAN ÜNİVERSİTESİ",
+        "BAYBURT ÜNİVERSİTESİ",
+        "BEYKOZ ÜNİVERSİTESİ",
+        "BEZM-İ ÂLEM VAKIF ÜNİVERSİTESİ",
+        "BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ",
+        "BİNGÖL ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_8.json",
+      "universities": [
+        "BİRUNİ ÜNİVERSİTESİ",
+        "BİTLİS EREN ÜNİVERSİTESİ",
+        "BOĞAZİÇİ ÜNİVERSİTESİ",
+        "BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ",
+        "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
+        "BURSA TEKNİK ÜNİVERSİTESİ"
+      ],
+      "count": 6
+    },
+    {
+      "filename": "atlas_9.json",
+      "universities": [
+        "BURSA ULUDAĞ ÜNİVERSİTESİ",
+        "ÇAĞ ÜNİVERSİTESİ",
+        "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ",
+        "ÇANKAYA ÜNİVERSİTESİ",
+        "ÇANKIRI KARATEKİN ÜNİVERSİTESİ",
+        "ÇUKUROVA ÜNİVERSİTESİ",
+        "DEMİROĞLU BİLİM ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_10.json",
+      "universities": [
+        "DİCLE ÜNİVERSİTESİ",
+        "DOĞUŞ ÜNİVERSİTESİ",
+        "DOKUZ EYLÜL ÜNİVERSİTESİ",
+        "DÜZCE ÜNİVERSİTESİ"
+      ],
+      "count": 4
+    },
+    {
+      "filename": "atlas_11.json",
+      "universities": [
+        "EGE ÜNİVERSİTESİ",
+        "ERCİYES ÜNİVERSİTESİ",
+        "ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ",
+        "ERZURUM TEKNİK ÜNİVERSİTESİ",
+        "ESKİŞEHİR OSMANGAZİ ÜNİVERSİTESİ",
+        "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
+        "FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_12.json",
+      "universities": [
+        "FENERBAHÇE ÜNİVERSİTESİ",
+        "FIRAT ÜNİVERSİTESİ",
+        "GALATASARAY ÜNİVERSİTESİ",
+        "GAZİ ÜNİVERSİTESİ",
+        "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+        "GAZİANTEP ÜNİVERSİTESİ",
+        "GEBZE TEKNİK ÜNİVERSİTESİ",
+        "GİRESUN ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_13.json",
+      "universities": [
+        "GÜMÜŞHANE ÜNİVERSİTESİ",
+        "HACETTEPE ÜNİVERSİTESİ",
+        "HAKKARİ ÜNİVERSİTESİ",
+        "HALİÇ ÜNİVERSİTESİ",
+        "HARRAN ÜNİVERSİTESİ",
+        "HASAN KALYONCU ÜNİVERSİTESİ"
+      ],
+      "count": 6
+    },
+    {
+      "filename": "atlas_14.json",
+      "universities": [
+        "HATAY MUSTAFA KEMAL ÜNİVERSİTESİ",
+        "HİTİT ÜNİVERSİTESİ",
+        "IĞDIR ÜNİVERSİTESİ",
+        "ISPARTA UYGULAMALI BİLİMLER ÜNİVERSİTESİ",
+        "IŞIK ÜNİVERSİTESİ",
+        "İBN HALDUN ÜNİVERSİTESİ",
+        "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ",
+        "İNÖNÜ ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_15.json",
+      "universities": [
+        "İSKENDERUN TEKNİK ÜNİVERSİTESİ",
+        "İSTANBUL 29 MAYIS ÜNİVERSİTESİ",
+        "İSTANBUL AREL ÜNİVERSİTESİ",
+        "İSTANBUL ATLAS ÜNİVERSİTESİ",
+        "İSTANBUL AYDIN ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_16.json",
+      "universities": [
+        "İSTANBUL BEYKENT ÜNİVERSİTESİ",
+        "İSTANBUL BİLGİ ÜNİVERSİTESİ",
+        "İSTANBUL ESENYURT ÜNİVERSİTESİ",
+        "İSTANBUL GALATA ÜNİVERSİTESİ",
+        "İSTANBUL GEDİK ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_17.json",
+      "universities": [
+        "İSTANBUL GELİŞİM ÜNİVERSİTESİ",
+        "İSTANBUL KENT ÜNİVERSİTESİ",
+        "İSTANBUL KÜLTÜR ÜNİVERSİTESİ",
+        "İSTANBUL MEDENİYET ÜNİVERSİTESİ"
+      ],
+      "count": 4
+    },
+    {
+      "filename": "atlas_18.json",
+      "universities": [
+        "İSTANBUL MEDİPOL ÜNİVERSİTESİ",
+        "İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ",
+        "İSTANBUL OKAN ÜNİVERSİTESİ"
+      ],
+      "count": 3
+    },
+    {
+      "filename": "atlas_19.json",
+      "universities": [
+        "İSTANBUL RUMELİ ÜNİVERSİTESİ",
+        "İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ",
+        "İSTANBUL SAĞLIK VE SOSYAL BİLİMLER MESLEK YÜKSEKOKULU",
+        "İSTANBUL SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ",
+        "İSTANBUL ŞİŞLİ MESLEK YÜKSEKOKULU",
+        "İSTANBUL TEKNİK ÜNİVERSİTESİ",
+        "İSTANBUL TİCARET ÜNİVERSİTESİ",
+        "İSTANBUL TOPKAPI ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_20.json",
+      "universities": [
+        "İSTANBUL ÜNİVERSİTESİ",
+        "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA",
+        "İSTANBUL YENİ YÜZYIL ÜNİVERSİTESİ",
+        "İSTİNYE ÜNİVERSİTESİ",
+        "İZMİR BAKIRÇAY ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_21.json",
+      "universities": [
+        "İZMİR DEMOKRASİ ÜNİVERSİTESİ",
+        "İZMİR EKONOMİ ÜNİVERSİTESİ",
+        "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ",
+        "İZMİR KAVRAM MESLEK YÜKSEKOKULU",
+        "İZMİR TINAZTEPE ÜNİVERSİTESİ",
+        "İZMİR YÜKSEK TEKNOLOJİ ENSTİTÜSÜ",
+        "KADİR HAS ÜNİVERSİTESİ",
+        "KAFKAS ÜNİVERSİTESİ",
+        "KAHRAMANMARAŞ İSTİKLAL ÜNİVERSİTESİ",
+        "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ"
+      ],
+      "count": 10
+    },
+    {
+      "filename": "atlas_22.json",
+      "universities": [
+        "KAPADOKYA ÜNİVERSİTESİ",
+        "KARABÜK ÜNİVERSİTESİ",
+        "KARADENİZ TEKNİK ÜNİVERSİTESİ",
+        "KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ",
+        "KASTAMONU ÜNİVERSİTESİ",
+        "KAYSERİ ÜNİVERSİTESİ"
+      ],
+      "count": 6
+    },
+    {
+      "filename": "atlas_23.json",
+      "universities": [
+        "KIRIKKALE ÜNİVERSİTESİ",
+        "KIRKLARELİ ÜNİVERSİTESİ",
+        "KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ",
+        "KİLİS 7 ARALIK ÜNİVERSİTESİ",
+        "KOCAELİ SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ",
+        "KOCAELİ ÜNİVERSİTESİ",
+        "KOÇ ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_24.json",
+      "universities": [
+        "KONYA GIDA VE TARIM ÜNİVERSİTESİ",
+        "KONYA TEKNİK ÜNİVERSİTESİ",
+        "KTO KARATAY ÜNİVERSİTESİ",
+        "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ",
+        "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+        "LOKMAN HEKİM ÜNİVERSİTESİ",
+        "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ",
+        "MALTEPE ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_25.json",
+      "universities": [
+        "MANİSA CELÂL BAYAR ÜNİVERSİTESİ",
+        "MARDİN ARTUKLU ÜNİVERSİTESİ",
+        "MARMARA ÜNİVERSİTESİ",
+        "MEF ÜNİVERSİTESİ",
+        "MERSİN ÜNİVERSİTESİ",
+        "MİMAR SİNAN GÜZEL SANATLAR ÜNİVERSİTESİ",
+        "MUDANYA ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_26.json",
+      "universities": [
+        "MUĞLA SITKI KOÇMAN ÜNİVERSİTESİ",
+        "MUNZUR ÜNİVERSİTESİ",
+        "MUŞ ALPARSLAN ÜNİVERSİTESİ",
+        "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+        "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ"
+      ],
+      "count": 5
+    },
+    {
+      "filename": "atlas_27.json",
+      "universities": [
+        "NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ",
+        "NUH NACİ YAZGAN ÜNİVERSİTESİ",
+        "ONDOKUZ MAYIS ÜNİVERSİTESİ",
+        "ORDU ÜNİVERSİTESİ",
+        "ORTA DOĞU TEKNİK ÜNİVERSİTESİ",
+        "OSMANİYE KORKUT ATA ÜNİVERSİTESİ",
+        "OSTİM TEKNİK ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_28.json",
+      "universities": [
+        "ÖZYEĞİN ÜNİVERSİTESİ",
+        "PAMUKKALE ÜNİVERSİTESİ",
+        "PİRİ REİS ÜNİVERSİTESİ",
+        "RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ",
+        "SABANCI ÜNİVERSİTESİ",
+        "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+        "SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_29.json",
+      "universities": [
+        "SAKARYA ÜNİVERSİTESİ",
+        "SAMSUN ÜNİVERSİTESİ",
+        "SANKO ÜNİVERSİTESİ",
+        "SELÇUK ÜNİVERSİTESİ",
+        "SİİRT ÜNİVERSİTESİ",
+        "SİNOP ÜNİVERSİTESİ",
+        "SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_30.json",
+      "universities": [
+        "SİVAS CUMHURİYET ÜNİVERSİTESİ",
+        "SÜLEYMAN DEMİREL ÜNİVERSİTESİ",
+        "ŞIRNAK ÜNİVERSİTESİ",
+        "TARSUS ÜNİVERSİTESİ",
+        "TED ÜNİVERSİTESİ",
+        "TEKİRDAĞ NAMIK KEMAL ÜNİVERSİTESİ",
+        "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ"
+      ],
+      "count": 7
+    },
+    {
+      "filename": "atlas_31.json",
+      "universities": [
+        "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ",
+        "TOROS ÜNİVERSİTESİ",
+        "TRABZON ÜNİVERSİTESİ",
+        "TRAKYA ÜNİVERSİTESİ",
+        "TÜRK HAVA KURUMU ÜNİVERSİTESİ",
+        "TÜRK-ALMAN ÜNİVERSİTESİ",
+        "UFUK ÜNİVERSİTESİ",
+        "UŞAK ÜNİVERSİTESİ"
+      ],
+      "count": 8
+    },
+    {
+      "filename": "atlas_32.json",
+      "universities": [
+        "ÜSKÜDAR ÜNİVERSİTESİ",
+        "VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ",
+        "YALOVA ÜNİVERSİTESİ",
+        "YAŞAR ÜNİVERSİTESİ",
+        "YEDİTEPE ÜNİVERSİTESİ",
+        "YILDIZ TEKNİK ÜNİVERSİTESİ"
+      ],
+      "count": 6
+    },
+    {
+      "filename": "atlas_33.json",
+      "universities": [
+        "YOZGAT BOZOK ÜNİVERSİTESİ",
+        "YÜKSEK İHTİSAS ÜNİVERSİTESİ",
+        "ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ"
+      ],
+      "count": 3
+    }
+  ]
+}
