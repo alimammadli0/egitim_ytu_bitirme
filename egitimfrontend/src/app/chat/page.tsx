@@ -2939,7 +2939,7 @@ export default function ChatPage() {
                       </div>
 
                       {/* Enhanced Message Bubble */}
-                      <div className={`relative group ${message.isUser ? 'ml-auto' : 'mr-auto'}`}>
+                      <div className={`relative group min-w-0 ${message.isUser ? 'ml-auto' : 'mr-auto'}`}>
                         <div className={`
                           px-6 py-4 rounded-3xl shadow-xl transition-all duration-300 group-hover:shadow-2xl backdrop-blur-sm border group-hover:scale-[1.02]
                           ${message.isUser 

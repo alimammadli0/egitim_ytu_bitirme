@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import DepartmentViewer from './DepartmentViewer';
 import { atlasDataManager } from '../utils/atlasDataManager';
+import { normalizeTurkishText } from '../utils/turkish';
 
 interface UniversityInfo {
   kampusler: Array<{
@@ -46,19 +47,6 @@ interface UniversitySidebarProps {
 // Helper function to normalize university names for matching
 const normalizeUniversityName = (name: string): string => {
   return name.toUpperCase().trim().replace(/\s+/g, ' ');
-};
-
-// Helper function to normalize Turkish text for search (handles Turkish characters)
-const normalizeTurkishText = (text: string): string => {
-  const turkishCharMap: Record<string, string> = {
-    'ğ': 'g', 'Ğ': 'g', 'ü': 'u', 'Ü': 'u', 'ş': 's', 'Ş': 's',
-    'ı': 'i', 'İ': 'i', 'ö': 'o', 'Ö': 'o', 'ç': 'c', 'Ç': 'c'
-  };
-  
-  return text
-    .toLowerCase()
-    .replace(/[ğĞüÜşŞıİöÖçÇ]/g, (match) => turkishCharMap[match] || match)
-    .trim();
 };
 
 // Original university city mapping

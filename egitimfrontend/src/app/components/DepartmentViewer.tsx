@@ -2,19 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { atlasDataManager } from '../utils/atlasDataManager';
-
-// Helper function to normalize Turkish text for search (handles Turkish characters)
-const normalizeTurkishText = (text: string): string => {
-  const turkishCharMap: Record<string, string> = {
-    'ğ': 'g', 'Ğ': 'g', 'ü': 'u', 'Ü': 'u', 'ş': 's', 'Ş': 's',
-    'ı': 'i', 'İ': 'i', 'ö': 'o', 'Ö': 'o', 'ç': 'c', 'Ç': 'c'
-  };
-  
-  return text
-    .toLowerCase()
-    .replace(/[ğĞüÜşŞıİöÖçÇ]/g, (match) => turkishCharMap[match] || match)
-    .trim();
-};
+import { normalizeTurkishText } from '../utils/turkish';
 
 interface DepartmentData {
   name: string;
