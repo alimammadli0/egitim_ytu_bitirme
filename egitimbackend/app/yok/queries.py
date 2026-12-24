@@ -7,25 +7,12 @@ import sqlite3
 from difflib import get_close_matches
 from functools import lru_cache
 
+from app import universities
 from app.config import settings
-from app.text import fold
+from app.text import base, containing, fold
 
 DEFAULT_YEAR = 2026
 
-# Short names whose initials are ambiguous, or that are not initials at all.
-UNIVERSITY_ALIASES = {
-    "itu": "istanbul teknik universitesi", "ktu": "karadeniz teknik universitesi",
-    "iu": "istanbul universitesi", "hu": "hacettepe universitesi", "au": "ankara universitesi",
-    "gu": "gazi universitesi", "metu": "orta dogu teknik universitesi", "ege": "ege universitesi",
-    "boun": "bogazici universitesi", "bogazici": "bogazici universitesi", "deu": "dokuz eylul universitesi",
-    "bau": "bahcesehir universitesi", "iku": "istanbul kultur universitesi",
-    "iuc": "istanbul universitesi-cerrahpasa", "cerrahpasa": "istanbul universitesi-cerrahpasa",
-    "sau": "sakarya universitesi", "cu": "cukurova universitesi", "ozu": "ozyegin universitesi",
-    "etu": "tobb ekonomi ve teknoloji universitesi", "estu": "eskisehir teknik universitesi",
-    "esogu": "eskisehir osmangazi universitesi", "tedu": "ted universitesi",
-    "ksu": "kahramanmaras sutcu imam universitesi", "ohu": "nigde omer halisdemir universitesi",
-    "hacettepe": "hacettepe universitesi", "ytu": "yildiz teknik universitesi",
-}
 DEPARTMENT_ALIASES = {
     "ybs": "yonetim bilisim sistemleri", "pdr": "rehberlik ve psikolojik danismanlik",
     "ctf": "tip", "bilgisayar muh": "bilgisayar muhendisligi",
@@ -71,36 +58,8 @@ def clear_cache() -> None:
     _careers.cache_clear()
 
 
-def _base(name: str) -> str:
-    """The name without notes in brackets: 'hukuk (uolp-koln)' -> 'hukuk'."""
-    return re.sub(r"\s*\(.*\)", "", name).strip()
-
-
-def _initials(name: str) -> str:
-    return "".join(word[0] for word in re.split(r"[\s-]+", _base(name)) if word)
-
-
-def _containing(query: str, names: list[str]) -> list[str]:
-    words = query.split()
-    return [n for n in names if all(any(part.startswith(w) for part in re.split(r"[\s()-]+", n)) for w in words)]
-
-
 def resolve_universities(query: str, year: int = DEFAULT_YEAR) -> list[str]:
-    names = _distinct("uni_fold", year)
-    q = fold(query)
-    q = UNIVERSITY_ALIASES.get(q, q)
-    exact = [n for n in names if n == q or _base(n) in (q, f"{q} universitesi")]
-    if exact:
-        return exact
-    initials = [n for n in names if _initials(n) == q]
-    if len(initials) == 1:
-        return initials
-    # "ytu davutpasa" or "itu universitesi": let the short name decide
-    for word in q.split():
-        alias = UNIVERSITY_ALIASES.get(word)
-        if alias in names:
-            return [alias]
-    return _containing(q, names) or get_close_matches(q, names, n=1, cutoff=0.8)
+    return universities.match(query, _distinct("uni_fold", year))
 
 
 def resolve_departments(query: str, year: int = DEFAULT_YEAR) -> list[str]:
@@ -111,22 +70,22 @@ def resolve_departments(query: str, year: int = DEFAULT_YEAR) -> list[str]:
         return []
     if "(" in q and q in names:
         return [q]
-    exact = [n for n in names if _base(n) == _base(q)]
+    exact = [n for n in names if base(n) == base(q)]
     if exact:
         return exact
-    return _containing(q, names) or [
-        n for close in get_close_matches(q, [_base(n) for n in names], n=1, cutoff=0.8)
-        for n in names if _base(n) == close]
+    return containing(q, names) or [
+        n for close in get_close_matches(q, [base(n) for n in names], n=1, cutoff=0.8)
+        for n in names if base(n) == close]
 
 
 def _resolve_values(column: str, query: str, year: int) -> list[str]:
     """Exact values; 'İngilizce' also covers 'İngilizce (%30)'."""
     q = fold(query)
-    return [v for v in _distinct(column, year) if q in (fold(v), _base(fold(v)))]
+    return [v for v in _distinct(column, year) if q in (fold(v), base(fold(v)))]
 
 
 def find(
-    *, universities: list[str] | None = None, departments: list[str] | None = None,
+    *, university_names: list[str] | None = None, departments: list[str] | None = None,
     cities: list[str] | None = None, score_types: list[str] | None = None,
     scholarships: list[str] | None = None, languages: list[str] | None = None,
     university_types: list[str] | None = None, levels: list[str] | None = None,
@@ -136,7 +95,7 @@ def find(
     """Search with several values per filter. Names that match nothing are listed in 'unknown'."""
     where, args, unknown = ["yil = ?"], [year], []
     filters = {
-        "uni_fold": universities, "bolum_fold": departments, "il_fold": cities, "puan_turu": score_types,
+        "uni_fold": university_names, "bolum_fold": departments, "il_fold": cities, "puan_turu": score_types,
         "burs_turu": scholarships, "ogretim_dili": languages, "universite_turu": university_types,
         "ogretim_duzeyi": levels,
     }
@@ -182,7 +141,7 @@ def search_programs(
         return [value] if value else None
 
     result = find(
-        universities=one(university), departments=one(department), cities=one(city),
+        university_names=one(university), departments=one(department), cities=one(city),
         score_types=one(score_type), scholarships=one(scholarship), languages=one(language),
         university_types=one(university_type), levels=one(level),
         min_rank=min_rank, max_rank=max_rank, year=year, limit=max(1, min(limit, 50)))
@@ -238,3 +197,8 @@ def departments_for_career(career: str) -> list[str]:
         return []
     best = max(scores.values())
     return sorted({r["bolum_adi"] for r in _careers() if scores.get(r["meslek_id"]) == best and not r["yakin_yol"]})
+
+
+def university_names(year: int = DEFAULT_YEAR) -> list[str]:
+    return [r["universite_adi"] for r in _rows(
+        "select distinct universite_adi from programs where yil = ? order by 1", [year])]

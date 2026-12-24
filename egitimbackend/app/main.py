@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.agents import yok_agent
+from app.agents import campus_agent, yok_agent
 from app.agents.a2a import mount_agent
 from app.chat_routes import routes as chat_routes
 from app.yok.mcp_server import mcp
@@ -32,6 +32,8 @@ def health() -> dict:
 app.include_router(chat_routes)
 mount_agent(app, "/agents/yok", "YÖK Atlas ajanı",
             "Taban puanı, sıralama, kontenjan ve bölüm bilgisi (MCP araçlarıyla)", yok_agent.answer)
+mount_agent(app, "/agents/campus", "Kampüs ajanı", "Kampüs, olanak ve yurt bilgisi (yerel metinlerde arama)",
+            campus_agent.answer)
 
 # Must stay last: this mount answers every path that no route above has taken.
 app.mount("/", mcp.streamable_http_app())

@@ -1,0 +1,1459 @@
+{
+    "ABDULLAH GÜL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SÜMER KAMPÜSÜ",
+          "adres": "Barbaros Mah., Erkilet Blv., Kocasinan, Kayseri, 38080, Turkey"
+        },
+        {
+          "isim": "MİMAR SİNAN KAMPÜSÜ",
+          "adres": "Tavlusun Mah., Melikgazi, Kayseri, Turkey",
+          "durum": "inşaat halinde"
+        }
+      ],
+      "imkanlar": "Sümer Kampüs’te geniş bir merkezi kütüphane, tam donanımlı mühendislik ve fen-edebiyat laboratuvarları, 2 adet spor salonu ve açık spor alanları, öğrenci yurtları, yemekhane ve kafeterya birimleri, kültürel etkinlik salonları ve öğrenci kulüpleri için ayrılmış alanlar bulunur. Mimar Sinan Kampüsü tamamlandığında sağlık, sosyal bilimler ve idari birimler için ek derslikler, modern araştırma merkezleri ve geniş dinlenme alanları hizmete girecektir.",
+      "web_sitesi": "http://www.agu.edu.tr"
+    },
+    "ACIBADEM MEHMET ALİ AYDINLAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KEREM AYDINLAR KAMPÜSÜ",
+          "adres": "Kayışdağı Cd. No:32, Ataşehir, İstanbul, 34752, Turkey"
+        }
+      ],
+      "imkanlar": "Kerem Aydınlar Kampüsü’nde kapsamlı bir tıp fakültesi binası, laboratuvarlar, simülasyon merkezleri, klinik uygulama alanları, kütüphane, konferans salonları, yemekhane, kantin, kafeterya, spor salonu ve çeşitli sosyal tesisler bulunur. Ayrıca tam teşekküllü bir araştırma hastanesi ve sağlık bilimleri enstitüleri de mevcuttur.",
+      "web_sitesi": "http://www.acibadem.edu.tr"
+    },
+    "ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "GÜNEY KAMPÜSÜ",
+          "adres": "Balcalı Mah., Güney Kampüs 10 Sk. No:1U, Sarıçam, Adana, 01250, Turkey"
+        }
+      ],
+      "imkanlar": "Güney Kampüsü’nde mühendislik ve doğa bilimleri fakültelerine ait laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor alanları ve sosyal tesisler bulunur. Teknopark ve araştırma merkezleri, öğrencilere teorik bilginin yanı sıra pratik deneyimler de kazandırır.",
+      "web_sitesi": "http://www.atu.edu.tr"
+    },
+    "ADIYAMAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ (ALTINŞEHİR) KAMPÜSÜ",
+          "adres": "Altınşehir Mah. 3005 Sk. No:13, Adıyaman, 02040, Turkey"
+        },
+        {
+          "isim": "KAHTA KAMPÜSÜ",
+          "adres": "Menderes Mah. 9105 Sk. No:2, Kahta, Adıyaman, Turkey"
+        },
+        {
+          "isim": "BESNİ KAMPÜSÜ",
+          "adres": "Kırkgöz Mh. İpek Yolu Küme Evleri No:289/1, Besni, Adıyaman, Turkey"
+        },
+        {
+          "isim": "GÖLBAŞI KAMPÜSÜ",
+          "adres": "Yavuz Selim Mah. Prof. Dr. Hüseyin Filiz Cd. No:1, Gölbaşı, Adıyaman, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüs’te modern derslikler, laboratuvarlar, merkezi kütüphane, öğrenci yemekhaneleri, yurtlar, spor tesisleri ve konferans salonları mevcuttur. Diğer kampüslerde de eğitim binaları, laboratuvarlar ve sosyal alanlar öğrencilere hizmet verir.",
+      "web_sitesi": "http://www.adiyaman.edu.tr"
+    },
+    "AFYON KOCATEPE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AHMET NECMETTİN SEZER KAMPÜSÜ",
+          "adres": "Eğitim Fakültesi Yanı, Gazlıgöl Yolu, Afyonkarahisar, 03200, Turkey"
+        }
+      ],
+      "imkanlar": "Ahmet Necmettin Sezer Kampüsü’nde çeşitli fakülteler, yüksekokullar ve meslek yüksekokulları yer alır. Kampüs, modern derslikler, laboratuvarlar, merkezi kütüphane, öğrenci yurtları, yemekhaneler, spor alanları ve sosyal tesisler ile öğrencilere kapsamlı bir eğitim ortamı sunar.",
+      "web_sitesi": "http://www.aku.edu.tr"
+    },
+    "AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Erzurum Yolu Üzeri 4. Km., Ağrı, 04100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüs’te derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Ayrıca kültürel ve sosyal etkinlikler için çeşitli tesisler mevcuttur.",
+      "web_sitesi": "http://www.agri.edu.tr"
+    },
+    "AKDENİZ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Dumlupınar Bulvarı, Antalya, 07058, Turkey"
+        }
+      ],
+      "imkanlar": "Akdeniz Üniversitesi Merkez Kampüsü, geniş yeşil alanlara sahip olup, modern derslikler, kapsamlı laboratuvarlar, büyük bir merkezi kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri (kapalı ve açık), öğrenci kulüpleri için alanlar, konferans salonları ve sağlık merkezleri gibi birçok imkan sunar. Ayrıca Akdeniz Araştırma Enstitüsü ve birçok bilimsel araştırma merkezi de kampüs içinde yer almaktadır.",
+      "web_sitesi": "http://www.akdeniz.edu.tr"
+    },
+    "AKSARAY ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "EREĞLİ KAMPÜSÜ",
+          "adres": "Adana Asfaltı Üzeri 7. Km, Aksaray, 68100, Turkey"
+        }
+      ],
+      "imkanlar": "Ereğli Kampüsü’nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Tarım ve hayvancılıkla ilgili araştırma birimleri de mevcuttur.",
+      "web_sitesi": "http://www.aksaray.edu.tr"
+    },
+    "ALANYA ALAADDİN KEYKUBAT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KESTEL KAMPÜSÜ",
+          "adres": "Kestel, Alanya, Antalya, 07490, Turkey"
+        }
+      ],
+      "imkanlar": "Kestel Kampüsü’nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Turizm ve sağlık alanlarında uygulama merkezleri de mevcuttur.",
+      "web_sitesi": "http://www.alanya.edu.tr"
+    },
+    "AMASYA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Şeyhcui Mah. Amasya Üniversitesi Merkez Kampüsü, Amasya, 05100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüs’te derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Ayrıca kültürel ve sanatsal faaliyetler için çeşitli tesisler mevcuttur.",
+      "web_sitesi": "http://www.amasya.edu.tr"
+    },
+    "ANADOLU ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "YUNUSEMRE KAMPÜSÜ",
+          "adres": "2 Eylül Kampüsü, Eskişehir, 26470, Turkey"
+        },
+        {
+          "isim": "İSTİKLAL KAMPÜSÜ",
+          "adres": "Porsuk Meslek Yüksekokulu, Eskişehir, Turkey"
+        }
+      ],
+      "imkanlar": "Yunusemre Kampüsü’nde açık öğretim fakülteleri, uzaktan eğitim merkezleri, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları, görsel-işitsel stüdyolar ve sanat merkezleri bulunur. İstiklal Kampüsü ise meslek yüksekokullarına ev sahipliği yapar.",
+      "web_sitesi": "http://www.anadolu.edu.tr"
+    },
+    "ANKARA BİLİM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇANKAYA KAMPÜSÜ",
+          "adres": "Çankaya, Ankara, Turkey"
+        }
+      ],
+      "imkanlar": "Çankaya Kampüsü’nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Bilim ve teknoloji odaklı araştırma laboratuvarları mevcuttur.",
+      "web_sitesi": "http://www.ankarabilim.edu.tr"
+    },
+    "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "İrfan Baştuğ Cd. No:1, Ulus, Altındağ, Ankara, 06050, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde tarihi ve modern binalarda derslikler, kütüphane, yemekhane ve sosyal alanlar bulunmaktadır. Özellikle İslami ilimler, hukuk ve sanat fakülteleri ön plana çıkar.",
+      "web_sitesi": "http://www.hacibayramveli.edu.tr"
+    },
+    "ANKARA MEDİPOL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ETLİK KAMPÜSÜ",
+          "adres": "Etlik, Ankara, Turkey"
+        }
+      ],
+      "imkanlar": "Etlik Kampüsü’nde tıp, diş hekimliği, eczacılık ve sağlık bilimleri fakülteleri, modern laboratuvarlar, simülasyon merkezleri, kütüphane, konferans salonları, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Ayrıca kampüs içinde bir eğitim ve araştırma hastanesi de mevcuttur.",
+      "web_sitesi": "http://www.ankaramedipol.edu.tr"
+    },
+    "ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Anafartalar Mah. Çankırı Cad. No:1/A, Altındağ, Ankara, 06050, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüs’te sosyal bilimler alanında modern derslikler, kütüphane, araştırma merkezleri, konferans salonları, yemekhane ve sosyal tesisler bulunur. Tarihi ve kültürel dokusuyla dikkat çeker.",
+      "web_sitesi": "http://www.asbu.edu.tr"
+    },
+    "ANKARA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "CEBECİ KAMPÜSÜ",
+          "adres": "Cebeci, Ankara, 06590, Turkey"
+        },
+        {
+          "isim": "TANDOĞAN KAMPÜSÜ",
+          "adres": "Tandoğan, Ankara, 06100, Turkey"
+        }
+      ],
+      "imkanlar": "Cebeci Kampüsü'nde hukuk, siyasal bilgiler, iletişim fakülteleri, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Tandoğan Kampüsü'nde ise mühendislik, fen fakülteleri, laboratuvarlar ve spor alanları yer alır. Her iki kampüs de öğrencilere geniş imkanlar sunar.",
+      "web_sitesi": "http://www.ankara.edu.tr"
+    },
+    "ANTALYA BİLİM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "DÖŞEMEALTI KAMPÜSÜ",
+          "adres": "Orta Mah. Atatürk Cd. No:16, Döşemealtı, Antalya, 07190, Turkey"
+        }
+      ],
+      "imkanlar": "Döşemealtı Kampüsü’nde mühendislik, hukuk, iktisadi ve idari bilimler fakülteleri, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları, konferans salonları ve sosyal tesisler bulunur. Uygulamalı eğitim ve araştırma merkezleri de mevcuttur.",
+      "web_sitesi": "http://www.antalya.edu.tr"
+    },
+    "ARDAHAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "YALNIZÇAM KAMPÜSÜ",
+          "adres": "Yalnızçam, Ardahan, Turkey"
+        }
+      ],
+      "imkanlar": "Yalnızçam Kampüsü’nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun araştırma birimleri de mevcuttur.",
+      "web_sitesi": "http://www.ardahan.edu.tr"
+    },
+    "ARTVİN ÇORUH ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SEYİT OSMAN ÇİL KAMPÜSÜ",
+          "adres": "Seyit Osman Çil Mah. Üniversite Cd. No:2, Artvin, 08000, Turkey"
+        }
+      ],
+      "imkanlar": "Seyit Osman Çil Kampüsü’nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Orman ve çevre bilimleri alanında özel laboratuvarlar mevcuttur.",
+      "web_sitesi": "http://www.artvin.edu.tr"
+    },
+    "ATAŞEHİR ADIGÜZEL MESLEK YÜKSEKOKULU": {
+      "kampusler": [
+        {
+          "isim": "ATAŞEHİR KAMPÜSÜ",
+          "adres": "Atatürk Mah. Ataşehir Blv. No:1, Ataşehir, İstanbul, 34758, Turkey"
+        }
+      ],
+      "imkanlar": "Ataşehir Kampüsü'nde mesleki ve teknik eğitim odaklı atölyeler, laboratuvarlar, derslikler, kütüphane, yemekhane ve sosyal alanlar bulunmaktadır.",
+      "web_sitesi": "http://www.adiguzel.edu.tr"
+    },
+    "ATATÜRK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversite Cd. No:1, Erzurum, 25240, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüs’te geniş bir alana yayılan fakülte binaları, modern laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, kültürel ve sosyal etkinlik alanları mevcuttur. Araştırma merkezleri ve hastaneler de kampüs içinde yer alır.",
+      "web_sitesi": "http://www.atauni.edu.tr"
+    },
+    "ATILIM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "İNCEK KAMPÜSÜ",
+          "adres": "Kızılcaşar Mah. 1500. Cd. No:145, İncek, Gölbaşı, Ankara, 06836, Turkey"
+        }
+      ],
+      "imkanlar": "İncek Kampüsü’nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor kompleksleri, konferans salonları ve çeşitli öğrenci kulüpleri için alanlar bulunur. Teknopark ve araştırma merkezleri de mevcuttur.",
+      "web_sitesi": "http://www.atilim.edu.tr"
+    },
+    "AVRASYA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÖMER YILDIZ KAMPÜSÜ",
+          "adres": "Ömer Yıldız Kampüsü, Trabzon, Turkey"
+        }
+      ],
+      "imkanlar": "Ömer Yıldız Kampüsü’nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Mühendislik ve mimarlık alanlarında uygulama atölyeleri mevcuttur.",
+      "web_sitesi": "http://www.avrasya.edu.tr"
+    },
+    "AYDIN ADNAN MENDERES ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Kepez Mevkii, Aydın, 09010, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunmaktadır. Özellikle tarım ve tıp fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.adu.edu.tr"
+    },
+    "BAHÇEŞEHİR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BEŞİKTAŞ KAMPÜSÜ",
+          "adres": "Yıldız Mah. Çırağan Cd. No:4B, Beşiktaş, İstanbul, 34349, Turkey"
+        },
+        {
+          "isim": "GALATA KAMPÜSÜ",
+          "adres": "Bereketzade Mah. Okçu Musa Cd. No:8, Beyoğlu, İstanbul, 34421, Turkey"
+        }
+      ],
+      "imkanlar": "Beşiktaş Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları, medya merkezi ve öğrenci kulüpleri bulunur. Galata Kampüsü'nde ise özellikle mimarlık ve tasarım fakültelerine ait atölyeler ve stüdyolar mevcuttur.",
+      "web_sitesi": "http://www.bahcesehir.edu.tr"
+    },
+    "BALIKESİR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇAĞIŞ KAMPÜSÜ",
+          "adres": "Çağış, Balıkesir, 10145, Turkey"
+        }
+      ],
+      "imkanlar": "Çağış Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Tarım ve mühendislik alanında geniş uygulama alanları mevcuttur.",
+      "web_sitesi": "http://www.balikesir.edu.tr"
+    },
+    "BAŞKENT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BAĞLICA KAMPÜSÜ",
+          "adres": "Fatih Sultan Mah. Eskişehir Yolu 18. Km, Etimesgut, Ankara, 06790, Turkey"
+        }
+      ],
+      "imkanlar": "Bağlıca Kampüsü'nde modern derslikler, tam donanımlı laboratuvarlar, geniş bir kütüphane, öğrenci yurtları, çeşitli yemekhaneler, spor kompleksleri, kültürel ve sanatsal faaliyetler için salonlar bulunur. Ayrıca kampüs içinde Başkent Üniversitesi Hastanesi de hizmet vermektedir.",
+      "web_sitesi": "http://www.baskent.edu.tr"
+    },
+    "BATMAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Batı Raman Yolu, Batman, 72060, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Petrol ve enerji kaynakları üzerine araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.batman.edu.tr"
+    },
+    "BAYBURT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "DEDE KORKUT KAMPÜSÜ",
+          "adres": "Dede Korkut Mah. Üniversite Cd. No:1, Bayburt, 69000, Turkey"
+        }
+      ],
+      "imkanlar": "Dede Korkut Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Geleneksel sanatlar ve kültürle ilgili atölyeler mevcuttur.",
+      "web_sitesi": "http://www.bayburt.edu.tr"
+    },
+    "BEYKENT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AYAZAĞA KAMPÜSÜ",
+          "adres": "Ayazağa, Sarıyer, İstanbul, 34398, Turkey"
+        },
+        {
+          "isim": "HADIMKÖY KAMPÜSÜ",
+          "adres": "Hadımköy, Esenyurt, İstanbul, 34555, Turkey"
+        }
+      ],
+      "imkanlar": "Ayazağa Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları, görsel-işitsel stüdyolar ve sanat atölyeleri bulunur. Hadımköy Kampüsü ise daha çok mesleki eğitim programlarına ev sahipliği yapar.",
+      "web_sitesi": "http://www.beykent.edu.tr"
+    },
+    "BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Gölpazarı Yolu Üzeri 1. Km, Bilecik, 11000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Seramik ve cam teknolojileri alanında uygulama atölyeleri mevcuttur.",
+      "web_sitesi": "http://www.bilecik.edu.tr"
+    },
+    "BİNGÖL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Karşıyaka Mah. Üniversite Cd. No:1, Bingöl, 12000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Tarım ve hayvancılıkla ilgili araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.bingol.edu.tr"
+    },
+    "BİRUNİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ZEKİ ALBAYRAK KAMPÜSÜ",
+          "adres": "10. Yıl Cd. No:45, Kazlıçeşme, Zeytinburnu, İstanbul, 34010, Turkey"
+        }
+      ],
+      "imkanlar": "Zeki Albayrak Kampüsü’nde ağırlıklı olarak sağlık bilimleri fakülteleri, tıp laboratuvarları, simülasyon merkezleri, kütüphane, konferans salonları, yemekhaneler, kafeteryalar ve spor alanları bulunur. Uygulama hastaneleri ve araştırma merkezleri de önemli imkanlar sunar.",
+      "web_sitesi": "http://www.biruni.edu.tr"
+    },
+    "BİTLİS EREN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Hüsrevpaşa Mah. Üniversite Cd. No:1, Bitlis, 13000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Yöresel el sanatları ve kültürle ilgili atölyeler mevcuttur.",
+      "web_sitesi": "http://www.bitliseren.edu.tr"
+    },
+    "BOĞAZİÇİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BEBEK KAMPÜSÜ",
+          "adres": "Bebek, Beşiktaş, İstanbul, 34342, Turkey"
+        },
+        {
+          "isim": "KANDİLLİ KAMPÜSÜ",
+          "adres": "Kandilli, Üsküdar, İstanbul, 34684, Turkey"
+        },
+        {
+          "isim": "SARITEPE KAMPÜSÜ",
+          "adres": "Sarıtepe, Kilyos, Sarıyer, İstanbul, 34470, Turkey"
+        }
+      ],
+      "imkanlar": "Boğaziçi Üniversitesi kampüsleri, tarihi binalar ve modern tesislerle harmanlanmıştır. Bebek Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Kandilli Kampüsü, özellikle Kandilli Rasathanesi ve Deprem Araştırma Enstitüsü'ne ev sahipliği yapar. Sarıtepe Kampüsü'nde ise modern yurtlar ve spor tesisleri mevcuttur.",
+      "web_sitesi": "http://www.boun.edu.tr"
+    },
+    "BURSA TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "YILDIRIM KAMPÜSÜ",
+          "adres": "Yıldırım, Bursa, 16290, Turkey"
+        }
+      ],
+      "imkanlar": "Yıldırım Kampüsü’nde mühendislik ve doğa bilimleri fakültelerine ait modern laboratuvarlar, derslikler, kütüphane, yemekhane, spor alanları ve sosyal tesisler bulunur. Teknopark ve araştırma merkezleri de öğrencilere pratik uygulama imkanları sunar.",
+      "web_sitesi": "http://www.btu.edu.tr"
+    },
+    "BURSA ULUDAĞ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "GÖRÜKLE KAMPÜSÜ",
+          "adres": "Görükle, Nilüfer, Bursa, 16059, Turkey"
+        }
+      ],
+      "imkanlar": "Görükle Kampüsü, geniş bir alana yayılan fakülte binaları, tam donanımlı laboratuvarlar, büyük bir merkezi kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri (kapalı ve açık), öğrenci kulüpleri için alanlar, konferans salonları ve bir araştırma hastanesi gibi birçok imkan sunar.",
+      "web_sitesi": "http://www.uludag.edu.tr"
+    },
+    "ÇAĞ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERSİN KAMPÜSÜ",
+          "adres": "Yenice Mah. 33420, Tarsus, Mersin, Turkey"
+        }
+      ],
+      "imkanlar": "Mersin Kampüsü’nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Özellikle hukuk ve ekonomi alanında eğitim veren fakültelerin uygulama imkanları mevcuttur.",
+      "web_sitesi": "http://www.cag.edu.tr"
+    },
+    "ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TERZİOĞLU KAMPÜSÜ",
+          "adres": "Terzioğlu, Çanakkale, 17020, Turkey"
+        }
+      ],
+      "imkanlar": "Terzioğlu Kampüsü'nde fakülte binaları, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunmaktadır. Özellikle tarih ve arkeoloji alanında araştırma merkezleri mevcuttur.",
+      "web_sitesi": "http://www.comu.edu.tr"
+    },
+    "ÇANKAYA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversite Cd. No:3, Balgat, Çankaya, Ankara, 06530, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü’nde mühendislik, mimarlık, hukuk ve iktisadi ve idari bilimler fakülteleri, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları, konferans salonları ve sosyal tesisler bulunur. Teknoloji transfer ofisi ve araştırma merkezleri de mevcuttur.",
+      "web_sitesi": "http://www.cankaya.edu.tr"
+    },
+    "ÇUKUROVA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BALCALI KAMPÜSÜ",
+          "adres": "Balcalı, Sarıçam, Adana, 01250, Turkey"
+        }
+      ],
+      "imkanlar": "Balcalı Kampüsü, geniş yeşil alanlara sahip olup, modern derslikler, kapsamlı laboratuvarlar, büyük bir merkezi kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, öğrenci kulüpleri için alanlar, konferans salonları ve bir araştırma hastanesi gibi birçok imkan sunar. Özellikle tarım ve tıp alanında önemli bir eğitim ve araştırma merkezidir.",
+      "web_sitesi": "http://www.cu.edu.tr"
+    },
+    "DİCLE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Dicle Üniversitesi Rektörlüğü, Diyarbakır, 21280, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle tıp ve hukuk fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.dicle.edu.tr"
+    },
+    "DOĞU AKDENİZ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "GAZİMAĞUSA KAMPÜSÜ",
+          "adres": "Gazimağusa, North Cyprus"
+        }
+      ],
+      "imkanlar": "Gazimağusa Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve çeşitli sosyal olanaklar mevcuttur. Uluslararası bir öğrenci kitlesine hitap eden geniş bir yelpazede programlar sunar.",
+      "web_sitesi": "http://www.emu.edu.tr"
+    },
+    "DOĞUŞ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇENGELKÖY KAMPÜSÜ",
+          "adres": "Üniversite Sk. No:14, Altunizade, Üsküdar, İstanbul, 34662, Turkey"
+        }
+      ],
+      "imkanlar": "Çengelköy Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhane, kantin ve sosyal tesisler bulunur. Özellikle işletme, mühendislik ve sanat-tasarım fakültelerinin uygulama atölyeleri mevcuttur.",
+      "web_sitesi": "http://www.dogus.edu.tr"
+    },
+    "DOKUZ EYLÜL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "İNCİRALTI KAMPÜSÜ",
+          "adres": "İnciraltı, Balçova, İzmir, 35340, Turkey"
+        },
+        {
+          "isim": "BUCA KAMPÜSÜ",
+          "adres": "Buca, İzmir, 35150, Turkey"
+        }
+      ],
+      "imkanlar": "İnciraltı Kampüsü'nde tıp, diş hekimliği ve sağlık bilimleri fakülteleri, hastaneler, laboratuvarlar ve araştırma merkezleri bulunur. Buca Kampüsü'nde ise eğitim, edebiyat ve iktisadi ve idari bilimler fakülteleri, kütüphane, yemekhaneler ve sosyal tesisler yer alır.",
+      "web_sitesi": "http://www.deu.edu.tr"
+    },
+    "DÜZCE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KONURALP KAMPÜSÜ",
+          "adres": "Konuralp, Düzce, 81620, Turkey"
+        }
+      ],
+      "imkanlar": "Konuralp Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Ormancılık ve doğal kaynaklar alanında uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.duzce.edu.tr"
+    },
+    "EGE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BORNOVA KAMPÜSÜ",
+          "adres": "Bornova, İzmir, 35100, Turkey"
+        }
+      ],
+      "imkanlar": "Bornova Kampüsü, Türkiye'nin en büyük kampüslerinden biridir ve birçok fakülte, yüksekokul ve meslek yüksekokulunu barındırır. Kampüste modern derslikler, kapsamlı laboratuvarlar, büyük bir merkezi kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, kültürel ve sanatsal etkinlik alanları, bir araştırma hastanesi ve Teknopark gibi birçok imkan sunulmaktadır.",
+      "web_sitesi": "http://www.ege.edu.tr"
+    },
+    "ERCİYES ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Talas Yolu 22. Km, Kayseri, 38039, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde tıp, mühendislik, fen ve edebiyat fakülteleri, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunmaktadır. Ayrıca Erciyes Teknopark ve Erciyes Üniversitesi Tıp Fakültesi Hastanesi de kampüs içinde yer alır.",
+      "web_sitesi": "http://www.erciyes.edu.tr"
+    },
+    "ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Erzincan, 24000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel tarih ve tarım araştırma laboratuvarları mevcuttur.",
+      "web_sitesi": "http://www.ebyu.edu.tr"
+    },
+    "ESKİŞEHİR OSMANGAZİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MEŞELİK KAMPÜSÜ",
+          "adres": "Meşelik, Tepebaşı, Eskişehir, 26480, Turkey"
+        }
+      ],
+      "imkanlar": "Meşelik Kampüsü'nde tıp, mühendislik, eğitim ve sanat fakülteleri, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Ayrıca Osmangazi Üniversitesi Tıp Fakültesi Hastanesi de kampüs içinde yer alır.",
+      "web_sitesi": "http://www.ogu.edu.tr"
+    },
+    "FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "FATİH KAMPÜSÜ",
+          "adres": "Zeyrek Mah. Büyük Karaman Cad. No:53, Fatih, İstanbul, 34083, Turkey"
+        },
+        {
+          "isim": "HALİÇ KAMPÜSÜ",
+          "adres": "Ayvansaray Mah. Mürselpaşa Cd. No:3, Eyüpsultan, İstanbul, 34087, Turkey"
+        }
+      ],
+      "imkanlar": "Fatih Kampüsü'nde ilahiyat, mimarlık, mühendislik ve sosyal bilimler alanlarında programlar sunulur. Tarihi binalarda modern eğitim altyapısı sunarak kültürel bir atmosferde öğrenim sağlar. Haliç Kampüsü'nde de benzer imkanlar bulunur.",
+      "web_sitesi": "http://www.fsm.edu.tr"
+    },
+    "FENERBAHÇE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ATAŞEHİR KAMPÜSÜ",
+          "adres": "Atatürk Mah. Ataşehir Bulvarı Ertuğrul Gazi Sk. Metropol İstanbul E Blok, 34758 Ataşehir-İstanbul, Turkey"
+        }
+      ],
+      "imkanlar": "Ataşehir’deki modern kampüs, öğrencilerin hem akademik hem de sportif faaliyetlerini destekler. İşletme, spor bilimleri ve sağlık alanlarında öne çıkar. Yemekhane ve yurtlar ücretli olup, çağdaş standartlarda konaklama imkânı sunar.",
+      "web_sitesi": "http://www.fbu.edu.tr"
+    },
+    "FIRAT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Fırat Üniversitesi Rektörlüğü, Elazığ, 23119, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle mühendislik ve veterinerlik fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.firat.edu.tr"
+    },
+    "GALATASARAY ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ORTAKÖY KAMPÜSÜ",
+          "adres": "Galatasaray Üniversitesi Çırağan Cad. No:36 34349 Ortaköy/İstanbul, Turkey"
+        }
+      ],
+      "imkanlar": "Fransızca eğitim veren Galatasaray Üniversitesi, Boğaz kıyısındaki tarihi binası ve yüksek standartlı akademik kadrosuyla öne çıkar. Hukuk, iletişim, iktisat ve mühendislik fakülteleri prestijli bir konumdadır. Yurt kapasitesi sınırlı olsa da köklü öğrenci kulüpleri ve sosyal etkinliklerle zengin bir kampüs hayatı sunar.",
+      "web_sitesi": "http://www.gsu.edu.tr"
+    },
+    "GAZİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TEKNİKOKULLAR KAMPÜSÜ",
+          "adres": "Gazi Üniversitesi Rektörlüğü 06500 Teknikokullar / Ankara, Turkey"
+        }
+      ],
+      "imkanlar": "Cumhuriyet'in ilk yıllarında kurulan Gazi Üniversitesi, eğitim, mühendislik, tıp ve güzel sanatlar gibi birçok alanda köklü bir geçmişe sahiptir. Farklı semtlerdeki kampüsleriyle geniş bir öğrenci nüfusuna hizmet eder. Yemekhaneler ve devlet yurtları, uygun maliyetlerle öğrencilerin ihtiyaçlarını karşılar.",
+      "web_sitesi": "http://gazi.edu.tr/"
+    },
+    "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ŞAHİNBEY KAMPÜSÜ",
+          "adres": "Beştepe Mah. 192090 Nolu Cadde 6/1 27010 Şahinbey/Gaziantep, Turkey"
+        }
+      ],
+      "imkanlar": "Şahinbey Kampüsü'nde İslami ilimler, bilim ve teknoloji alanlarında derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Araştırma ve geliştirme birimleri de mevcuttur.",
+      "web_sitesi": "http://www.gibtu.edu.tr/"
+    },
+    "GAZİANTEP ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversite Blv. No:1, Şahinbey, Gaziantep, 27310, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle mühendislik ve tıp fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.gantep.edu.tr"
+    },
+    "GEBZE TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "GEBZE KAMPÜSÜ",
+          "adres": "Gebze, Kocaeli, 41400, Turkey"
+        }
+      ],
+      "imkanlar": "Gebze Kampüsü'nde mühendislik ve temel bilimler odaklı modern laboratuvarlar, derslikler, kütüphane, yemekhane, spor tesisleri ve öğrenci yurtları bulunur. Ayrıca Gebze Teknik Üniversitesi Teknopark'ı da kampüs içinde yer alır.",
+      "web_sitesi": "http://www.gtu.edu.tr"
+    },
+    "GİRESUN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "NİZAMİYE KAMPÜSÜ",
+          "adres": "Nizamiye, Giresun, 28200, Turkey"
+        }
+      ],
+      "imkanlar": "Nizamiye Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Deniz bilimleri ve fındık araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.giresun.edu.tr"
+    },
+    "GÜMÜŞHANE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Gümüşhane, 29000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Özellikle madencilik ve ormancılık fakültelerine ait laboratuvarlar mevcuttur.",
+      "web_sitesi": "http://www.gumushane.edu.tr"
+    },
+    "HACETTEPE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BEYTEPE KAMPÜSÜ",
+          "adres": "Beytepe, Çankaya, Ankara, 06800, Turkey"
+        },
+        {
+          "isim": "SIHHİYE KAMPÜSÜ",
+          "adres": "Sıhhiye, Çankaya, Ankara, 06100, Turkey"
+        }
+      ],
+      "imkanlar": "Beytepe Kampüsü'nde geniş bir alana yayılan fakülte binaları, modern laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, kültürel ve sanatsal etkinlik alanları bulunur. Sıhhiye Kampüsü ise ağırlıklı olarak tıp, diş hekimliği, eczacılık ve sağlık bilimleri fakülteleri ile Hacettepe Üniversitesi Hastanelerine ev sahipliği yapar.",
+      "web_sitesi": "http://www.hacettepe.edu.tr"
+    },
+    "HAKKARİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Merzan Mah. Hakkari Üniversitesi, Hakkari, 30000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.hakkari.edu.tr"
+    },
+    "HARRAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "OSMANBEY KAMPÜSÜ",
+          "adres": "Osmanbey, Haliliye, Şanlıurfa, 63300, Turkey"
+        }
+      ],
+      "imkanlar": "Osmanbey Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Özellikle tarım ve su ürünleri alanında uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.harran.edu.tr"
+    },
+    "HATAY MUSTAFA KEMAL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TAYFUR SÖKMEN KAMPÜSÜ",
+          "adres": "Tayfur Sökmen, Antakya, Hatay, 31060, Turkey"
+        }
+      ],
+      "imkanlar": "Tayfur Sökmen Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Tarım ve su ürünleri fakültelerine ait uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.mku.edu.tr"
+    },
+    "İĞDIR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Mehmetçik Mah. Üniversite Cd. No:1, Iğdır, 76000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Tarım ve hayvancılıkla ilgili araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.igdir.edu.tr"
+    },
+    "İSKENDERUN TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Denizciler Mah. Teknik Üniversite Cd. No:1, İskenderun, Hatay, 31200, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde mühendislik, denizcilik ve mimarlık fakültelerine ait modern laboratuvarlar, derslikler, kütüphane, yemekhane, spor tesisleri ve öğrenci yurtları bulunur. Denizcilik uygulama ve araştırma merkezleri de mevcuttur.",
+      "web_sitesi": "http://www.iste.edu.tr"
+    },
+    "İSTANBUL AREL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TEPEKENT KAMPÜSÜ",
+          "adres": "Tepekent, Büyükçekmece, İstanbul, 34537, Turkey"
+        }
+      ],
+      "imkanlar": "Tepekent Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları, görsel-işitsel stüdyolar ve sanat atölyeleri bulunur. Geniş yeşil alanlara sahip bir kampüstür.",
+      "web_sitesi": "http://www.arel.edu.tr"
+    },
+    "İSTANBUL AYDIN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "FLORYA KAMPÜSÜ",
+          "adres": "Beşyol Mah. Akasya Cd. No:4, Sefaköy, Küçükçekmece, İstanbul, 34295, Turkey"
+        }
+      ],
+      "imkanlar": "Florya Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları, medya merkezi ve öğrenci kulüpleri bulunur. Uygulamalı eğitim olanakları ve sektörel işbirlikleri yoğundur.",
+      "web_sitesi": "http://www.aydin.edu.tr"
+    },
+    "İSTANBUL BİLGİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SANTİRAL İSTANBUL KAMPÜSÜ",
+          "adres": "Eski Silahtarağa Elektrik Santrali, Kazım Karabekir Cd. No:2, Eyüpsultan, İstanbul, 34060, Turkey"
+        },
+        {
+          "isim": "KUŞTEPE KAMPÜSÜ",
+          "adres": "Kuştepe Mah. Mecidiyeköy Cd. No:80, Şişli, İstanbul, 34387, Turkey"
+        }
+      ],
+      "imkanlar": "Santral İstanbul Kampüsü, tarihi bir elektrik santralinin restore edilmesiyle oluşturulmuş modern bir eğitim ve kültür merkezidir. Derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları, konser salonları ve sanat galerileri bulunur. Kuştepe Kampüsü'nde ise özellikle meslek yüksekokulları yer alır.",
+      "web_sitesi": "http://www.bilgi.edu.tr"
+    },
+    "İSTANBUL MEDENİYET ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ZİVERBEY KAMPÜSÜ",
+          "adres": "Ziverbey, Kadıköy, İstanbul, 34720, Turkey"
+        }
+      ],
+      "imkanlar": "Ziverbey Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Sağlık bilimleri ve sosyal bilimler alanında araştırma merkezleri mevcuttur.",
+      "web_sitesi": "http://www.medeniyet.edu.tr"
+    },
+    "İSTANBUL OKAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AKFIRAT KAMPÜSÜ",
+          "adres": "Akfırat, Tuzla, İstanbul, 34959, Turkey"
+        }
+      ],
+      "imkanlar": "Akfırat Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri, konferans salonları ve sosyal tesisler bulunur. Özellikle havacılık ve otomotiv mühendisliği gibi alanlarda uygulama laboratuvarları mevcuttur.",
+      "web_sitesi": "http://www.okan.edu.tr"
+    },
+    "İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "HALKALI KAMPÜSÜ",
+          "adres": "Halkalı, Küçükçekmece, İstanbul, 34303, Turkey"
+        }
+      ],
+      "imkanlar": "Halkalı Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve sosyal tesisler bulunur. Özellikle İslami ilimler ve eğitim fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.izu.edu.tr"
+    },
+    "İSTANBUL TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AYAZAĞA KAMPÜSÜ",
+          "adres": "Ayazağa, Sarıyer, İstanbul, 34469, Turkey"
+        },
+        {
+          "isim": "MAÇKA KAMPÜSÜ",
+          "adres": "Maçka, Beşiktaş, İstanbul, 34357, Turkey"
+        },
+        {
+          "isim": "TAŞKIŞLA KAMPÜSÜ",
+          "adres": "Taşkışla, Beyoğlu, İstanbul, 34437, Turkey"
+        },
+        {
+          "isim": "GÜMÜŞSUYU KAMPÜSÜ",
+          "adres": "Gümüşsuyu, Beyoğlu, İstanbul, 34437, Turkey"
+        }
+      ],
+      "imkanlar": "Ayazağa Kampüsü, geniş bir alana yayılan modern mühendislik ve mimarlık fakülteleri, ileri düzey laboratuvarlar, merkezi kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri, kültür merkezleri ve İTÜ Arı Teknokent gibi birçok imkan sunar. Maçka, Taşkışla ve Gümüşsuyu kampüsleri ise daha çok tarihi binalarda yer alan fakültelere ve enstitülere ev sahipliği yapar.",
+      "web_sitesi": "http://www.itu.edu.tr"
+    },
+    "İZMİR DEMOKRASİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BALÇOVA KAMPÜSÜ",
+          "adres": "İnciraltı Mah. Mithatpaşa Cd. No:1146, Balçova, İzmir, 35330, Turkey"
+        }
+      ],
+      "imkanlar": "Balçova Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Sağlık bilimleri ve sosyal bilimler alanında eğitim imkanları mevcuttur.",
+      "web_sitesi": "http://www.idu.edu.tr"
+    },
+    "İZMİR EKONOMİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BALÇOVA KAMPÜSÜ",
+          "adres": "Sakarya Cd. No:155, Balçova, İzmir, 35330, Turkey"
+        }
+      ],
+      "imkanlar": "Balçova Kampüsü'nde modern derslikler, bilgisayar laboratuvarları, kütüphane, yemekhaneler, spor alanları, öğrenci kulüpleri için alanlar ve konferans salonları bulunur. İşletme, ekonomi ve tasarım alanında uygulama atölyeleri mevcuttur.",
+      "web_sitesi": "http://www.ieu.edu.tr"
+    },
+    "İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇİĞLİ KAMPÜSÜ",
+          "adres": "Çiğli, İzmir, 35620, Turkey"
+        }
+      ],
+      "imkanlar": "Çiğli Kampüsü'nde tıp, diş hekimliği, eczacılık ve sağlık bilimleri fakülteleri, modern laboratuvarlar, simülasyon merkezleri, kütüphane, konferans salonları, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Kampüs içinde bir eğitim ve araştırma hastanesi de mevcuttur.",
+      "web_sitesi": "http://www.ikc.edu.tr"
+    },
+    "İZMİR TINAZTEPE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BUCA KAMPÜSÜ",
+          "adres": "Kaynaklar, Buca, İzmir, Turkey"
+        }
+      ],
+      "imkanlar": "Buca Kampüsü’nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Özellikle sağlık bilimleri alanında uygulama laboratuvarları mevcuttur.",
+      "web_sitesi": "http://www.izmirktun.edu.tr"
+    },
+    "KADİR HAS ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "CİBALİ KAMPÜSÜ",
+          "adres": "Kadıköy Mah. Kadir Has Cd. No:1, Cibali, Fatih, İstanbul, 34083, Turkey"
+        }
+      ],
+      "imkanlar": "Cibali Kampüsü, tarihi bir tütün deposunun restore edilmesiyle oluşturulmuş, modern eğitim ortamları sunan bir yapıdır. Derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor salonu, medya merkezi ve sanat atölyeleri bulunur. Haliç kıyısında yer alan kampüs, kültürel etkinliklere de ev sahipliği yapar.",
+      "web_sitesi": "http://www.khas.edu.tr"
+    },
+    "KAFKAS ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversite Cd. No:1, Kars, 36040, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Veteriner fakültesi ve tarım araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.kafkas.edu.tr"
+    },
+    "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Avşar Mah. Süleyman Demirel Blv. No:1, Onikişubat, Kahramanmaraş, 46100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Tarım, ormancılık ve gıda teknolojileri alanında önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.ksu.edu.tr"
+    },
+    "KARABÜK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversite Cd. No:100, Karabük, 78050, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde mühendislik, fen bilimleri ve tıp fakülteleri, modern laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Demir-çelik ve raylı sistemler gibi alanlarda uygulama laboratuvarları mevcuttur.",
+      "web_sitesi": "http://www.karabuk.edu.tr"
+    },
+    "KARADENİZ TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Fatih Cad. KTÜ Rektörlüğü 61080 Ortahisar/Trabzon, Turkey"
+        }
+      ],
+      "imkanlar": "Trabzon'da geniş bir alana yayılan Karadeniz Teknik Üniversitesi, mühendislik, deniz bilimleri, orman fakültesi ve tıp gibi birçok alanda köklü bir geçmişe sahiptir. Kampüs, öğrencilere akademik ve sosyal açıdan zengin imkanlar sunar. Yemekhaneler ve devlet yurtları, öğrencilerin konaklama ve beslenme ihtiyaçlarını karşılar.",
+      "web_sitesi": "http://www.ktu.edu.tr"
+    },
+    "KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "YUNUS EMRE KAMPÜSÜ",
+          "adres": "Yunus Emre Yerleşkesi 70100 KARAMAN / TÜRKİYE"
+        }
+      ],
+      "imkanlar": "Karaman’da konumlanan üniversite, tarım, mühendislik, edebiyat ve eğitim bilimleri gibi birçok alanda programlar sunar. Şehrin küçük ve sakin yapısı, öğrencilerin rahat bir öğrenim hayatı geçirmesine yardımcı olur. Yemekhane ve devlet yurtları, ekonomik çözümlerle öğrencilere destek olur.",
+      "web_sitesi": "http://www.kmu.edu.tr"
+    },
+    "KASTAMONU ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KUZEYKENT KAMPÜSÜ",
+          "adres": "Kuzeykent Kampüsü Merkez/KASTAMONU"
+        }
+      ],
+      "imkanlar": "Kastamonu’nun doğal güzellikleriyle çevrili olan üniversite, orman fakültesi, eğitim, turizm ve mühendislik gibi alanlarda eğitim verir. Kuzeykent Kampüsü, yemekhane, kütüphane ve sosyal tesislerle donatılmıştır. Devlet yurtlarında ekonomik konaklama imkânı sunulur.",
+      "web_sitesi": "http://www.kastamonu.edu.tr"
+    },
+    "KAYSERİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MEVLANA KAMPÜSÜ",
+          "adres": "Mevlana Mah. 15 Temmuz Yerleşkesi, Talas, Kayseri, Turkey"
+        }
+      ],
+      "imkanlar": "Mevlana Kampüsü'nde mesleki ve teknik eğitim odaklı derslikler, atölyeler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Uygulamalı mesleki eğitim imkanları mevcuttur.",
+      "web_sitesi": "http://www.kayseri.edu.tr"
+    },
+    "KIRIKKALE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "YAHŞİHAN KAMPÜSÜ",
+          "adres": "Ankara Yolu 7. Km 71450 Yahşihan/Kırıkkale"
+        }
+      ],
+      "imkanlar": "Ankara'ya yakın konumuyla dikkat çeken Kırıkkale Üniversitesi, mühendislik, eğitim, tıp ve sosyal bilimlerde faaliyet gösterir. Yahşihan Kampüsü geniş ve ferah bir alanda kurulmuştur. Öğrenciler, devlet yurtları ve yemekhane olanaklarından ekonomik koşullarda faydalanabilir.",
+      "web_sitesi": "http://www.kku.edu.tr"
+    },
+    "KIRKLARELİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KAYALI KAMPÜSÜ",
+          "adres": "Cumhuriyet Mahallesi Kofcaz Yolu Kayalı Yerleşkesi Merkez-Kırklareli"
+        }
+      ],
+      "imkanlar": "Trakya Bölgesi'nde yer alan Kırklareli Üniversitesi, mühendislik, iktisadi ve idari bilimler, fen-edebiyat ve sağlık bilimleri gibi alanlarda programlar sunar. Kayalı Yerleşkesi'nde modern derslikler ve sosyal alanlar mevcuttur. Devlet yurtları ve yemekhaneler, öğrencilere ekonomik destek sağlar.",
+      "web_sitesi": "http://www.klu.edu.tr"
+    },
+    "KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BAĞBAŞI KAMPÜSÜ",
+          "adres": "Bağbaşı Mah. Sahir Kurutluoğlu Cad. No: 100 Merkez/KIRŞEHİR"
+        }
+      ],
+      "imkanlar": "Kırşehir'de konumlanan üniversite, eğitim, sağlık bilimleri ve tarım gibi alanlarda güçlüdür. Bağbaşı Kampüsü, modernize edilmiş derslikler, laboratuvarlar ve sosyal alanlarla donatılmıştır. Yemekhane ve devlet yurtları, uygun maliyetli barınma ve beslenme seçenekleri sunar.",
+      "web_sitesi": "http://www.ahievran.edu.tr"
+    },
+    "KİLİS 7 ARALIK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MÜSLÜM AKAY KAMPÜSÜ",
+          "adres": "Müslüm Akay Kampüsü, Kilis, 79000, Turkey"
+        }
+      ],
+      "imkanlar": "Müslüm Akay Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun tarım ve gıda teknolojileri araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.kilis.edu.tr"
+    },
+    "KOCAELİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "UMUTTEPE KAMPÜSÜ",
+          "adres": "Umuttepe, İzmit, Kocaeli, 41380, Turkey"
+        }
+      ],
+      "imkanlar": "Umuttepe Kampüsü, geniş bir alana yayılan modern fakülte binaları, tam donanımlı laboratuvarlar, merkezi kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri, kültürel ve sanatsal etkinlik alanları ve bir araştırma hastanesi gibi birçok imkan sunar.",
+      "web_sitesi": "http://www.kocaeli.edu.tr"
+    },
+    "KOÇ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SARIYER KAMPÜSÜ",
+          "adres": "Rumelifeneri Yolu, Sarıyer, İstanbul, 34450, Turkey"
+        }
+      ],
+      "imkanlar": "Sarıyer Kampüsü, modern mimarisi ve yeşil alanlarıyla dikkat çeker. Derslikler, ileri düzey laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, sanat galerileri ve araştırma merkezleri gibi birçok imkan sunar. Uluslararası standartlarda eğitim veren bir vakıf üniversitesidir.",
+      "web_sitesi": "http://www.ku.edu.tr"
+    },
+    "KONYA GIDA VE TARIM ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Keykubat Mah. Beyşehir Cd. No:99, Selçuklu, Konya, 42080, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde gıda, tarım ve ilgili mühendislik alanlarında modern laboratuvarlar, derslikler, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Uygulamalı tarım alanları ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.ktun.edu.tr"
+    },
+    "KONYA TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SELÇUKLU KAMPÜSÜ",
+          "adres": "Alaaddin Keykubat Yerleşkesi, Selçuklu, Konya, 42070, Turkey"
+        }
+      ],
+      "imkanlar": "Selçuklu Kampüsü'nde mühendislik ve mimarlık fakültelerine ait modern laboratuvarlar, derslikler, kütüphane, yemekhane, spor alanları ve sosyal tesisler bulunur. Teknopark ve araştırma merkezleri de öğrencilere pratik uygulama imkanları sunar.",
+      "web_sitesi": "http://www.ktun.edu.tr"
+    },
+    "KTO KARATAY ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Karatay, Konya, 42020, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Ticaret ve sanayi odası destekli bir üniversite olması sebebiyle sektörel bağlantıları güçlüdür.",
+      "web_sitesi": "http://www.karatay.edu.tr"
+    },
+    "KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "EVLİYA ÇELEBİ KAMPÜSÜ",
+          "adres": "Germiyan Yerleşkesi, Kütahya, 43100, Turkey"
+        }
+      ],
+      "imkanlar": "Evliya Çelebi Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Özellikle mühendislik ve güzel sanatlar fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.dpu.edu.tr"
+    },
+    "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Battalgazi, Malatya, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Özellikle tarım, sağlık ve teknoloji alanında uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.mtu.edu.tr"
+    },
+    "MANİSA CELAL BAYAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MURADİYE KAMPÜSÜ",
+          "adres": "Muradiye, Yunusemre, Manisa, 45140, Turkey"
+        }
+      ],
+      "imkanlar": "Muradiye Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Tıp ve mühendislik fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.mcbu.edu.tr"
+    },
+    "MARDİN ARTUKLU ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Artuklu, Mardin, 47100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel tarih, kültür ve sanatla ilgili atölyeler ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.artuklu.edu.tr"
+    },
+    "MARMARA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "GÖZTEPE KAMPÜSÜ",
+          "adres": "Göztepe, Kadıköy, İstanbul, 34722, Turkey"
+        },
+        {
+          "isim": "BAHÇELİEVLER KAMPÜSÜ",
+          "adres": "Bahçelievler, İstanbul, 34180, Turkey"
+        },
+        {
+          "isim": "MALTEPE KAMPÜSÜ",
+          "adres": "Maltepe, İstanbul, 34854, Turkey"
+        }
+      ],
+      "imkanlar": "Marmara Üniversitesi'nin çeşitli kampüsleri, farklı fakülte ve enstitülere ev sahipliği yapar. Göztepe Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve spor tesisleri bulunur. Bahçelievler ve Maltepe kampüsleri de benzer imkanlar sunar.",
+      "web_sitesi": "http://www.marmara.edu.tr"
+    },
+    "MERSİN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇİFTLİK KAMPÜSÜ",
+          "adres": "Çiftlikköy, Yenişehir, Mersin, 33343, Turkey"
+        }
+      ],
+      "imkanlar": "Çiftlik Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle tıp ve deniz bilimleri fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.mersin.edu.tr"
+    },
+    "MİMAR SİNAN GÜZEL SANATLAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "FINDIKLI KAMPÜSÜ",
+          "adres": "Meclis-i Mebusan Cd. No:24, Fındıklı, Beyoğlu, İstanbul, 34427, Turkey"
+        }
+      ],
+      "imkanlar": "Fındıklı Kampüsü'nde güzel sanatlar fakülteleri, atölyeler, stüdyolar, sanat galerileri, derslikler, kütüphane, yemekhane ve sosyal tesisler bulunur. Tarihi binaları ve Boğaz manzarasıyla eşsiz bir eğitim ortamı sunar.",
+      "web_sitesi": "http://www.msgsu.edu.tr"
+    },
+    "MUĞLA SITKI KOÇMAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KÖTEKLİ KAMPÜSÜ",
+          "adres": "Kötekli, Menteşe, Muğla, 48000, Turkey"
+        }
+      ],
+      "imkanlar": "Kötekli Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Turizm ve su ürünleri alanında uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.mu.edu.tr"
+    },
+    "MUNZUR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Aktuluk Mah. Üniversite Cd. No:1, Tunceli, 62000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun doğa bilimleri ve çevre araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.munzur.edu.tr"
+    },
+    "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "2000 Evler Mah. Üniversite Cd. No:1, Nevşehir, 50300, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Özellikle turizm ve sanat alanında uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.nevsehir.edu.tr"
+    },
+    "NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Bor Yolu Üzeri 8. Km, Niğde, 51200, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler, spor tesisleri ve sosyal alanlar bulunur. Tarım ve mühendislik fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.ohu.edu.tr"
+    },
+    "ONDOKUZ MAYIS ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KURUPELİT KAMPÜSÜ",
+          "adres": "Kurupelit, Atakum, Samsun, 55270, Turkey"
+        }
+      ],
+      "imkanlar": "Kurupelit Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Tıp ve ziraat fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.omu.edu.tr"
+    },
+    "ORDU ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "CUMHURİYET KAMPÜSÜ",
+          "adres": "Cumhuriyet, Altınordu, Ordu, 52100, Turkey"
+        }
+      ],
+      "imkanlar": "Cumhuriyet Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Fındık ve su ürünleri araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.odu.edu.tr"
+    },
+    "ORTA DOĞU TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Üniversiteler Mah. Dumlupınar Blv. No:1, Çankaya, Ankara, 06800, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü, geniş yeşil alanlara ve gölete sahip olup, modern mimarisiyle dikkat çeker. Mühendislik, mimarlık, fen-edebiyat ve iktisadi ve idari bilimler fakülteleri, ileri düzey laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, kültürel ve sanatsal etkinlik alanları ve ODTÜ Teknokent gibi birçok imkan sunar. Uluslararası düzeyde tanınan bir araştırma üniversitesidir.",
+      "web_sitesi": "http://www.metu.edu.tr"
+    },
+    "OSMANİYE KORKUT ATA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Karacaoğlan Mah. Fakülte Cd. No:1, Osmaniye, 80000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun sanayi ve tarım araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.oku.edu.tr"
+    },
+    "PAMUKKALE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "KINIKLI KAMPÜSÜ",
+          "adres": "Kınıklı, Denizli, 20160, Turkey"
+        }
+      ],
+      "imkanlar": "Kınıklı Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle sağlık bilimleri ve mühendislik fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.pau.edu.tr"
+    },
+    "RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Fener Mah. Güneysu Yolu Üzeri 1. Km, Rize, 53100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Çay ve su ürünleri araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.rteu.edu.tr"
+    },
+    "SABANCI ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TUZLA KAMPÜSÜ",
+          "adres": "Orhanlı Mah. Üniversite Cd. No:27, Tuzla, İstanbul, 34956, Turkey"
+        }
+      ],
+      "imkanlar": "Tuzla Kampüsü, modern mimarisi ve yeşil alanlarıyla dikkat çeken bir vakıf üniversitesidir. Derslikler, ileri düzey laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, sanat galerileri ve araştırma merkezleri gibi birçok imkan sunar. Özellikle mühendislik ve yönetim bilimleri alanında güçlüdür.",
+      "web_sitesi": "http://www.sabanciuniv.edu"
+    },
+    "SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ESENTEPE KAMPÜSÜ",
+          "adres": "Esentepe, Serdivan, Sakarya, 54050, Turkey"
+        }
+      ],
+      "imkanlar": "Esentepe Kampüsü'nde uygulamalı bilimler, mühendislik ve teknoloji fakültelerine ait laboratuvarlar, atölyeler, derslikler, kütüphane, yemekhane, spor alanları ve sosyal tesisler bulunur. Sektörel işbirlikleri ve uygulamalı eğitim imkanları yoğundur.",
+      "web_sitesi": "http://www.subu.edu.tr"
+    },
+    "SAKARYA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ESENTEPE KAMPÜSÜ",
+          "adres": "Esentepe, Serdivan, Sakarya, 54050, Turkey"
+        }
+      ],
+      "imkanlar": "Esentepe Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle mühendislik ve eğitim fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.sakarya.edu.tr"
+    },
+    "SAMSUN ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "CANİK KAMPÜSÜ",
+          "adres": "Canik, Samsun, Turkey"
+        }
+      ],
+      "imkanlar": "Canik Kampüsü'nde derslikler, laboratuvarlar, kütüphane, yemekhaneler ve sosyal tesisler bulunur. Özellikle sivil havacılık ve mimarlık alanında eğitim imkanları mevcuttur.",
+      "web_sitesi": "http://www.samsun.edu.tr"
+    },
+    "SİİRT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Kezer Mah. Üniversite Cd. No:1, Siirt, 56100, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun tarım ve hayvancılık araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.siirt.edu.tr"
+    },
+    "SİNOP ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AKLİMAN KAMPÜSÜ",
+          "adres": "Akliman, Sinop, 57000, Turkey"
+        }
+      ],
+      "imkanlar": "Akliman Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Deniz bilimleri ve su ürünleri fakültelerine ait uygulama ve araştırma birimleri mevcuttur.",
+      "web_sitesi": "http://www.sinop.edu.tr"
+    },
+    "SİVAS CUMHURİYET ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Kayseri Cd. No:1, Sivas, 58140, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle tıp ve mühendislik fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.cumhuriyet.edu.tr"
+    },
+    "SÜLEYMAN DEMİREL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ÇÜNÜR KAMPÜSÜ",
+          "adres": "Çünür, Isparta, 32260, Turkey"
+        }
+      ],
+      "imkanlar": "Çünür Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle ormancılık, ziraat ve tıp fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.sdu.edu.tr"
+    },
+    "ŞIRNAK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Mehmet Emin Acar Kampüsü, Şırnak, 73000, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Bölgesel özelliklere uygun mesleki ve teknik eğitim imkanları mevcuttur.",
+      "web_sitesi": "http://www.sirnak.edu.tr"
+    },
+    "TEKİRDAĞ NAMIK KEMAL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "DEĞİRMENALTI KAMPÜSÜ",
+          "adres": "Değirmenaltı, Süleymanpaşa, Tekirdağ, 59030, Turkey"
+        }
+      ],
+      "imkanlar": "Değirmenaltı Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle ziraat ve mühendislik fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.nku.edu.tr"
+    },
+    "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "TAŞLIÇİFTLİK KAMPÜSÜ",
+          "adres": "Taşlıçiftlik, Tokat, 60250, Turkey"
+        }
+      ],
+      "imkanlar": "Taşlıçiftlik Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle ziraat ve eğitim fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.gop.edu.tr"
+    },
+    "TOROS ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERSİN KAMPÜSÜ",
+          "adres": "Bahçelievler Mah. 1821 Sk. No:8, Yenişehir, Mersin, 33140, Turkey"
+        }
+      ],
+      "imkanlar": "Mersin Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Özellikle mühendislik ve iktisadi ve idari bilimler fakülteleri uygulama imkanlarına sahiptir.",
+      "web_sitesi": "http://www.toros.edu.tr"
+    },
+    "TRAKYA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "AYŞEKADIN KAMPÜSÜ",
+          "adres": "Ayşekadın, Edirne, 22030, Turkey"
+        }
+      ],
+      "imkanlar": "Ayşekadın Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle tıp ve eğitim fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.trakya.edu.tr"
+    },
+    "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SÖĞÜTÖZÜ KAMPÜSÜ",
+          "adres": "Söğütözü Mah. 2186. Sk. No:5, Çankaya, Ankara, 06530, Turkey"
+        }
+      ],
+      "imkanlar": "Söğütözü Kampüsü, Türkiye Odalar ve Borsalar Birliği desteğiyle kurulmuş, uygulamalı eğitim ve iş dünyası entegrasyonuna odaklanan bir üniversitedir. Modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları ve öğrenci kulüpleri bulunur. Ortak eğitim modeli ile öğrencilere staj imkanları sunar.",
+      "web_sitesi": "http://www.etu.edu.tr"
+    },
+    "TÜRK HAVA KURUMU ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ANKARA KAMPÜSÜ",
+          "adres": "Etimesgut, Ankara, Turkey"
+        }
+      ],
+      "imkanlar": "Ankara Kampüsü'nde havacılık ve uzay bilimleri alanında özel laboratuvarlar, simülatörler, derslikler, kütüphane, yemekhaneler ve spor alanları bulunur. Uçuş eğitimleri ve havacılık teknolojileri uygulama imkanları mevcuttur.",
+      "web_sitesi": "http://www.thk.edu.tr"
+    },
+    "UŞAK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BİREK KAMPÜSÜ",
+          "adres": "Birek, Uşak, 64200, Turkey"
+        }
+      ],
+      "imkanlar": "Birek Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Özellikle deri ve tekstil teknolojileri alanında uygulama atölyeleri mevcuttur.",
+      "web_sitesi": "http://www.usak.edu.tr"
+    },
+    "ÜSKÜDAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ALTUNİZADE KAMPÜSÜ",
+          "adres": "Altunizade Mah., Mahir İz Cd. No:34, Üsküdar, İstanbul, 34662, Turkey"
+        }
+      ],
+      "imkanlar": "Altunizade Kampüsü'nde özellikle sağlık bilimleri, sosyal bilimler ve mühendislik fakültelerine ait modern laboratuvarlar, derslikler, kütüphane, yemekhaneler, spor alanları ve sosyal tesisler bulunur. Psikoloji ve nörobilim alanında araştırma merkezleri mevcuttur.",
+      "web_sitesi": "http://www.uskudar.edu.tr"
+    },
+    "VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "ZEVE KAMPÜSÜ",
+          "adres": "Zeve, Tuşba, Van, 65080, Turkey"
+        }
+      ],
+      "imkanlar": "Zeve Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Veterinerlik ve tarım fakülteleri önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.yyu.edu.tr"
+    },
+    "YALOVA ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Çınarcık Yolu Üzeri 3. Km, Merkez, Yalova, 77200, Turkey"
+        }
+      ],
+      "imkanlar": "Merkez Kampüsü'nde derslikler, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhaneler ve spor alanları bulunur. Yalova'nın doğal güzellikleri içinde hem akademik hem de sosyal imkanlar sunar.",
+      "web_sitesi": "http://www.yalova.edu.tr"
+    },
+    "YAŞAR ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "SELÇUK YAŞAR KAMPÜSÜ",
+          "adres": "Üniversite Cd. No:37-39, Bornova, İzmir, 35100, Turkey"
+        }
+      ],
+      "imkanlar": "Selçuk Yaşar Kampüsü'nde modern derslikler, laboratuvarlar, kütüphane, yemekhaneler, spor alanları, görsel-işitsel stüdyolar ve sanat atölyeleri bulunur. Özellikle müzik ve görsel sanatlar fakülteleri öne çıkar.",
+      "web_sitesi": "http://www.yasar.edu.tr"
+    },
+    "YEDİTEPE ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "26 AĞUSTOS KAMPÜSÜ",
+          "adres": "İnönü Mah., Kayışdağı Cd. No:326A, Ataşehir, İstanbul, 34755, Turkey"
+        }
+      ],
+      "imkanlar": "26 Ağustos Kampüsü, geniş bir alana yayılan modern fakülte binaları, tam donanımlı laboratuvarlar, kapsamlı bir kütüphane, öğrenci yurtları, çeşitli yemekhane ve kafeteryalar, spor tesisleri, kültürel ve sanatsal etkinlik alanları ve bir eğitim hastanesi gibi birçok imkan sunar. Özellikle tıp ve diş hekimliği fakülteleri güçlüdür.",
+      "web_sitesi": "http://www.yeditepe.edu.tr"
+    },
+    "YILDIZ TEKNİK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "DAVUTPAŞA KAMPÜSÜ",
+          "adres": "Davutpaşa Mah., Davutpaşa Cd., Esenler, İstanbul, 34220, Turkey"
+        },
+        {
+          "isim": "YILDIZ KAMPÜSÜ",
+          "adres": "Barbaros Blv., Yıldız, Beşiktaş, İstanbul, 34349, Turkey"
+        },
+        {
+          "isim": "MASLAK KAMPÜSÜ",
+          "adres": "Büyükdere Cd., Maslak, Sarıyer, İstanbul, 34485, Turkey"
+        }
+      ],
+      "imkanlar": "Davutpaşa Kampüsü, modern mühendislik ve mimarlık fakültelerine, dersliklere, laboratuvarlara, kütüphaneye, öğrenci yurtlarına, yemekhanelere, spor tesislerine ve Teknopark'a ev sahipliği yapar. Yıldız Kampüsü, tarihi binalarıyla daha çok rektörlük ve bazı idari birimleri barındırır. Maslak Kampüsü ise belirli enstitü ve araştırma birimlerine ev sahipliği yapar.",
+      "web_sitesi": "http://www.yildiz.edu.tr"
+    },
+    "YOZGAT BOZOK ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "MERKEZ KAMPÜSÜ",
+          "adres": "Medrese Mahallesi Adnan Menderes Bulvarı No:118 66200 Yozgat"
+        }
+      ],
+      "imkanlar": "İç Anadolu Bölgesi’nde, Yozgat’ta bulunan üniversite, mühendislik, fen-edebiyat, tıp, ilahiyat ve iktisadi bilimler gibi alanlarda eğitim verir. Sakin bir şehirde konumlanması, öğrencilerin derslere odaklanmasını kolaylaştırır. Devlet yurtları ve yemekhaneler, ekonomik olarak avantajlıdır.",
+      "web_sitesi": "http://www.bozok.edu.tr"
+    },
+    "YÜKSEK İHTİSAS ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "BALGAT KAMPÜSÜ",
+          "adres": "İşçi Blokları Mah., 1505. Cd. No:18/A, Çankaya, Ankara, 06530, Turkey"
+        },
+        {
+          "isim": "BAĞLUM KAMPÜSÜ",
+          "adres": "Karakaya Mah., Bağlum Blv. No:1, Keçiören, Ankara, 06291, Turkey"
+        }
+      ],
+      "imkanlar": "Balgat ve Bağlum Kampüsleri’nde tıp, diş hekimliği, eczacılık, ebelik, hemşirelik ve sağlık yönetimi fakülteleri binaları, simülasyon laboratuvarları, klinik uygulama alanları, kütüphane, konferans salonları, kantin, kafe, spor salonu ve sosyal tesisler bulunur. Ayrıca hastane işbirlikli eğitim birimleri ve araştırma merkezleri hizmet verir.",
+      "web_sitesi": "http://www.yiu.edu.tr"
+    },
+    "ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ": {
+      "kampusler": [
+        {
+          "isim": "İNCİVEZ KAMPÜSÜ",
+          "adres": "İncivez, Merkez, Zonguldak, 67100, Turkey"
+        },
+        {
+          "isim": "DEVREK KAMPÜSÜ",
+          "adres": "Devrek, Zonguldak, Turkey"
+        },
+        {
+          "isim": "ÇAYCUMA KAMPÜSÜ",
+          "adres": "Çaycuma, Zonguldak, Turkey"
+        }
+      ],
+      "imkanlar": "İncivez Kampüsü'nde fakülte binaları, laboratuvarlar, kütüphane, öğrenci yurtları, yemekhane, spor tesisleri ve sosyal alanlar bulunur. Devrek ve Çaycuma kampüsleri ise meslek yüksekokullarına ev sahipliği yapar. Madencilik ve mühendislik alanında önemli imkanlara sahiptir.",
+      "web_sitesi": "http://www.beun.edu.tr"
+    }
+  }
