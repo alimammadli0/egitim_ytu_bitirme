@@ -71,7 +71,7 @@ def spread(questions: dict[str, dict], limit: int) -> list[str]:
     return sorted(questions, key=order.get)[:limit]
 
 
-async def run(limit: int, parallel: int, pause: float, fresh: bool) -> None:
+async def run(limit: int, parallel: int, pause: float, fresh: bool, grade_only: bool = False) -> None:
     questions = load()
     path = common.RUNS / "web_accuracy.jsonl"
     if fresh:
@@ -87,7 +87,8 @@ async def run(limit: int, parallel: int, pause: float, fresh: bool) -> None:
                  "urls": [s["url"] for s in reply["sources"] if s.get("url")],
                  "tools": sorted({tool for step in reply["steps"] for tool in step["tools"]})}]
 
-    await results.run(results.pending(chosen), work, parallel, pause)
+    if not grade_only:
+        await results.run(results.pending(chosen), work, parallel, pause)
     # Graded here, not while asking, so a corrected fact does not need a new answer.
     rows = [{**results.results[key], "correct": keyword_match(results.results[key]["text"], questions[key]["keywords"])}
             for key in chosen if key in results.results]
@@ -113,16 +114,19 @@ def markdown(data: dict) -> str:
                       for a in data["answers"] if not a["correct"])
     tools = {tool: sum(tool in a["tools"] for a in data["answers"]) for tool in
              sorted({tool for a in data["answers"] for tool in a["tools"]})}
+    correct = round(data["accuracy"] * data["sample"])
     return (f"# Web ve kampüs yanıtlarının doğruluğu\n\n"
             f"**{common.percent(data['accuracy'])}**, {data['sample']} soru, hedef {common.percent(data['target'])}. "
-            f"Yanıtlanamayan istek: {data['not_asked']}.\n\n"
+            f"Yanıtlanamayan istek: {data['not_asked']}. "
+            f"Bunlar yanlış sayılırsa: {common.percent(correct / (data['sample'] + data['not_asked']))}.\n\n"
             f"- Geliştirme sırasında hiç bakılmamış sorular: {cell(data['unseen'])}. "
             f"Yönergeler ilk {USED_FOR_IMPROVING} sorunun yanıtlarına bakılarak iyileştirildi.\n"
             f"- Bir kişinin kontrol ettiği sorular: {cell(data['checked'])}\n"
             f"- Henüz kontrol edilmemiş sorular: {cell(data['unchecked'])}\n"
             f"- En az bir web bağlantısı içeren yanıtlar: {common.percent(data['with_links'])}\n"
             f"- Kullanılan araçlar: {', '.join(f'{tool} ({count})' for tool, count in tools.items())}\n\n"
-            "Sorular ve doğru yanıtlar üniversitelerin resmî sayfalarından toplandı. Model yanıtın sonuna bir ANAHTAR "
+            "Sorular ve doğru yanıtlar üniversitelerin resmî sayfalarından toplandı. Sayfalar, "
+            "asistanın da kullandığı Tavily aramasıyla bulundu; bu yüzden sonuç bir miktar iyimser olabilir. Model yanıtın sonuna bir ANAHTAR "
             "satırı yazar ve yalnızca bu satır karşılaştırılır."
             + table("Üniversite", data["by_university"]) + table("Konu", data["by_topic"])
             + f"\n\n## Yanlış yanıtlar\n\n{wrong or 'Yok'}")
@@ -172,6 +176,7 @@ def main() -> None:
     options.add_argument("--parallel", type=int, default=5)
     options.add_argument("--pause", type=float, default=0, help="seconds after each request, for small quotas")
     options.add_argument("--fresh", action="store_true", help="forget earlier results")
+    options.add_argument("--grade-only", action="store_true", help="write the report again without asking anything")
     args = vars(parser.parse_args())
     asyncio.run(run(**args) if args.pop("command") == "run" else check())
 

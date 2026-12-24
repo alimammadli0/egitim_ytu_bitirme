@@ -18,6 +18,13 @@ def speed(single: float, all_done: float) -> float:
     return single / all_done
 
 
+def scores(finished: dict[int, list[float]]) -> dict[int, dict]:
+    """Averages on both sides, so a slow round counts. The median is shown next to it."""
+    single = statistics.mean(finished[1])
+    return {n: {"all_done": round(statistics.mean(t), 2), "median": round(statistics.median(t), 2),
+                "speed": round(speed(single, statistics.mean(t)), 3)} for n, t in finished.items() if n > 1}
+
+
 async def _timed(question: str) -> float:
     start = time.perf_counter()
     await common.ask(question)
@@ -44,16 +51,15 @@ async def measure(users: list[int], rounds: int, pause: float) -> None:
             print(number, "users:", round(finished[number][-1], 2), "s", flush=True)
 
     single = statistics.mean(finished[1])
-    result = {n: {"all_done": round(statistics.median(t), 2), "speed": round(speed(single, statistics.median(t)), 3)}
-              for n, t in finished.items() if n > 1}
-    lines = "\n".join(f"| {n} | {r['all_done']} | {common.percent(r['speed'])} |" for n, r in result.items())
+    result = scores(finished)
+    lines = "\n".join(f"| {n} | {r['all_done']} | {r['median']} | {common.percent(r['speed'])} |" for n, r in result.items())
     common.write_report("speed", {"rounds": rounds, "single": round(single, 2), "target": TARGET, "users": result,
                                   "times": {n: [round(x, 2) for x in t] for n, t in finished.items()}}, f"""# Hız
 
 Tek kullanıcı ortalaması: **{single:.2f} sn** ({rounds} tur). Hedef: 10 kullanıcıda {common.percent(TARGET)}.
 
-| Aynı anda kullanıcı | Hepsinin bitme süresi, medyan (sn) | Hız oranı |
-|---:|---:|---:|
+| Aynı anda kullanıcı | Hepsinin bitme süresi, ortalama (sn) | Medyan (sn) | Hız oranı |
+|---:|---:|---:|---:|
 {lines}
 
 Hız oranı = tek isteğin ortalama süresi / aynı anda gönderilen isteklerin tamamının bitme süresi.

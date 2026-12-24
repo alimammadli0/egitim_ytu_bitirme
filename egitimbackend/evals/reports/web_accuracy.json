@@ -1,0 +1,2080 @@
+{
+  "date": "2026-12-25 02:26",
+  "model": "gemini-3.5-flash-lite",
+  "sample": 110,
+  "accuracy": 0.8454545454545455,
+  "unseen": {
+    "sample": 61,
+    "accuracy": 0.7868852459016393
+  },
+  "checked": {
+    "sample": 0,
+    "accuracy": null
+  },
+  "unchecked": {
+    "sample": 110,
+    "accuracy": 0.8454545454545455
+  },
+  "with_links": 0.9454545454545454,
+  "by_topic": {
+    "ders programı": {
+      "sample": 3,
+      "accuracy": 0.6666666666666666
+    },
+    "hazırlık": {
+      "sample": 4,
+      "accuracy": 0.5
+    },
+    "kampüs": {
+      "sample": 15,
+      "accuracy": 0.9333333333333333
+    },
+    "kütüphane": {
+      "sample": 18,
+      "accuracy": 0.8333333333333334
+    },
+    "tarihçe": {
+      "sample": 14,
+      "accuracy": 0.9285714285714286
+    },
+    "yemekhane": {
+      "sample": 4,
+      "accuracy": 0.75
+    },
+    "yurt": {
+      "sample": 31,
+      "accuracy": 0.8064516129032258
+    },
+    "ücret": {
+      "sample": 21,
+      "accuracy": 0.9047619047619048
+    }
+  },
+  "by_university": {
+    "Ankara": {
+      "sample": 11,
+      "accuracy": 0.8181818181818182
+    },
+    "Bilkent": {
+      "sample": 11,
+      "accuracy": 0.7272727272727273
+    },
+    "Boğaziçi": {
+      "sample": 8,
+      "accuracy": 0.875
+    },
+    "Ege": {
+      "sample": 11,
+      "accuracy": 0.9090909090909091
+    },
+    "Hacettepe": {
+      "sample": 10,
+      "accuracy": 0.7
+    },
+    "Koç": {
+      "sample": 12,
+      "accuracy": 0.9166666666666666
+    },
+    "Marmara": {
+      "sample": 11,
+      "accuracy": 0.9090909090909091
+    },
+    "ODTÜ": {
+      "sample": 11,
+      "accuracy": 0.9090909090909091
+    },
+    "YTÜ": {
+      "sample": 13,
+      "accuracy": 0.7692307692307693
+    },
+    "İTÜ": {
+      "sample": 12,
+      "accuracy": 0.9166666666666666
+    }
+  },
+  "target": 0.85,
+  "not_asked": 90,
+  "answers": [
+    {
+      "id": "YTU-01",
+      "university": "YTÜ",
+      "topic": "yurt",
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu güncel resmî bilgilere göre 72 kişiliktir.\n\nANAHTAR: 72",
+      "links": 2,
+      "urls": [
+        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme",
+        "https://www.yildiz.edu.tr/kampus"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Davutpaşa Kampüsü'ndeki Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu kaç kişiliktir?",
+      "expected": "72",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-01",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İstanbul Teknik Üniversitesi (İTÜ) resmi burslar ve yurtlar koordinatörlüğü verilerine göre yurtların toplam kapasitesi 5.300 kişidir. ANAHTAR: 5300",
+      "links": 2,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/yurt",
+        "https://yurtburs.itu.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "İTÜ öğrenci yurtlarının toplam kapasitesi kaç kişidir?",
+      "expected": "5235",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-01",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nde 2026-2027 eğitim-öğretim yılı itibarıyla 20 yurt hizmet vermektedir.\n\nANAHTAR: 20",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Yurtlar Müdürlüğü'ne bağlı kaç yurt hizmet veriyor (2026-2027)?",
+      "expected": "20|yirmi",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-01",
+      "university": "Boğaziçi",
+      "topic": "tarihçe",
+      "text": "Boğaziçi Üniversitesi'nin temelini oluşturan Robert Kolej 1863 yılında kurulmuştur.\n\nANAHTAR: 1863",
+      "links": 5,
+      "urls": [
+        "https://www.getem.boun.edu.tr?q=node%2F81649",
+        "https://rektorluk.bogazici.edu.tr/tr/pages/tarihce/4113",
+        "http://bogaziciarsivleri.boun.edu.tr/sergi/robert.php",
+        "https://turkmaarifansiklopedisi.org.tr/bogazici-universitesi",
+        "https://kalite.bogazici.edu.tr/sites/kalite.boun.edu.tr/files/bogazici_univ_kidr_2017.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nin temelini oluşturan Robert Kolej hangi yıl kuruldu?",
+      "expected": "1863",
+      "source_url": "https://bogazici.edu.tr/tr-TR/Content/Genel/Tarihce"
+    },
+    {
+      "id": "HU-01",
+      "university": "Hacettepe",
+      "topic": "ücret",
+      "text": "Hacettepe Üniversitesi Beytepe öğrenci yurtlarında 4 kişilik odanın 2025-2026 eğitim-öğretim yılı aylık barınma ücreti 2.090 TL'dir.\n\nANAHTAR: 2.090 ₺",
+      "links": 1,
+      "urls": [
+        "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe öğrenci yurtlarında 4 kişilik odanın 2025-2026 aylık ücreti kaç TL'dir?",
+      "expected": "2090",
+      "source_url": "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+    },
+    {
+      "id": "AU-01",
+      "university": "Ankara",
+      "topic": "ücret",
+      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde 2026-2027 akademik yılı için tek kişilik odanın aylık ücreti 5.970 TL'dir.\n\nANAHTAR: 5.970 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde tek kişilik odanın aylık ücreti kaç TL'dir?",
+      "expected": "5970",
+      "source_url": "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+    },
+    {
+      "id": "EGE-01",
+      "university": "Ege",
+      "topic": "yurt",
+      "text": "Ege Üniversitesi Öğrenci Köyü'nün öğrenci kapasitesi 2268 öğrencidir.\n\nANAHTAR: 2268",
+      "links": 1,
+      "urls": [
+        "https://ebp.ege.edu.tr/sayfa/barinma"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Ege Üniversitesi Öğrenci Köyü'nün öğrenci kapasitesi kaçtır?",
+      "expected": "1776",
+      "source_url": "https://obys.ege.edu.tr/ogrenci/ebp/accommodation.htm"
+    },
+    {
+      "id": "MU-01",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi, Recep Tayyip Erdoğan Külliyesi Maltepe Yerleşkesi'ndedir.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi Maltepe Yerleşkesi",
+      "links": 1,
+      "urls": [
+        "https://eng.marmara.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Mühendislik Fakültesi hangi yerleşkede veya külliyededir?",
+      "expected": "Recep Tayyip Erdoğan|Maltepe|RTE",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-01",
+      "university": "Koç",
+      "topic": "yurt",
+      "text": "Koç Üniversitesi yurtlarının 2026-2027 eğitim yılı Güz Dönemi itibarıyla toplam yatak kapasitesinin 3.906 olması beklenmektedir. Rumeli Feneri Kampüsü'ndeki yurt binalarında 2.563 ve Batı Kampüs yurt binalarında 1.343 yatak kapasitesi bulunmaktadır.\nANAHTAR: 3.906",
+      "links": 1,
+      "urls": [
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi yurtlarının toplam yatak kapasitesi 2026-2027 yılı için kaçtır?",
+      "expected": "3906",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+    },
+    {
+      "id": "BILKENT-01",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Merkez Kampüs yurtlarında dört kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti 54.950 TL'dir.\n\nANAHTAR: 54.950 TL",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Merkez Kampüs yurtlarında dört kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti kaç TL'dir?",
+      "expected": "54950",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-02",
+      "university": "YTÜ",
+      "topic": "yurt",
+      "text": "Yıldız Teknik Üniversitesi'nin İstanbul Kız Liseliler Yurdu 42 yatak kapasitesine sahiptir.\n\nANAHTAR: 42",
+      "links": 3,
+      "urls": [
+        "http://yildiz.edu.tr/kampus/konaklama-yeme-icme",
+        "http://www.barinma.yildiz.edu.tr",
+        "https://iletisim.yildiz.edu.tr/sayfa/61"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ'nün İstanbul Kız Liseliler Yurdu kaç kişiliktir?",
+      "expected": "42",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-02",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İstanbul Teknik Üniversitesi'nin (İTÜ) Arıoğlu Kız Öğrenci Yurdu'nun kapasitesi kaynaklara göre değişiklik göstermektedir; yurt kataloglarında 58 veya 60 öğrenci kapasiteli olduğu belirtilmiştir.\nANAHTAR: 60",
+      "links": 3,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0",
+        "https://www.instagram.com/p/DN5l7ciiAgr?img_index=2"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Arıoğlu Kız Öğrenci Yurdu kaç öğrenci kapasitelidir?",
+      "expected": "60",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-02",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ) Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nün 2026-2027 eğitim-öğretim yılı için yurt kapasitesi 3710 kadın, 4152 erkek olmak üzere toplam 7862 öğrencidir.\n\nANAHTAR: 7862",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ yurtlarının toplam öğrenci kapasitesi kaçtır (2026-2027)?",
+      "expected": "7862",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-02",
+      "university": "Boğaziçi",
+      "topic": "tarihçe",
+      "text": "Robert Kolej'in kurulmasında Birleşik Devletler'den kaynak sağlayarak sorumluluğu üstlenen eğitmen ve mucit Dr. Cyrus Hamlin'dir.\n\nANAHTAR: Dr. Cyrus Hamlin",
+      "links": 3,
+      "urls": [
+        "http://www.boun.edu.tr/tr-TR/Content/Genel/Tarihce",
+        "https://www.ekovitrin.com/bogazici-universitesine-kimler-rektor-oldu-iste-dunden-bugune-bogazici-universitesi",
+        "https://open.metu.edu.tr/bitstream/handle/11511/104864/The Robert College_The Building of an American School in İstanbul, 1863-1971.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Robert Kolej'in kuruluşunda kaynak sağlayarak koleji kurma sorumluluğunu üstlenen eğitmen ve mucit kimdir?",
+      "expected": "Hamlin",
+      "source_url": "https://bogazici.edu.tr/tr-TR/Content/Genel/Tarihce"
+    },
+    {
+      "id": "HU-02",
+      "university": "Hacettepe",
+      "topic": "ücret",
+      "text": "Hacettepe Üniversitesi Sıhhiye Öğrenci Evleri'nde 1 kişilik odanın 2025-2026 akademik yılı aylık barınma ücreti 8.490 TL'dir.\n\nANAHTAR: 8.490 TL",
+      "links": 2,
+      "urls": [
+        "https://unipedia.co/universiteler/hacettepe-universitesi/ucretler-ve-burslar",
+        "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Sıhhiye Öğrenci Evleri'nde 1 kişilik odanın 2025-2026 aylık ücreti kaç TL'dir?",
+      "expected": "8490",
+      "source_url": "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+    },
+    {
+      "id": "AU-02",
+      "university": "Ankara",
+      "topic": "ücret",
+      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde üç kişilik odanın kişi başı aylık ücreti 3.780 TL'dir.\n\nANAHTAR: 3.780 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde üç kişilik odanın kişi başı aylık ücreti kaç TL'dir?",
+      "expected": "3780",
+      "source_url": "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+    },
+    {
+      "id": "EGE-02",
+      "university": "Ege",
+      "topic": "yurt",
+      "text": "Ege Üniversitesi Bilgi Paketi'nde yer alan bilgilere göre Öğrenci Köyü'nde barınma hizmeti veren 12 blok (bina) bulunmaktadır.\nANAHTAR: 12",
+      "links": 1,
+      "urls": [
+        "https://ebp.ege.edu.tr/sayfa/barinma"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi Öğrenci Köyü'nde kaç ayrı bina vardır?",
+      "expected": "12|on iki",
+      "source_url": "https://obys.ege.edu.tr/ogrenci/ebp/accommodation.htm"
+    },
+    {
+      "id": "MU-02",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi Hukuk Fakültesi, Göztepe Yerleşkesi'ndedir.\n\nANAHTAR: Göztepe Yerleşkesi",
+      "links": 5,
+      "urls": [
+        "https://hukuk.marmara.edu.tr/ogrenci/ders/ders-programi",
+        "https://hukuk.marmara.edu.tr/contact",
+        "https://hukuk.marmara.edu.tr/dosya/huk/FAK%C3%9CLTE/tanitim_brosuru.pdf?_t=1626944605",
+        "https://hukuk.marmara.edu.tr/fakulte/tarihce",
+        "https://www.marmara.edu.tr/kurumsal-iletisim/marmara-universitesi-tanitim-gunleri-2026"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Hukuk Fakültesi hangi yerleşkededir?",
+      "expected": "Göztepe",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-02",
+      "university": "Koç",
+      "topic": "yurt",
+      "text": "Koç Üniversitesi'nin 2026-2027 eğitim yılı Güz Dönemi itibarıyla Batı Kampüs yurt binalarının 1.343 kişilik yatak kapasitesine ulaşması beklenmektedir.\n\nANAHTAR: 1.343",
+      "links": 2,
+      "urls": [
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/yurtlar",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Batı Kampüs yurtlarının yatak kapasitesi 2026-2027 yılı için kaçtır?",
+      "expected": "1343",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+    },
+    {
+      "id": "BILKENT-02",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Merkez Kampüs yurtlarında üç kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti 80.730 TL'dir.\n\nANAHTAR: 80.730 TL",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Merkez Kampüs yurtlarında üç kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti kaç TL'dir?",
+      "expected": "80730",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-03",
+      "university": "YTÜ",
+      "topic": "yurt",
+      "text": "Yıldız Teknik Üniversitesi'nin Şehide Türkan Türkmen Tekin Kız Öğrenci Yurdu 24 kişiliktir.\n\nANAHTAR: 24",
+      "links": 5,
+      "urls": [
+        "http://www.bologna.yildiz.edu.tr/index.php?r=infoforstudents%2Faccommodation",
+        "http://www.barinma.yildiz.edu.tr/sayfa/5",
+        "https://www.yildiz.edu.tr/kampus/kampus-yasami/konaklama-yeme-icme",
+        "http://www.met.yildiz.edu.tr/sayfa/17/S%C4%B1k-Sorulan-Sorular/236",
+        "http://www.barinma.yildiz.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ'nün Şehide Türkan Türkmen Tekin Kız Öğrenci Yurdu kaç kişiliktir?",
+      "expected": "24",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-03",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İTÜ Zeynep Birkan Kız Öğrenci Yurdu 70 öğrenci kapasitelidir.\nANAHTAR: 70",
+      "links": 1,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Zeynep Birkan Kız Öğrenci Yurdu kaç öğrenci kapasitelidir?",
+      "expected": "70",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-03",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ) Yurtlar Müdürlüğü 2026-2027 eğitim-öğretim yılı başvuru ve kayıt kılavuzuna göre, yurtlar toplam 3710 kadın öğrenci kapasitesine sahiptir.\nANAHTAR: 3710",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ yurtlarının kadın öğrenci kapasitesi kaçtır (2026-2027)?",
+      "expected": "3710",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-03",
+      "university": "Boğaziçi",
+      "topic": "tarihçe",
+      "text": "Boğaziçi Üniversitesi'ndeki Hamlin Hall binasının inşaatı 1871 yılında tamamlanmıştır.\n\nANAHTAR: 1871",
+      "links": 2,
+      "urls": [
+        "https://bogazici.edu.tr/Default.aspx?SectionID=16",
+        "https://yesilkampus.bogazici.edu.tr/tr/content/guney-kampus-i-erkek-yurdu-hamlin-hall"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'ndeki Hamlin Hall binasının inşaatı hangi yıl tamamlandı?",
+      "expected": "1871",
+      "source_url": "https://bogazici.edu.tr/tr-TR/Content/Genel/Tarihce"
+    },
+    {
+      "id": "HU-03",
+      "university": "Hacettepe",
+      "topic": "ücret",
+      "text": "Hacettepe Üniversitesi Beytepe Öğrenci Evleri'nde 1 kişilik stüdyo tipi odanın 2025-2026 akademik yılı aylık barınma ücreti 19.000 TL'dir.\n\nANAHTAR: 19.000 TL",
+      "links": 2,
+      "urls": [
+        "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf",
+        "https://unipedia.co/universiteler/hacettepe-universitesi/ucretler-ve-burslar"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe Öğrenci Evleri'nde 1 kişilik stüdyo tipi odanın 2025-2026 aylık ücreti kaç TL'dir?",
+      "expected": "19000",
+      "source_url": "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+    },
+    {
+      "id": "AU-03",
+      "university": "Ankara",
+      "topic": "ücret",
+      "text": "Ankara Üniversitesi Yıldırım Beyazıt Kız Öğrenci Evi'nde dört kişilik odanın kişi başı aylık ücreti 2.430 TL'dir.\n\nANAHTAR: 2.430 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Yıldırım Beyazıt Kız Öğrenci Evi'nde dört kişilik odanın kişi başı aylık ücreti kaç TL'dir?",
+      "expected": "2430",
+      "source_url": "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+    },
+    {
+      "id": "EGE-03",
+      "university": "Ege",
+      "topic": "ücret",
+      "text": "Ege Üniversitesi'nde yabancı dilde öğretim yapan programlarda öğrenim ücreti ve katkı payı 1,5 katı olarak alınır.\n\nANAHTAR: 1,5 katı",
+      "links": 1,
+      "urls": [
+        "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi'nde yabancı dilde öğretim yapan programlarda 2026-2027 öğrenim ücreti ve katkı payı kaç katı olarak alınır?",
+      "expected": "1,5|bir buçuk",
+      "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
+    },
+    {
+      "id": "MU-03",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi İlahiyat Fakültesi, Bağlarbaşı Yerleşkesi'ndedir.\n\nANAHTAR: Bağlarbaşı Yerleşkesi",
+      "links": 5,
+      "urls": [
+        "https://ilahiyat.marmara.edu.tr/fakulte/genel-bilgiler",
+        "https://tr.wikipedia.org/wiki/Marmara_Üniversitesi_İlahiyat_Fakültesi",
+        "https://ilahiyat.marmara.edu.tr/fakulte/tarihce",
+        "https://www.marmara.edu.tr/universite/yerleskeler",
+        "https://www.marmara.edu.tr/kurumsal-iletisim/marmara-universitesi-tanitim-gunleri-2026"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi İlahiyat Fakültesi hangi yerleşkededir?",
+      "expected": "Bağlarbaşı",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-03",
+      "university": "Koç",
+      "topic": "yurt",
+      "text": "Koç Üniversitesi'nin 2026 – 2027 eğitim yılı Güz Dönemi itibariyle Rumeli Feneri Kampüsü içindeki yurt binalarının yatak kapasitesinin 2.563 olması beklenmektedir.\n\nANAHTAR: 2.563",
+      "links": 1,
+      "urls": [
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/yurtlar"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Rumelifeneri Kampüsü içindeki yurtların yatak kapasitesi 2026-2027 yılı için kaçtır?",
+      "expected": "2563",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+    },
+    {
+      "id": "BILKENT-03",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Merkez Kampüs yurtlarında özel banyolu çift kişilik odanın (2B oda kodu) 2026-2027 bahar yarıyılı kişi başı ücreti 82.108,70 TL'dir.\n\nANAHTAR: 82.108,70 TL",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Bilkent Merkez Kampüs yurtlarında özel banyolu çift kişilik odanın 2026-2027 bahar yarıyılı kişi başı ücreti kaç TL'dir?",
+      "expected": "210870",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-04",
+      "university": "YTÜ",
+      "topic": "yurt",
+      "text": "Yıldız Teknik Üniversitesi'nin kendi öğrenci yurtları Davutpaşa Kampüsü'ndedir.\n\nANAHTAR: Davutpaşa Kampüsü",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "search_campus"
+      ],
+      "correct": true,
+      "question": "YTÜ'nün kendi öğrenci yurtları hangi kampüsündedir?",
+      "expected": "Davutpaşa",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-04",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İstanbul Teknik Üniversitesi Ayazağa Kız Öğrenci Yurdu toplam 144 öğrenci kapasitelidir.\n\nANAHTAR: 144",
+      "links": 3,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0",
+        "https://www.instagram.com/p/DN5l7ciiAgr?img_index=2"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Ayazağa Kız Öğrenci Yurdu kaç öğrenci kapasitelidir?",
+      "expected": "144",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-04",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nde yer alan yurtların erkek öğrenci kapasitesi 4152'dir.\n\nANAHTAR: 4152",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ yurtlarının erkek öğrenci kapasitesi kaçtır (2026-2027)?",
+      "expected": "4152",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-04",
+      "university": "Boğaziçi",
+      "topic": "kampüs",
+      "text": "Boğaziçi Üniversitesi Kilyos Sarıtepe Kampüsü, Kuzey ve Güney kampüslere 34 km uzaklıktadır.\n\nANAHTAR: 34 km",
+      "links": 3,
+      "urls": [
+        "https://www.boun.edu.tr/tr-TR/Content/Kampus_Yasami/Kampusler",
+        "https://sgdb.boun.edu.tr/sites/sgdb.boun.edu.tr/files/sgdbfiles/Ic_Degerlendirme_Raporlari/2019_kurum_ic_degerlendirme_raporu.pdf",
+        "https://tr.wikipedia.org/wiki/Boğaziçi_Üniversitesi_Sarıtepe_Kampüsü"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Kilyos Sarıtepe Kampüsü, Kuzey ve Güney kampüslere kaç km uzaklıktadır?",
+      "expected": "34",
+      "source_url": "https://tanitim.bogazici.edu.tr/tr/campuses"
+    },
+    {
+      "id": "HU-04",
+      "university": "Hacettepe",
+      "topic": "yurt",
+      "text": "Hacettepe Üniversitesi Sıhhiye Yerleşkesi Kız Öğrenci Yurdu'nun yatak kapasitesi 1.232'dir.\n\nANAHTAR: 1.232",
+      "links": 1,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Sıhhiye Yerleşkesi Kız Öğrenci Yurdu'nun yatak kapasitesi kaçtır?",
+      "expected": "1232",
+      "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
+    },
+    {
+      "id": "AU-04",
+      "university": "Ankara",
+      "topic": "ücret",
+      "text": "Ankara Üniversitesi Keçiören Kız Öğrenci Evi'nde tek kişilik süit odanın aylık ücreti 9.390 TL'dir.\n\nANAHTAR: 9.390 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Keçiören Kız Öğrenci Evi'nde tek kişilik süit odanın aylık ücreti kaç TL'dir?",
+      "expected": "9390",
+      "source_url": "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+    },
+    {
+      "id": "EGE-04",
+      "university": "Ege",
+      "topic": "ücret",
+      "text": "Ege Üniversitesi 2026-2027 katkı payı ve öğrenim ücretleri Halk Bankası şubelerinden, ATM'lerinden veya OBYS'den sanal pos ile yatırılabilmektedir.\n\nANAHTAR: Halk Bankası",
+      "links": 1,
+      "urls": [
+        "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi 2026-2027 katkı payı ve öğrenim ücretleri hangi bankaya yatırılır?",
+      "expected": "Halk Bankası|Halkbank|Halk Bankasının",
+      "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
+    },
+    {
+      "id": "KU-04",
+      "university": "Koç",
+      "topic": "kütüphane",
+      "text": "Koç Üniversitesi'nin ana kütüphanesi Suna Kıraç Kütüphanesi'dir. Kaynaklarda 7/24 hizmet veren kütüphane olarak ise İstanbul Teknik Üniversitesi Mustafa İnan Kütüphanesi belirtilmiştir.\n\nANAHTAR: Suna Kıraç Kütüphanesi",
+      "links": 3,
+      "urls": [
+        "https://library.ku.edu.tr",
+        "https://libguides.ku.edu.tr/ilsw_2025/whatishappening",
+        "https://nek.istanbul.edu.tr/ekos/TEZ/ET000363.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nin 7/24 açık olan ana kütüphanesinin adı nedir?",
+      "expected": "Suna Kıraç",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-04",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Üniversitesi Doğu Kampüs yurtlarında standart tek kişilik odanın (D1S oda kodu) 2026-2027 akademik yılı bahar yarıyılı ücreti %10 KDV dahil 24.166,675 TL'dir.\n\nANAHTAR: 24.166,675 TL",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Bilkent Doğu Kampüs yurtlarında standart tek kişilik odanın 2026-2027 bahar yarıyılı ücreti kaç TL'dir?",
+      "expected": "166675",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-05",
+      "university": "YTÜ",
+      "topic": "yurt",
+      "text": "Yıldız Teknik Üniversitesi'nin resmî sitesindeki en güncel bilgilere göre, Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu'nda odalar 3 kişiliktir.\nANAHTAR: 3",
+      "links": 1,
+      "urls": [
+        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu'nda odalar kaç kişiliktir?",
+      "expected": "3|üç",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-05",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İstanbul Teknik Üniversitesi Ferhunde Birkan Kız Öğrenci Yurdu 360 öğrenci kapasitelidir.\nANAHTAR: 360",
+      "links": 4,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
+        "https://aday.ituimk.org.tr/itude-yurtlar-ve-burslar",
+        "https://www.guncel-egitim.org/istanbul-teknik-universitesi-itu-ogrenci-yurtlari",
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Ferhunde Birkan Kız Öğrenci Yurdu kaç öğrenci kapasitelidir?",
+      "expected": "360",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "ODTU-05",
+      "university": "ODTÜ",
+      "topic": "yurt",
+      "text": "ODTÜ Faika Demiray Yurdu'nda 154 adet quadruple (4 kişilik) ve 6 adet double (2 kişilik) oda bulunmaktadır.\n\nANAHTAR: 2 ve 4 kişilik",
+      "links": 1,
+      "urls": [
+        "https://yurtlar.metu.edu.tr/en/faika-demiray-dormitory"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Faika Demiray Yurdu'nda odalar kaç kişiliktir?",
+      "expected": "4|dört",
+      "source_url": "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
+    },
+    {
+      "id": "BOUN-05",
+      "university": "Boğaziçi",
+      "topic": "kampüs",
+      "text": "Boğaziçi Üniversitesi'nde hazırlık eğitimi Asya kıyısında bulunan Anadolu Hisarı Kampüsü'nde verilmektedir.\n\nANAHTAR: Anadolu Hisarı Kampüsü",
+      "links": 1,
+      "urls": [
+        "https://www.boun.edu.tr/tr-TR/Content/Kampus_Yasami/Kampusler"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi'nde hazırlık eğitimi Asya kıyısındaki hangi kampüste veriliyor?",
+      "expected": "Anadolu Hisarı|Anadoluhisarı",
+      "source_url": "https://tanitim.bogazici.edu.tr/tr/campuses"
+    },
+    {
+      "id": "HU-05",
+      "university": "Hacettepe",
+      "topic": "yurt",
+      "text": "Hacettepe Üniversitesi Beytepe Yerleşkesi Erkek Öğrenci Yurdu'nun yatak kapasitesi 1396 öğrencidir.\n\nANAHTAR: 1396",
+      "links": 2,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
+        "https://sksdb.hacettepe.edu.tr/bidbnew/post.php?id=16&title=beytepe-ogrenci-yurtlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe Yerleşkesi Erkek Öğrenci Yurdu'nun yatak kapasitesi kaçtır?",
+      "expected": "1396",
+      "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
+    },
+    {
+      "id": "AU-05",
+      "university": "Ankara",
+      "topic": "ücret",
+      "text": "Ankara Üniversitesi Kızılcahamam Abdulkadir Özcan Erkek Öğrenci Evi'nde 2026-2027 dönemi için iki kişilik odanın kişi başı aylık ücreti 2.160 TL'dir.\n\nANAHTAR: 2.160 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Kızılcahamam Abdulkadir Özcan Erkek Öğrenci Evi'nde iki kişilik odanın kişi başı aylık ücreti kaç TL'dir?",
+      "expected": "2160",
+      "source_url": "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
+    },
+    {
+      "id": "EGE-05",
+      "university": "Ege",
+      "topic": "tarihçe",
+      "text": "Ege Üniversitesi'nin kuruluşu hakkındaki kanun 1955 yılında yayımlanmıştır.\n\nANAHTAR: 1955",
+      "links": 5,
+      "urls": [
+        "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
+        "https://ataturkansiklopedisi.gov.tr/detay/1011/Ege-%C3%9Cniversitesi-(20-May%C4%B1s-1955)",
+        "https://mezun.ege.edu.tr/tr-946/gecmisimiz.html",
+        "https://www.ege.edu.tr/tr-1/dunden_bugune_ege_universitesi.html",
+        "http://ebp.ege.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi'nin kuruluş kanunu hangi yıl yayımlandı?",
+      "expected": "1955",
+      "source_url": "https://70yil.ege.edu.tr/tarihce.html"
+    },
+    {
+      "id": "MU-05",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi Güzel Sanatlar Fakültesi Acıbadem Yerleşkesi'ndedir.\n\nANAHTAR: Acıbadem Yerleşkesi",
+      "links": 2,
+      "urls": [
+        "https://gsf.marmara.edu.tr/fakulte/genel-bilgiler",
+        "https://gsf.marmara.edu.tr/notice/mugsf-ozel-yetenek-giris-sinavlari-yerlestirme-sonuclari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Güzel Sanatlar Fakültesi hangi yerleşkededir?",
+      "expected": "Acıbadem",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-05",
+      "university": "Koç",
+      "topic": "kütüphane",
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nin metinlerde belirtilen koltuk / oturma kapasitesi kaynaklara göre 915'tir.\n\nANAHTAR: 915",
+      "links": 2,
+      "urls": [
+        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
+        "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nde kaç koltuk vardır?",
+      "expected": "915",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-05",
+      "university": "Bilkent",
+      "topic": "tarihçe",
+      "text": "Bilkent Üniversitesi 20 Ekim 1984 tarihinde kurulmuştur.\n\nANAHTAR: 1984",
+      "links": 1,
+      "urls": [
+        "https://catalog.bilkent.edu.tr/general/history.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi hangi yıl kuruldu?",
+      "expected": "1984",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-06",
+      "university": "YTÜ",
+      "topic": "yemekhane",
+      "text": "Yıldız Teknik Üniversitesi yemekhaneleri eğitim-öğretim dönemi boyunca günlük yaklaşık 10.000 kişiye (öğrenci ve çalışana) hizmet vermektedir.\n\nANAHTAR: 10.000",
+      "links": 2,
+      "urls": [
+        "http://www.beslenme.yildiz.edu.tr/sayfa/3",
+        "https://www.yildiz.edu.tr/kampus/kampus-yasami/konaklama-yeme-icme"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ yemekhaneleri eğitim-öğretim döneminde günde kaç kişiye hizmet veriyor?",
+      "expected": "10000|10 bin|on bin",
+      "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
+    },
+    {
+      "id": "ITU-06",
+      "university": "İTÜ",
+      "topic": "yurt",
+      "text": "İTÜ yurt kontenjanlarının %75'i üniversiteyi yeni kazanan lisans ve ön lisans öğrencilerine ayrılmaktadır.\n\nANAHTAR: %75",
+      "links": 1,
+      "urls": [
+        "https://yurtkayit.itu.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ yurt kontenjanlarının yüzde kaçı üniversiteyi yeni kazanan öğrencilere ayrılır?",
+      "expected": "75",
+      "source_url": "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
+    },
+    {
+      "id": "AU-06",
+      "university": "Ankara",
+      "topic": "yurt",
+      "text": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi 12.10.1999 tarihinde hizmete girmiştir.\n\nANAHTAR: 1999",
+      "links": 2,
+      "urls": [
+        "https://sks.ankara.edu.tr/cumhuriyet-ogrenci-evi",
+        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi hangi yıl hizmete girdi?",
+      "expected": "1999",
+      "source_url": "https://www.law.ankara.edu.tr/hizmetler"
+    },
+    {
+      "id": "EGE-06",
+      "university": "Ege",
+      "topic": "tarihçe",
+      "text": "Ege Üniversitesi'nin 1955 yılında kurulan ilk iki fakültesi Tıp Fakültesi ve Ziraat Fakültesi'dir.\n\nANAHTAR: Tıp ve Ziraat Fakülteleri",
+      "links": 5,
+      "urls": [
+        "https://ege.edu.tr/files/ogrencininelkitabi2013.pdf",
+        "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
+        "https://obys.ege.edu.tr/ogrenci/ebp/tr/genel-tanitim.htm",
+        "https://sbf.ege.edu.tr/files/sbf/icerik/kurum_geri_bil_rap_2017.pdf",
+        "https://ebp.ege.edu.tr"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi'nin 1955'te kurulan ilk iki fakültesi hangileridir?",
+      "expected": "Tıp ve Ziraat|Ziraat ve Tıp|Tıp Ziraat|Tıp Fakültesi ve Ziraat|Ziraat Fakültesi ve Tıp",
+      "source_url": "https://70yil.ege.edu.tr/tarihce.html"
+    },
+    {
+      "id": "MU-06",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi Mimarlık ve Tasarım Fakültesi, Mehmet Genç Külliyesi'nde yer almaktadır.\n\nANAHTAR: Mehmet Genç Külliyesi",
+      "links": 3,
+      "urls": [
+        "https://meobs.marmara.edu.tr/ProgramTanitim/mimarlik-ve-tasarim-fakultesi/mimarlik-ingilizce-1334-979-0",
+        "https://mtf.marmara.edu.tr/fakulte/genel-bilgiler-ve-tarihce",
+        "https://mtf.marmara.edu.tr/en/faculty/general-information"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Mimarlık ve Tasarım Fakültesi hangi külliyededir?",
+      "expected": "Mehmet Genç",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-06",
+      "university": "Koç",
+      "topic": "kütüphane",
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nde, kütüphanenin sunduğu kaynaklara ve kampüs bilgilerine göre farklı kaynaklarda belirtilen sayılar değişmekle birlikte (örneğin bazı sayfalarda 15, bazılarında 18 adet olduğu ifade edilmektedir), son güncel verilere ve kaynaklara dayanarak grupta belirtilen detaylar yer alır.\n\nANAHTAR: 15",
+      "links": 4,
+      "urls": [
+        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
+        "https://libguides.ku.edu.tr/skl-yeni-ogrenci-destek-programi/tanitim",
+        "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi",
+        "https://adaylar.ku.edu.tr/koc-universitesinde-yasam/kampus-olanaklari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nde kaç grup çalışma odası vardır?",
+      "expected": "15|on beş",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-06",
+      "university": "Bilkent",
+      "topic": "tarihçe",
+      "text": "Bilkent Üniversitesi'nin kurucusu Prof. İhsan Doğramacı'dır.\n\nANAHTAR: İhsan Doğramacı",
+      "links": 4,
+      "urls": [
+        "http://iaed.bilkent.edu.tr?page_id=31",
+        "https://w3.bilkent.edu.tr/bilkent?p=7",
+        "https://catalog.bilkent.edu.tr/general/history.html",
+        "https://w3.bilkent.edu.tr/www/bilkent-hakkinda"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi'nin kurucusu kimdir?",
+      "expected": "Doğramacı",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+    },
+    {
+      "id": "YTU-07",
+      "university": "YTÜ",
+      "topic": "kampüs",
+      "text": "Davutpaşa Kışlası, 1999 yılında Yıldız Teknik Üniversitesi'ne (YTÜ) devredilmiştir.\n\nANAHTAR: 1999",
+      "links": 3,
+      "urls": [
+        "https://tanitim.yildiz.edu.tr/sayfa/kampusler.html",
+        "http://www.eory.yildiz.edu.tr/universite/haberler/iki-asirlik-hafiza-gun-yuzune-cikti-davutpasa-kislasinin-200-yillik-seruveni",
+        "https://www.instagram.com/p/DSnFkneDE2Z"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Davutpaşa Kışlası hangi yıl YTÜ'nün mülkiyetine verildi?",
+      "expected": "1999",
+      "source_url": "https://www.yildiz.edu.tr/universite/universitelerimiz/kampusler"
+    },
+    {
+      "id": "ITU-07",
+      "university": "İTÜ",
+      "topic": "ücret",
+      "text": "İstanbul Teknik Üniversitesi (İTÜ) Gölet Öğrenci Yurtları'nda 2026-2027 eğitim-öğretim yılı için 1 kişilik suit odanın aylık aidatı 16.000,00 ₺'dir.\n\nANAHTAR: 16.000,00 ₺",
+      "links": 1,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Gölet Öğrenci Yurtları'nda 1 kişilik suit odanın aylık aidatı 2026-2027 yılında kaç TL?",
+      "expected": "16000",
+      "source_url": "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
+    },
+    {
+      "id": "ODTU-07",
+      "university": "ODTÜ",
+      "topic": "tarihçe",
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), 15 Kasım 1956 tarihinde eğitime başlamıştır.\n\nANAHTAR: 1956",
+      "links": 1,
+      "urls": [
+        "https://www.metu.edu.tr/tr/tarihce"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ hangi yıl eğitime başlamıştır?",
+      "expected": "1956",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "BOUN-07",
+      "university": "Boğaziçi",
+      "topic": "kütüphane",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Boğaziçi Üniversitesi YADYOK Kütüphanesi hangi kampüstedir?",
+      "expected": "Anadolu Hisarı|Anadoluhisarı",
+      "source_url": "https://library.bogazici.edu.tr/tr/pages/calisma-salonlari-ve-kutuphane/8867"
+    },
+    {
+      "id": "HU-07",
+      "university": "Hacettepe",
+      "topic": "yurt",
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu'nda standart odalar 4 kişiliktir.\n\nANAHTAR: 4 kişilik",
+      "links": 2,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
+        "https://sksdb.hacettepe.edu.tr/bidbnew/post.php?id=16&title=beytepe-ogrenci-yurtlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu'nda standart odalar kaç kişiliktir?",
+      "expected": "4|dört",
+      "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
+    },
+    {
+      "id": "AU-07",
+      "university": "Ankara",
+      "topic": "yurt",
+      "text": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi; ana binasında 186 kişilik, ek hizmet binasında ise 74 kişilik kapasiteye sahiptir.\n\nANAHTAR: 186",
+      "links": 2,
+      "urls": [
+        "https://sks.ankara.edu.tr/cumhuriyet-ogrenci-evi",
+        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi kaç öğrenciye barınma olanağı sağlıyor?",
+      "expected": "216",
+      "source_url": "https://www.law.ankara.edu.tr/hizmetler"
+    },
+    {
+      "id": "EGE-07",
+      "university": "Ege",
+      "topic": "tarihçe",
+      "text": "1982 yılında Ege Üniversitesi'nin ikiye bölünmesiyle Dokuz Eylül Üniversitesi kurulmuştur.\n\nANAHTAR: Dokuz Eylül Üniversitesi",
+      "links": 5,
+      "urls": [
+        "https://www.ege.edu.tr/tr-1/dunden_bugune_ege_universitesi.html",
+        "https://mezun.ege.edu.tr/tr-946/gecmisimiz.html",
+        "https://hukuk.deu.edu.tr/fakultemiz/tarihce/kisa-tarihce",
+        "https://ege.edu.tr/files/ogrencininelkitabi2013.pdf",
+        "https://egekitap.ege.edu.tr/files/elkitabi15-16/files/assets/common/downloads/publication.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "1982'de Ege Üniversitesi'nin ikiye bölünmesiyle hangi üniversite kuruldu?",
+      "expected": "Dokuz Eylül",
+      "source_url": "https://70yil.ege.edu.tr/tarihce.html"
+    },
+    {
+      "id": "MU-07",
+      "university": "Marmara",
+      "topic": "kampüs",
+      "text": "Marmara Üniversitesi'nin alan itibarıyla en büyük yerleşkesi Recep Tayyip Erdoğan Külliyesi'dir.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi",
+      "links": 1,
+      "urls": [
+        "https://www.marmara.edu.tr/universite/yerleskeler"
+      ],
+      "tools": [
+        "search_campus",
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi'nin alan olarak en büyük yerleşkesi hangisidir?",
+      "expected": "Recep Tayyip Erdoğan|RTE",
+      "source_url": "https://www.marmara.edu.tr/universite/yerleskeler"
+    },
+    {
+      "id": "KU-07",
+      "university": "Koç",
+      "topic": "kütüphane",
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'ndeki grup çalışma odaları 6 kişi kapasitelidir.\n\nANAHTAR: 6 kişi",
+      "links": 5,
+      "urls": [
+        "https://libguides.ku.edu.tr/skl-fye-program/introduction",
+        "https://libguides.ku.edu.tr/skl-yeni-ogrenci-destek-programi/tanitim",
+        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
+        "https://adaylar.ku.edu.tr/koc-universitesinde-yasam/kampus-olanaklari",
+        "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Suna Kıraç Kütüphanesi'ndeki grup çalışma odaları kaç kişiliktir?",
+      "expected": "6|altı",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "YTU-08",
+      "university": "YTÜ",
+      "topic": "kampüs",
+      "text": "Yıldız Teknik Üniversitesi'ne ait Davutpaşa Kampüsü'ndeki Davutpaşa Kışlası, Sultan II. Mahmud’un askeri reformları çerçevesinde 1826 yılında inşasına başlanarak bir yıl içinde tamamlanmış bir askerî yapıdır. Kaynaklarda kışlanın mimarına dair doğrudan bir isim tahmin edilmemekte; yapının bizzat II. Mahmud dönemi askerî reformları kapsamında inşa ettirildiği bilgisi yer almaktadır.\n\nANAHTAR: II. Mahmud dönemi askerî reformları",
+      "links": 1,
+      "urls": [
+        "https://www.yildiz.edu.tr/universite/haberler/davutpasa-kislasinin-200-yillik-hafizasi-fotograflarla-canlaniyor"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "YTÜ Davutpaşa Kampüsü'ndeki tarihi kışlanın mimarının kim olduğu tahmin ediliyor?",
+      "expected": "Balyan",
+      "source_url": "https://www.yildiz.edu.tr/universite/universitelerimiz/kampusler"
+    },
+    {
+      "id": "ITU-08",
+      "university": "İTÜ",
+      "topic": "ücret",
+      "text": "İTÜ Verda Üründül Kız Öğrenci Yurdu'nda 3 kişilik odanın 2026-2027 eğitim-öğretim yılı aylık aidatı 3.850,00 TL'dir.\n\nANAHTAR: 3.850,00 ₺",
+      "links": 1,
+      "urls": [
+        "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ Verda Üründül Kız Öğrenci Yurdu'nda 3 kişilik odanın aylık aidatı 2026-2027 yılında kaç TL?",
+      "expected": "3850",
+      "source_url": "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
+    },
+    {
+      "id": "ODTU-08",
+      "university": "ODTÜ",
+      "topic": "tarihçe",
+      "text": "Orta Doğu Teknik Üniversitesi, 15 Kasım 1956 tarihinde \"Orta Doğu Yüksek Teknoloji Enstitüsü\" adıyla eğitime başlamıştır.\n\nANAHTAR: Orta Doğu Yüksek Teknoloji Enstitüsü",
+      "links": 5,
+      "urls": [
+        "https://www.facebook.com/MiddleEastTechnicalUniversity/photos/odt%C3%BC-15-kas%C4%B1m-1956-tarihinde-orta-do%C4%9Fu-y%C3%BCksek-teknoloji-enstit%C3%BCs%C3%BC-ad%C4%B1yla-e%C4%9Fitime/984051440416800",
+        "https://www.elektrikport.com/universite/orta-dogu-teknik-universitesi-tercih-rehberi/12145",
+        "http://odtuebi.com.tr/genel-bilgiler",
+        "https://www.youtube.com/watch?v=Aa8y3H99Faw",
+        "https://60yil.metu.edu.tr/odtu-hakkinda"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ 1956'da hangi adla eğitime başlamıştır?",
+      "expected": "Orta Doğu Yüksek Teknoloji Enstitüsü",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "BOUN-08",
+      "university": "Boğaziçi",
+      "topic": "kütüphane",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden lisans öğrencileri en fazla 10 kitap ödünç alabilir.\n\nANAHTAR: 10",
+      "links": 2,
+      "urls": [
+        "https://library.bogazici.edu.tr/tr/pages/sss/4837",
+        "https://library.bogazici.edu.tr/tr/node/100022910"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Kütüphanesi'nden lisans öğrencileri en fazla kaç kitap ödünç alabilir?",
+      "expected": "10|on",
+      "source_url": "https://library.bogazici.edu.tr/tr/pages/odunc-alma-ve-iade-kosullari/4807"
+    },
+    {
+      "id": "HU-08",
+      "university": "Hacettepe",
+      "topic": "yurt",
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu, Hacettepe Üniversitesi Beytepe Kampüsü içerisinde yer almaktadır.\n\nANAHTAR: Beytepe Kampüsü",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "search_campus"
+      ],
+      "correct": false,
+      "question": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu hangi öğrenci kasabasında yer alır?",
+      "expected": "Süleyman Sağlam",
+      "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
+    },
+    {
+      "id": "AU-08",
+      "university": "Ankara",
+      "topic": "yurt",
+      "text": "Ankara Üniversitesi Milli Piyango Öğrenci Evi, Ankara Üniversitesi Cebeci Kampüsü içerisinde yer almaktadır.\n\nANAHTAR: Cebeci Kampüsü",
+      "links": 2,
+      "urls": [
+        "https://www.law.ankara.edu.tr/hizmetler",
+        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Milli Piyango Öğrenci Evi hangi kampüstedir?",
+      "expected": "Cebeci",
+      "source_url": "https://www.law.ankara.edu.tr/hizmetler"
+    },
+    {
+      "id": "EGE-08",
+      "university": "Ege",
+      "topic": "kampüs",
+      "text": "Ege Üniversitesi´nde 2023 yılı itibarıyla 19 fakülte bulunmaktadır.\n\nANAHTAR: 19",
+      "links": 1,
+      "urls": [
+        "https://70yil.ege.edu.tr/tarihce.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi'nde 2023 yılı itibarıyla kaç fakülte bulunuyor?",
+      "expected": "19",
+      "source_url": "https://70yil.ege.edu.tr/tarihce.html"
+    },
+    {
+      "id": "MU-08",
+      "university": "Marmara",
+      "topic": "yurt",
+      "text": "Marmara Üniversitesi Mehmet Genç Külliyesi'nde 1 kız ve 1 erkek öğrenci yurdu olmak üzere toplam 2 öğrenci yurdu hizmet vermektedir.\nANAHTAR: 2",
+      "links": 3,
+      "urls": [
+        "https://sks.marmara.edu.tr/iletisim/sikca-sorulan-sorular/ogrenci-yurtlari",
+        "http://www.marmara.edu.tr/kampuste-yasam/barinma/yurtlar",
+        "https://sks.marmara.edu.tr/hizmetlerimiz/barinma-hizmetleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi Mehmet Genç Külliyesi'nde kaç öğrenci yurdu hizmet veriyor?",
+      "expected": "2|iki",
+      "source_url": "https://sks.marmara.edu.tr/iletisim/sikca-sorulan-sorular/ogrenci-yurtlari"
+    },
+    {
+      "id": "KU-08",
+      "university": "Koç",
+      "topic": "kampüs",
+      "text": "Koç Üniversitesi ana kampüsündeki kapalı spor salonu 2.000 izleyici oturma kapasitesine sahiptir.\n\nANAHTAR: 2.000",
+      "links": 5,
+      "urls": [
+        "https://www.ku.edu.tr/kesfet/hakkimizda/idari-birimler/ogrenci-dekanligi/spor-koordinatorlugu",
+        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
+        "https://www.ku.edu.tr/kesfet/hakkimizda/idari-birimler/ogrenci-dekanligi/spor-koordinatorlugu/tesisler",
+        "https://facultyguide.ku.edu.tr/tr/kampuste-yasam/spor-olanaklari",
+        "https://www.ku.edu.tr/en/explore/about-us/administrative-offices/dean-of-students/sport-center/facilities"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi ana kampüsündeki kapalı spor salonu kaç izleyici kapasitelidir?",
+      "expected": "2000|2 bin|iki bin",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-08",
+      "university": "Bilkent",
+      "topic": "yurt",
+      "text": "Bilkent Üniversitesi yurtları 26 binadan oluşmaktadır.\n\nANAHTAR: 26",
+      "links": 3,
+      "urls": [
+        "http://www.yurtlar.bilkent.edu.tr",
+        "https://physics.bilkent.edu.tr/prospective-students",
+        "http://yurtlar.bilkent.edu.tr/tr/sikca-sorulan-sorular"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Bilkent Üniversitesi yurtları kaç binadan oluşuyor?",
+      "expected": "25",
+      "source_url": "https://yurtlar.bilkent.edu.tr/tr/yurtlar"
+    },
+    {
+      "id": "YTU-09",
+      "university": "YTÜ",
+      "topic": "kampüs",
+      "text": "Yıldız Teknik Üniversitesi'nin Beşiktaş'taki merkez kampüsünün adı Yıldız Kampüsü'dür.\nANAHTAR: Yıldız Kampüsü",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "search_campus"
+      ],
+      "correct": true,
+      "question": "YTÜ'nün Beşiktaş'taki merkez kampüsünün adı nedir?",
+      "expected": "Yıldız",
+      "source_url": "https://www.yildiz.edu.tr/universite/universitelerimiz/kampusler"
+    },
+    {
+      "id": "ITU-09",
+      "university": "İTÜ",
+      "topic": "yemekhane",
+      "text": "İstanbul Teknik Üniversitesi (İTÜ) yemek fiyatları düzenlemesine göre, 1 Ekim 2026 tarihinden itibaren öğrenci yemekhanesinde öğle yemeği fiyatı hafta içi ve hafta sonu olmak üzere 60,00-₺'dir.\n\nANAHTAR: 60,00-₺",
+      "links": 1,
+      "urls": [
+        "https://sks.itu.edu.tr/yemek-fiyatlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ öğrenci yemekhanesinde 1 Ekim 2026'dan itibaren öğrenciler için öğle yemeği kaç TL?",
+      "expected": "60",
+      "source_url": "https://sks.itu.edu.tr/yemek-fiyatlari"
+    },
+    {
+      "id": "ODTU-09",
+      "university": "ODTÜ",
+      "topic": "tarihçe",
+      "text": "Türkiye'de lisans düzeyinde şehir ve bölge planlama eğitimine ilk olarak 1961 yılında Orta Doğu Teknik Üniversitesi'nde (ODTÜ) başlanmıştır.\nANAHTAR: Şehir ve Bölge Planlama",
+      "links": 1,
+      "urls": [
+        "https://www.spo.org.tr/cdn/portal/resimler/ekler/0da2e7510a2c0b6_ek.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "ODTÜ'de öğretime ilk açılan bölüm hangisidir?",
+      "expected": "Mimarlık",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "BOUN-09",
+      "university": "Boğaziçi",
+      "topic": "kütüphane",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nde lisans öğrencileri ödünç aldıkları kitapları 21 gün süreyle elinde tutabilmektedirler.\n\nANAHTAR: 21 gün",
+      "links": 1,
+      "urls": [
+        "https://library.bogazici.edu.tr/tr/kullanici-islemleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Boğaziçi Üniversitesi Kütüphanesi'nde lisans öğrencileri kitapları kaç gün süreyle ödünç alabilir?",
+      "expected": "21",
+      "source_url": "https://library.bogazici.edu.tr/tr/pages/odunc-alma-ve-iade-kosullari/4807"
+    },
+    {
+      "id": "HU-09",
+      "university": "Hacettepe",
+      "topic": "kütüphane",
+      "text": "Hacettepe Üniversitesi kütüphanelerinden protokol ile gelen veya kurum dışı araştırmacılar dışındaki standart lisans öğrencisi ödünç kitap hakları sayfada açıkça yer almamakla birlikte, diğer üniversitelerin akademik personeli gibi kurallar protokoller çerçevesinde belirlenmiştir.\n\nANAHTAR: Belirtilmemiş",
+      "links": 2,
+      "urls": [
+        "https://library.hacettepe.edu.tr/yeni_sablon/sablon2021/oduncverme",
+        "https://library.hacettepe.edu.tr/oduncverme"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Hacettepe Üniversitesi kütüphanelerinden lisans öğrencileri kaç kitap ödünç alabilir?",
+      "expected": "10|on",
+      "source_url": "https://library.hacettepe.edu.tr/oduncverme"
+    },
+    {
+      "id": "MU-09",
+      "university": "Marmara",
+      "topic": "yurt",
+      "text": "Marmara Üniversitesi yurtlarına başvuracak öğrencilerin başvuru yaptığı tarihte 35 yaşını doldurmamış olması gerekmektedir.\n\nANAHTAR: 35",
+      "links": 1,
+      "urls": [
+        "https://esks.marmara.edu.tr/yurtlar/icerikduyuru/icerik-detay-21/oumlrenci-yurtlarnda-barnma-artlar-nelerdir.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Marmara Üniversitesi yurtlarına başvuracak öğrenciler kaç yaşını doldurmamış olmalıdır?",
+      "expected": "30|otuz",
+      "source_url": "https://sks.marmara.edu.tr/iletisim/sikca-sorulan-sorular/ogrenci-yurtlari"
+    },
+    {
+      "id": "KU-09",
+      "university": "Koç",
+      "topic": "yemekhane",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Koç Üniversitesi Öğrenci Merkezi'ndeki yemekhane kaç kişiliktir?",
+      "expected": "600",
+      "source_url": "https://adaylar.ku.edu.tr/sikca-sorulan-sorular"
+    },
+    {
+      "id": "BILKENT-09",
+      "university": "Bilkent",
+      "topic": "kütüphane",
+      "text": "Bilkent Üniversitesi Kütüphanesi'nden lisans öğrencileri en fazla 15 kitap ödünç alabilir.\n\nANAHTAR: 15 kitap",
+      "links": 3,
+      "urls": [
+        "https://library.bilkent.edu.tr/tr/kurallar",
+        "https://library.bilkent.edu.tr/tr/sss",
+        "https://library.bilkent.edu.tr/rules"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi Kütüphanesi'nden lisans öğrencileri kaç kitap ödünç alabilir?",
+      "expected": "15|on beş",
+      "source_url": "https://library.bilkent.edu.tr/tr/kurallar"
+    },
+    {
+      "id": "YTU-10",
+      "university": "YTÜ",
+      "topic": "hazırlık",
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "YTÜ'de zorunlu İngilizce hazırlık öğretimi hangi kampüste yapılıyor?",
+      "expected": "Davutpaşa",
+      "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    },
+    {
+      "id": "ITU-10",
+      "university": "İTÜ",
+      "topic": "yemekhane",
+      "text": "İstanbul Teknik Üniversitesi (İTÜ) Sağlık, Kültür ve Spor Daire Başkanlığı Yemek İşletmeleri Şube Müdürlüğü tarafından yayımlanan 01.10.2026 tarihinden itibaren geçerli yemek fiyatlarına göre, İTÜ öğrenci yemekhanesinde öğle yemeği misafir fiyatı 340,00 TL'dir.\n\nANAHTAR: 340,00 TL",
+      "links": 1,
+      "urls": [
+        "https://sks.itu.edu.tr/yemek-fiyatlari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ öğrenci yemekhanesinde 1 Ekim 2026'dan itibaren misafirler için öğle yemeği kaç TL?",
+      "expected": "340",
+      "source_url": "https://sks.itu.edu.tr/yemek-fiyatlari"
+    },
+    {
+      "id": "ODTU-10",
+      "university": "ODTÜ",
+      "topic": "kampüs",
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), bugünkü Ankara yerleşkesine 1963 yılında taşınmıştır.\n\nANAHTAR: 1963",
+      "links": 1,
+      "urls": [
+        "https://gezimanya.com/gezilecek-yerler/ortadogu-teknik-universitesi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Ankara'daki bugünkü yerleşkesine hangi yıl taşınmıştır?",
+      "expected": "1963",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "AU-10",
+      "university": "Ankara",
+      "topic": "ders programı",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde 2013 ve sonrası girişli öğrenciler için zorunlu staj, normalde 3. sınıf sonunda yapılması beklenen 30 iş günlük bir stajdan ibarettir. Ancak bu staj iki farklı yerde daha kısa stajlar olarak yapılacaksa, bir seferde 20 iş gününden kısa stajlara izin verilmediğinden farklı yerlerde staj yapacaklar en az 20+20=40 iş günü staj yaparlar.\n\nANAHTAR: 30 iş günü (tek staj için) veya en az 40 iş günü (iki farklı staj için)",
+      "links": 4,
+      "urls": [
+        "https://comp.eng.ankara.edu.tr/home",
+        "https://comp.eng.ankara.edu.tr/staj",
+        "https://comp.eng.ankara.edu.tr/en/undergraduate",
+        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde 2013 ve sonrası girişli öğrencilerin zorunlu stajı kaç iş günüdür?",
+      "expected": "30|otuz",
+      "source_url": "https://comp.eng.ankara.edu.tr/staj"
+    },
+    {
+      "id": "EGE-10",
+      "university": "Ege",
+      "topic": "kütüphane",
+      "text": "Ege Üniversitesi kütüphane yönergesine göre lisans ve ön lisans öğrencileri 14 gün süre ile 3 kitap ödünç alabilir.\n\nANAHTAR: 3 kitap",
+      "links": 1,
+      "urls": [
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi kütüphane yönergesine göre lisans öğrencileri kaç kitap ödünç alabilir?",
+      "expected": "3|üç",
+      "source_url": "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+    },
+    {
+      "id": "MU-10",
+      "university": "Marmara",
+      "topic": "kütüphane",
+      "text": "Marmara Üniversitesi kütüphanesinden lisans öğrencileri 5 kitap ödünç alabilir.\n\nANAHTAR: 5",
+      "links": 1,
+      "urls": [
+        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi kütüphanesinden lisans öğrencileri kaç kitap ödünç alabilir?",
+      "expected": "5|beş",
+      "source_url": "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+    },
+    {
+      "id": "KU-10",
+      "university": "Koç",
+      "topic": "ücret",
+      "text": "Koç Üniversitesi'nde Tıp Fakültesi dışındaki ücretli lisans programlarının 2026-2027 akademik yılı yıllık peşin ücreti YKS yeni kayıt ve yurt içi yatay geçiş öğrencileri için 2.180.000,00 TL'dir.\n\nANAHTAR: 2.180.000,00 TL",
+      "links": 1,
+      "urls": [
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nde Tıp Fakültesi dışındaki ücretli lisans programlarının 2026-2027 yıllık peşin ücreti kaç TL'dir?",
+      "expected": "2180000",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+    },
+    {
+      "id": "BILKENT-10",
+      "university": "Bilkent",
+      "topic": "kütüphane",
+      "text": "Bilkent Üniversitesi Kütüphanesi'nde lisans öğrencileri kitapları 15 gün süreyle ödünç alabilmektedir.\nANAHTAR: 15 gün",
+      "links": 3,
+      "urls": [
+        "https://library.bilkent.edu.tr/tr/kurallar",
+        "https://library.bilkent.edu.tr/tr/sss",
+        "https://library.bilkent.edu.tr/rules"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi Kütüphanesi'nde lisans öğrencileri kitapları kaç gün ödünç alabilir?",
+      "expected": "15|on beş",
+      "source_url": "https://library.bilkent.edu.tr/tr/kurallar"
+    },
+    {
+      "id": "YTU-11",
+      "university": "YTÜ",
+      "topic": "hazırlık",
+      "text": "Yıldız Teknik Üniversitesi'nde (YTÜ) İngilizce hazırlık öğretiminden muaf olmak için (İngilizce Öğretmenliği dışındaki programlar için) TOEFL iBT sınavından en az 50 puan almak gerekmektedir.\n\nANAHTAR: 50",
+      "links": 1,
+      "urls": [
+        "https://kalite.yildiz.edu.tr/login/sys/admin/subPages/img/Y1-000-D-03-Yabanc%C4%B1%20Diller%20Y%C3%BCksekokulu%20%C3%96%C4%9Fretim%20ve%20S%C4%B1nav%20Y%C3%B6netmeli%C4%9Fi_Rev00.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "YTÜ'de İngilizce hazırlıktan muaf olmak için TOEFL iBT sınavından en az kaç puan gerekir (İngilizce Öğretmenliği dışındaki programlar)?",
+      "expected": "72",
+      "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    },
+    {
+      "id": "ITU-11",
+      "university": "İTÜ",
+      "topic": "tarihçe",
+      "text": "İstanbul Teknik Üniversitesi'nin (İTÜ) kökeni olan Mühendishane-i Bahr-i Hümayun, 1773 yılında kurulmuştur.\n\nANAHTAR: 1773",
+      "links": 5,
+      "urls": [
+        "https://yandex.com.tr/yaozet/education/itu-nun-tarihi-ve-ozellikleri-oYRJ3z74",
+        "https://hst.itu.edu.tr/hakkimizda/itu-tarihcesi",
+        "http://www.disiliskiler.itu.edu.tr/itu-hakkinda/itu-tarihcesi",
+        "https://mis.yokak.gov.tr/images/report/kidr-1009-2019.pdf",
+        "https://kalite.itu.edu.tr/docs/librariesprovider211/kidr/it%C3%BC-kurum-i%C3%A7i-de%C4%9Ferlendirme-raporu-2015.pdf?sfvrsn=2"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ'nün kökeni olan Mühendishane-i Bahr-i Hümayun hangi yıl kuruldu?",
+      "expected": "1773",
+      "source_url": "http://www.disiliskiler.itu.edu.tr/itu-hakkinda/itu-tarihcesi"
+    },
+    {
+      "id": "ODTU-11",
+      "university": "ODTÜ",
+      "topic": "tarihçe",
+      "text": "ODTÜ Eğitim Fakültesi, kaynaklardaki bilgilere göre 1982 yılında resmi olarak kurulmuş; ancak fakültenin (School of Education) üniversitedeki açılışı ve hizmet vermesi çok daha önceki yıllara (1950'li yıllara) uzanmaktadır. Fakültenin kendisi 1982 yılında kurulmuş olsa da üniversite 1956'dan beri eğitim vermektedir.\n\nANAHTAR: 1982",
+      "links": 2,
+      "urls": [
+        "https://www.metu.edu.tr/tr/tarihce",
+        "https://fedu.metu.edu.tr/tr/tarihce"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ Eğitim Fakültesi hangi yıl öğretime başlamıştır?",
+      "expected": "1982",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "HU-11",
+      "university": "Hacettepe",
+      "topic": "kütüphane",
+      "text": "Hacettepe Üniversitesi kütüphanelerinde protokol ile gelen akademik personel ve araştırmacılar, ayırtılmamış kaynakları 1 kez uzatabilmektedir.\n\nANAHTAR: 1 kez",
+      "links": 1,
+      "urls": [
+        "https://library.hacettepe.edu.tr/oduncverme"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": false,
+      "question": "Hacettepe Üniversitesi kütüphanelerinde ayırtılmamış bir kitabın süresi kaç kez uzatılabilir?",
+      "expected": "2|iki",
+      "source_url": "https://library.hacettepe.edu.tr/oduncverme"
+    },
+    {
+      "id": "AU-11",
+      "university": "Ankara",
+      "topic": "ders programı",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde zorunlu staj tek seferde bir yerde yapılabileceği gibi iki farklı yerde daha kısa stajlar olarak da yapılabilir ancak bir seferde 20 iş gününden kısa stajlara izin verilmemektedir.\n\nANAHTAR: 20 iş günü",
+      "links": 1,
+      "urls": [
+        "https://comp.eng.ankara.edu.tr/home"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde bir seferde yapılan staj en az kaç iş günü olmalıdır?",
+      "expected": "20|yirmi",
+      "source_url": "https://comp.eng.ankara.edu.tr/staj"
+    },
+    {
+      "id": "EGE-11",
+      "university": "Ege",
+      "topic": "kütüphane",
+      "text": "Ege Üniversitesi kütüphane yönergesine göre lisans öğrencileri kitapları 14 gün süreyle ödünç alabilir.\n\nANAHTAR: 14 gün",
+      "links": 4,
+      "urls": [
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf",
+        "http://kutuphane.ege.edu.tr/tr-1926/odunc_verme.html",
+        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi kütüphane yönergesine göre lisans öğrencileri kitapları kaç gün ödünç alabilir?",
+      "expected": "14|on dört",
+      "source_url": "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+    },
+    {
+      "id": "MU-11",
+      "university": "Marmara",
+      "topic": "kütüphane",
+      "text": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri kitapları 10 gün süreyle ödünç alabilirler.\n\nANAHTAR: 10 gün",
+      "links": 2,
+      "urls": [
+        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri",
+        "http://kutuphane.marmara.edu.tr/en/services/circulation-services/circulation-services-transactions"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri kitapları kaç gün ödünç alabilir?",
+      "expected": "10|on",
+      "source_url": "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+    },
+    {
+      "id": "KU-11",
+      "university": "Koç",
+      "topic": "ücret",
+      "text": "Koç Üniversitesi Tıp Fakültesi'nin 2026-2027 akademik yılı ücretli (burssuz) yıllık peşin öğrenim ücreti KDV dahil 3.249.000,00 TL'dir.\n\nANAHTAR: 3.249.000 TL",
+      "links": 2,
+      "urls": [
+        "https://www.basarisiralamalari.com/koc-universitesi-ucretleri-ve-burslari",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi Tıp Fakültesi'nin 2026-2027 yıllık peşin ücreti (burssuz) kaç TL'dir?",
+      "expected": "3249000",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+    },
+    {
+      "id": "BILKENT-11",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 3 kredili dersin ücreti 96.000 TL'dir.\n\nANAHTAR: 96.000 TL",
+      "links": 3,
+      "urls": [
+        "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri",
+        "https://w3.bilkent.edu.tr/www/yaz-okulu-ucretleri",
+        "https://w3.bilkent.edu.tr/bilkent/summer-school-fees"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 3 kredili dersin ücreti kaç TL'dir?",
+      "expected": "96000",
+      "source_url": "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri"
+    },
+    {
+      "id": "YTU-12",
+      "university": "YTÜ",
+      "topic": "hazırlık",
+      "text": "Yıldız Teknik Üniversitesi'nde İngilizce hazırlıktan muaf olmak için (İngilizce Öğretmenliği dışındaki programlar) YDS'den 100 üzerinden en az 60 puan almanız gerekir.\n\nANAHTAR: 60",
+      "links": 2,
+      "urls": [
+        "https://englishtestlab.com.tr/blog",
+        "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ'de İngilizce hazırlıktan muaf olmak için YDS'den en az kaç puan gerekir (İngilizce Öğretmenliği dışındaki programlar)?",
+      "expected": "60",
+      "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    },
+    {
+      "id": "ITU-12",
+      "university": "İTÜ",
+      "topic": "tarihçe",
+      "text": "Baron de Tott\nANAHTAR: Baron de Tott",
+      "links": 4,
+      "urls": [
+        "https://hst.itu.edu.tr/hakkimizda/itu-tarihcesi",
+        "https://www.tutap.com.tr/detay_tanitim/istanbul-teknik-universitesi/467",
+        "https://biyografiler.com/bilgi/istanbul-teknik-universitesi",
+        "https://www.instagram.com/p/Cz3kr0NMAR8"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "İTÜ'nün kökeni olan Mühendishane-i Bahr-i Hümayun'un kurucusu olan Macar soylusu kimdir?",
+      "expected": "de Tott|Tott",
+      "source_url": "http://www.disiliskiler.itu.edu.tr/itu-hakkinda/itu-tarihcesi"
+    },
+    {
+      "id": "ODTU-12",
+      "university": "ODTÜ",
+      "topic": "kampüs",
+      "text": "Orta Doğu Teknik Üniversitesi'nde (ODTÜ) 5 fakülte bulunmaktadır.\n\nANAHTAR: 5",
+      "links": 4,
+      "urls": [
+        "https://www.sahaistanbul.org.tr/en/universite/orta-dogu-teknik-universitesi",
+        "https://tr.wikipedia.org/wiki/ODT%C3%9C_E%C4%9Fitim_Fak%C3%BCltesi",
+        "https://www.sozcu.com.tr/odtu-nasil-bir-universitedir-odtude-hangi-bolumler-var-wp1296610",
+        "https://www.metu.edu.tr/tr/node?page=105"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "ODTÜ'de kaç fakülte bulunmaktadır?",
+      "expected": "5|beş",
+      "source_url": "https://www.metu.edu.tr/tr/tarihce"
+    },
+    {
+      "id": "HU-12",
+      "university": "Hacettepe",
+      "topic": "kütüphane",
+      "text": "Hacettepe Üniversitesi Beytepe Kütüphanesi'nde 15 adet grup çalışma odası mevcuttur.\nANAHTAR: 15",
+      "links": 1,
+      "urls": [
+        "https://library.hacettepe.edu.tr/gcalismaodalari"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Hacettepe Üniversitesi Beytepe Kütüphanesi'nde kaç grup çalışma odası vardır?",
+      "expected": "15|on beş",
+      "source_url": "https://library.hacettepe.edu.tr/gcalismaodalari"
+    },
+    {
+      "id": "AU-12",
+      "university": "Ankara",
+      "topic": "ders programı",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde staj çalışmaları 7. yarıyılda yer alan staj dersi kapsamında gerçekleşmektedir.\n\nANAHTAR: 7. yarıyıl",
+      "links": 4,
+      "urls": [
+        "https://comp.eng.ankara.edu.tr/staj",
+        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi",
+        "https://comp.eng.ankara.edu.tr/home",
+        "https://comp.eng.ankara.edu.tr/lisans"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde staj dersi kaçıncı yarıyılda yer alır?",
+      "expected": "7|yedinci",
+      "source_url": "https://comp.eng.ankara.edu.tr/staj"
+    },
+    {
+      "id": "EGE-12",
+      "university": "Ege",
+      "topic": "kütüphane",
+      "text": "Ege Üniversitesi kütüphane yönergesine göre doktora ve lisansüstü (yüksek lisans) öğrencileri 5 kitap ödünç alabilirler.\n\nANAHTAR: 5 kitap",
+      "links": 3,
+      "urls": [
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
+        "https://kutuphane.ege.edu.tr/eng-1926/lending.html",
+        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Ege Üniversitesi kütüphane yönergesine göre yüksek lisans ve doktora öğrencileri kaç kitap ödünç alabilir?",
+      "expected": "5|beş",
+      "source_url": "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+    },
+    {
+      "id": "MU-12",
+      "university": "Marmara",
+      "topic": "kütüphane",
+      "text": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri ödünç aldıkları kitapların süresini 3 kez uzatabilmektedir.\n\nANAHTAR: 3 kez",
+      "links": 1,
+      "urls": [
+        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri ödünç aldıkları kitabın süresini kaç kez uzatabilir?",
+      "expected": "3|üç",
+      "source_url": "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+    },
+    {
+      "id": "KU-12",
+      "university": "Koç",
+      "topic": "ücret",
+      "text": "Koç Üniversitesi'nde Tıp dışındaki %50 destek burslu lisans programlarının 2026-2027 akademik yılı yıllık peşin ücreti 1.090.000 TL'dir.\n\nANAHTAR: 1.090.000 TL",
+      "links": 4,
+      "urls": [
+        "https://www.basarisiralamalari.com/koc-universitesi-ucretleri-ve-burslari",
+        "https://www.yenisafak.com/galeri/ozgun/vakif-universitesi-burslari-2026-ozel-universite-yuzde-50-indirimli-fiyati-4842991",
+        "https://yksprogram.com.tr/universiteler/koc-universitesi",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Koç Üniversitesi'nde Tıp dışındaki %50 destek burslu lisans programlarının 2026-2027 yıllık peşin ücreti kaç TL'dir?",
+      "expected": "1090000",
+      "source_url": "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+    },
+    {
+      "id": "BILKENT-12",
+      "university": "Bilkent",
+      "topic": "ücret",
+      "text": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 4 kredili dersin ücreti %10 KDV dahil 120.000 TL'dir.\n\nANAHTAR: 120.000 TL",
+      "links": 3,
+      "urls": [
+        "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri",
+        "https://w3.bilkent.edu.tr/www/yaz-okulu-ucretleri",
+        "https://w3.bilkent.edu.tr/bilkent/summer-school-fees"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 4 kredili dersin ücreti kaç TL'dir?",
+      "expected": "120000",
+      "source_url": "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri"
+    },
+    {
+      "id": "YTU-13",
+      "university": "YTÜ",
+      "topic": "hazırlık",
+      "text": "Yıldız Teknik Üniversitesi'nde İngilizce hazırlıktan muaf olmak için (İngilizce Öğretmenliği dışındaki programlar) PTE Academic sınavından en az 55 puan almak gerekmektedir.\n\nANAHTAR: 55",
+      "links": 2,
+      "urls": [
+        "https://www.akademik.com.tr/yildiz-teknik-universitesi-hazirlik-atlama-kursu",
+        "https://kalite.yildiz.edu.tr/login/sys/admin/subPages/img/Y1-000-D-03-Yabanc%C4%B1%20Diller%20Y%C3%BCksekokulu%20%C3%96%C4%9Fretim%20ve%20S%C4%B1nav%20Y%C3%B6netmeli%C4%9Fi_Rev00.pdf"
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "correct": true,
+      "question": "YTÜ'de İngilizce hazırlıktan muaf olmak için PTE Akademik sınavından en az kaç puan gerekir (İngilizce Öğretmenliği dışındaki programlar)?",
+      "expected": "55",
+      "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
+    }
+  ]
+}

@@ -60,7 +60,9 @@ On another port, the backend needs `BASE_URL` (it calls its own agents over HTTP
 - Local campus texts are undated. The router prompt sends numbers that change (prices, capacity, hours) to the web agent.
 - Web pages are quoted as untrusted text, and links the model invents are removed.
 - The YÖK Supabase project belongs to another application. Read only the tables listed in `importer.py`, and never write.
-- The free Gemini tier allows about 15 requests a minute, and one question needs two or more.
+- The free Gemini tier allows 15 requests a minute and 500 a day, and one question needs two or more.
+- A name that is not in the data must give "not found", never a similar university or department. `similar()` in `app/text.py` is only for suggestions.
+- Lists leave out reserved quotas (KKTC Uyruklu, M.T.O.K., ministry) unless the student picks that exact name.
 
 ## Frontend
 

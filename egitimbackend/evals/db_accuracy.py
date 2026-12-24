@@ -74,7 +74,7 @@ def grade(batch: list[dict], answer: str, truth: dict[str, int]) -> list[dict]:
     return rows
 
 
-def report(programs: list[dict], run: common.ResumableRun, batch: int) -> None:
+def report(programs: list[dict], run: common.ResumableRun, batch: int, skip: int) -> None:
     rows = [run.results[p["program_id"]] for p in programs if p["program_id"] in run.results]
     if not rows:
         return
@@ -92,8 +92,8 @@ def report(programs: list[dict], run: common.ResumableRun, batch: int) -> None:
 |---:|---:|---:|---:|---:|
 | {len(rows)} | {count['correct']} | {count['wrong']} | {count['unanswered']} | {len(programs) - len(rows)} |
 
-Programlar 2026 YÖK Atlas verisinden rastgele seçildi (seed 42, `evals/data/programs_5000.csv`), {batch}'li gruplar
-hâlinde soruldu ve verilen sıralamalar SQL ile karşılaştırıldı. Model kotası yüzünden hata veren istekler
+Programlar 2026 YÖK Atlas verisinden rastgele seçildi (seed 42, `evals/data/programs_5000.csv`). Bu ölçüm dosyadaki
+{skip + 1}-{skip + len(programs)} arası programları kapsar. Programlar {batch}'li gruplar hâlinde soruldu ve verilen sıralamalar SQL ile karşılaştırıldı. Model kotası yüzünden hata veren istekler
 değerlendirilmedi, yeniden soruldu.
 
 ## Hatalı örnekler
@@ -124,7 +124,7 @@ async def run(limit: int, skip: int, batch: int, parallel: int, pause: float, fr
         return [row | extra for row in grade(items, reply["text"], truth)]
 
     await state.run([todo[i:i + batch] for i in range(0, len(todo), batch)], work, parallel, pause)
-    report(programs, state, batch)
+    report(programs, state, batch, skip)
 
 
 def main() -> None:

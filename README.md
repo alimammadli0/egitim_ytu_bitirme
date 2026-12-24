@@ -79,7 +79,19 @@ cd egitimfrontend && npx tsc --noEmit && npm run lint && npm run build
 
 ### Ölçüm sonuçları
 
-@@RESULTS@@
+25 Aralık 2026, Gemini 3.5 Flash-Lite:
+
+| Ölçüm | Hedef | Sonuç | Örnek |
+|---|---|---|---|
+| Veritabanı doğruluğu | %90 | **%99,0** | 5.000 programın ilk 200'ü |
+| Web doğruluğu | %85 | **%84,5** | 200 sorunun 110'u |
+| Hız, 10 kullanıcı | %80 | ölçülmedi | |
+
+- Web ölçümünde yönergeler ilk 50 soruya bakılarak iyileştirildi. Hiç bakılmamış 61 soruda doğruluk %78,7'dir.
+- Web sorularının doğru yanıtlarını henüz bir kişi kontrol etmedi. Bu yanıtlar, asistanın da kullandığı Tavily aramasıyla bulundu; sonuç bir miktar iyimser olabilir.
+- Kalan 90 soru, 4.800 program ve hız ölçümü ücretsiz Gemini kotası (dakikada 15, günde 500 istek) yüzünden yapılamadı.
+
+Ayrıntılar: [veritabanı](egitimbackend/evals/reports/db_accuracy.md), [web](egitimbackend/evals/reports/web_accuracy.md).
 
 Ölçümler arka uç çalışırken yapılır. Yarıda kalan ölçüm aynı komutla kaldığı yerden sürer. Ücretsiz Gemini kotasında `--parallel 2 --pause 8` ekleyin.
 
@@ -87,7 +99,7 @@ cd egitimfrontend && npx tsc --noEmit && npm run lint && npm run build
 cd egitimbackend
 uv run python -m evals.db_accuracy run --limit 5000
 uv run python -m evals.web_accuracy check      # doğru yanıtlar kaynak sayfalarda duruyor mu?
-uv run python -m evals.web_accuracy run
+uv run python -m evals.web_accuracy run            # --grade-only: soru sormadan raporu yeniden yazar
 uv run python -m evals.speed --rounds 10
 ```
 
