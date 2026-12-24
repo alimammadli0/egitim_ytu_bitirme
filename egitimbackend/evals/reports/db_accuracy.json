@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-25 01:26",
+  "model": "gemini-3.5-flash-lite",
+  "sample": 200,
+  "not_asked": 0,
+  "accuracy": 0.89,
+  "target": 0.9,
+  "batch": 10,
+  "correct": 178,
+  "wrong": 0,
+  "unanswered": 22
+}
