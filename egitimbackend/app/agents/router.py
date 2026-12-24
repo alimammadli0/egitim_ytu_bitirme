@@ -65,6 +65,16 @@ async def _run(task: Task) -> tuple[Step, AgentReply | None]:
     return step, reply
 
 
+async def _run_with_fallback(task: Task) -> tuple[list[Step], AgentReply | None]:
+    """The web is asked once when the campus texts have no answer."""
+    step, reply = await _run(task)
+    if task.agent != "campus" or (reply and reply.found):
+        return [step], reply
+    web_step, web_reply = await _run(Task(agent="web", question=task.question))
+    better = web_reply if web_reply and (web_reply.found or not reply) else reply
+    return [step, web_step], better
+
+
 async def route(question: str, history: list[dict[str, str]] | None = None) -> RoutedAnswer:
     past = "\n".join(f"Kullanıcı: {h['question']}\nAsistan: {h['answer']}" for h in history or [])
     prompt = f"Geçmiş konuşma:\n{past}\n\nYeni soru: {question}" if past else question
@@ -77,9 +87,9 @@ async def route(question: str, history: list[dict[str, str]] | None = None) -> R
         if not task.question or (len(tasks) == 1 and not past):
             task.question = question
 
-    results = await asyncio.gather(*(_run(t) for t in tasks))
-    steps = [step for step, _ in results]
-    answered = [(step, reply) for step, reply in results if reply]
+    results = await asyncio.gather(*(_run_with_fallback(t) for t in tasks))
+    steps = [step for tried, _ in results for step in tried]
+    answered = [(tried[0], reply) for tried, reply in results if reply]
     missing = list(dict.fromkeys(LABELS[s.agent] for s in steps if not s.ok))
     if not answered:
         return RoutedAnswer(text=f"Şu anda {', '.join(missing)} kaynağına ulaşılamadı. Lütfen biraz sonra tekrar deneyin.",

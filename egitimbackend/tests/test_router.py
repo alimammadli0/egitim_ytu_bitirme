@@ -12,7 +12,7 @@ class Agents:
 
     def __init__(self, monkeypatch):
         self.plan, self.replies, self.asked, self.prompts = {"tasks": []}, {}, [], []
-        self.delay = 0
+        self.delay, self.not_found = 0, set()
         monkeypatch.setattr(a2a, "ask", self.ask)
         monkeypatch.setattr(llm, "generate", self.generate)
 
@@ -22,7 +22,8 @@ class Agents:
         await asyncio.sleep(self.delay)
         if name not in self.replies:
             raise a2a.AgentError("timeout")
-        return AgentReply(text=self.replies[name], sources=[Source(kind=name, title=name)], tools=["t"])
+        return AgentReply(text=self.replies[name], sources=[Source(kind=name, title=name)], tools=["t"],
+                          found=name not in self.not_found)
 
     async def generate(self, prompt, system=None, schema=None):
         self.prompts.append(prompt)
@@ -87,3 +88,23 @@ async def test_greeting_uses_no_agent(agents):
 async def test_empty_plan_falls_back_to_web_instead_of_silence(agents):
     agents.replies = {"web": "cevap"}
     assert (await router.route("bir soru")).text == "cevap"
+
+
+async def test_web_answers_when_campus_finds_nothing(agents):
+    agents.plan = {"tasks": [{"agent": "campus", "question": ""}]}
+    agents.replies = {"campus": "bulunamadı", "web": "Webden yanıt"}
+    agents.not_found = {"campus"}
+    result = await router.route("X yurdu?")
+    assert agents.asked == [("campus", "X yurdu?"), ("web", "X yurdu?")]
+    assert result.text == "Webden yanıt"
+    assert [s.agent for s in result.steps] == ["campus", "web"]
+    assert [s.kind for s in result.sources] == ["web"]
+
+
+@pytest.mark.parametrize("web", [{}, {"web": "bulunamadı"}])
+async def test_campus_reply_stays_when_web_cannot_help_either(agents, web):
+    agents.plan = {"tasks": [{"agent": "campus", "question": ""}]}
+    agents.replies, agents.not_found = {"campus": "yerelde bulunamadı"} | web, {"campus", "web"}
+    result = await router.route("X yurdu?")
+    assert result.text.startswith("yerelde bulunamadı")
+    assert [s.agent for s in result.steps] == ["campus", "web"]
