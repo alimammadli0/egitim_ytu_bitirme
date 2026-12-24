@@ -498,17 +498,19 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
         setDataError(null);
 
         // Load university info and dorm data
-        const [uniResponse, dormResponse] = await Promise.all([
+        const [uniResponse, dormResponse, typesResponse] = await Promise.all([
           fetch('/data/uni_bilgi.json'),
-          fetch('/data/yurt_bilgileri.json')
+          fetch('/data/yurt_bilgileri.json'),
+          fetch('/data/university-types.json')
         ]);
 
-        if (!uniResponse.ok || !dormResponse.ok) {
+        if (!uniResponse.ok || !dormResponse.ok || !typesResponse.ok) {
           throw new Error('Failed to load university data');
         }
 
         const uniData: Record<string, UniversityInfo> = await uniResponse.json();
         const dormData: UniversityDorms[] = await dormResponse.json();
+        const types: Record<string, string> = await typesResponse.json();
 
         // Create a map of normalized university names to dorm data for quick lookup
         const dormMap = new Map<string, DormInfo[]>();
@@ -527,26 +529,8 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
             const dorms = dormMap.get(normalizedName) || [];
             const city = getCityForUniversity(name, info);
             
-            // Check if atlas data is available for this university and get the real type
-            let hasAtlasData = false;
-            let type = determineUniversityType(name); // fallback
-            
-            try {
-              hasAtlasData = await atlasDataManager.hasUniversityData(name);
-              if (hasAtlasData) {
-                // Get the actual university type from atlas data
-                const universityData = await atlasDataManager.getUniversityData(name);
-                if (universityData) {
-                  // Get type from first program (all should be the same)
-                  const firstProgram = Object.values(universityData['üniversitenin lisans bölümleri'] || {})[0];
-                  if (firstProgram?.girdi_gostergeleri?.genel_bilgiler?.program_info?.['Üniversite Türü']) {
-                    type = firstProgram.girdi_gostergeleri.genel_bilgiler.program_info['Üniversite Türü'];
-                  }
-                }
-              }
-            } catch (error) {
-              console.error(`Error checking atlas data for ${name}:`, error);
-            }
+            const type = types[name] ?? determineUniversityType(name);
+            const hasAtlasData = await atlasDataManager.hasUniversityData(name); // reads only the small index
 
             return {
               id: (index + 1).toString(),

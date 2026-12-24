@@ -18,7 +18,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://airehberim.com' : 'http://localhost:3000'),
   title: "AI Rehberim - Türkiye'nin En Kapsamlı AI Üniversite Rehberlik Platformu",
-  description: "YÖK Atlas verilerini kullanarak öğrencilere akıllı rehberlik sunan devrimsel platform. 200+ üniversite, 5000+ bölüm ve güncel yerleştirme verileri ile AI destekli üniversite seçimi.",
+  description: "YÖK Atlas verilerini kullanarak öğrencilere akıllı rehberlik sunan platform. 200+ üniversite, 21.000+ program ve güncel yerleştirme verileri ile AI destekli üniversite seçimi.",
   keywords: "üniversite seçimi, YÖK Atlas, AI rehberlik, üniversite puanları, bölüm seçimi, eğitim danışmanlığı, Türkiye üniversiteleri, AI Rehberim",
   authors: [{ name: "AI Rehberim" }],
   creator: "AI Rehberim",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "https://airehberim.com",
     title: "AI Rehberim - AI Destekli Üniversite Rehberlik Platformu",
-    description: "100.000+ öğrencinin tercih edeceği, üniversitelerin güveneceği AI destekli rehberlik platformu. Artık pahalı özel rehber öğretmenlere gerek yok!",
+    description: "YÖK Atlas verileriyle tercih listesi hazırlayan ve üniversite sorularını kaynaklarıyla yanıtlayan AI asistanı.",
     siteName: "AI Rehberim",
     images: [
       {

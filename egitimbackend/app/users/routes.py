@@ -63,14 +63,18 @@ class User(BaseModel):
     created_at: str
 
 
-def current_user(session: Annotated[str | None, Cookie()] = None) -> User:
+def visitor(session: Annotated[str | None, Cookie()] = None) -> User | None:
     with connect() as db:
         row = session and db.execute(
             "select users.* from logins join users on users.id = user_id where token_hash = ? and expires_at > ?",
             [_token_hash(session), now()]).fetchone()
-    if not row:
+    return User(**dict(row)) if row else None
+
+
+def current_user(user: Annotated[User | None, Depends(visitor)]) -> User:
+    if not user:
         raise HTTPException(401, "Oturum açmanız gerekiyor.")
-    return User(**dict(row))
+    return user
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
@@ -124,7 +128,7 @@ def sign_out(response: Response, session: Annotated[str | None, Cookie()] = None
 
 
 @routes.get("/auth/me")
-def me(user: CurrentUser) -> User:
+def me(user: Annotated[User | None, Depends(visitor)]) -> User | None:
     return user
 
 

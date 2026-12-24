@@ -57,9 +57,15 @@ def test_unusable_sign_up_is_refused(new_client, change):
     assert new_client().post("/api/auth/signup", json=body).status_code == 422
 
 
-@pytest.mark.parametrize("path", ["/api/auth/me", "/api/sessions", "/api/preferences", "/api/recommendations"])
+@pytest.mark.parametrize("path", ["/api/sessions", "/api/preferences", "/api/recommendations"])
 def test_no_cookie_is_401(new_client, path):
     assert new_client().get(path).status_code == 401
+
+
+def test_visitors_have_no_account(new_client):
+    """Every page asks this, so for a visitor it is an answer and not an error."""
+    response = new_client().get("/api/auth/me")
+    assert response.status_code == 200 and response.json() is None
 
 
 def test_other_users_data_is_hidden(client, new_client):
@@ -109,9 +115,9 @@ def test_preferences_and_recommendations(client):
 def test_sign_out_ends_the_login_on_the_server(client, new_client):
     stolen = new_client()
     stolen.cookies.update(client.cookies)
-    assert stolen.get("/api/auth/me").status_code == 200
+    assert stolen.get("/api/auth/me").json()["email"] == "a@example.com"
     client.post("/api/auth/signout")
-    assert stolen.get("/api/auth/me").status_code == 401
+    assert stolen.get("/api/auth/me").json() is None
 
 
 def test_new_name_and_password(client, new_client):
@@ -119,7 +125,7 @@ def test_new_name_and_password(client, new_client):
     other.post("/api/auth/signin", json={"email": "a@example.com", "password": "parola123"})
     assert client.patch("/api/auth/me", json={"full_name": "Yeni Ad"}).json()["full_name"] == "Yeni Ad"
     assert client.patch("/api/auth/me", json={"password": "yeniparola1"}).status_code == 200
-    assert client.get("/api/auth/me").status_code == 200 and other.get("/api/auth/me").status_code == 401
+    assert client.get("/api/auth/me").json() and other.get("/api/auth/me").json() is None
     login = lambda p: new_client().post("/api/auth/signin", json={"email": "a@example.com", "password": p}).status_code  # noqa: E731
     assert login("parola123") == 401 and login("yeniparola1") == 200
 

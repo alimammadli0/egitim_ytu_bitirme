@@ -207,19 +207,9 @@ export default function LandingPage() {
                   >
                     {user ? 'Sohbete Başla' : 'Hemen Kaydol'}
                   </button>
-                  <button
-                    onClick={() => router.push('/choose-plan')}
-                    className={`cursor-pointer px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                      isDarkTheme
-                        ? 'bg-slate-800/60 hover:bg-slate-700/60 text-white border border-slate-700'
-                        : 'bg-white hover:bg-gray-50 text-gray-800 border border-gray-200'
-                    }`}
-                  >
-                    Planları Gör
-                  </button>
                 </div>
                 <div className="mt-6 flex items-center gap-4 text-sm">
-                  <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>⚡ 10 ücretsiz token ile başlayın</div>
+                  <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>⚡ YÖK Atlas 2024–2026 verileri</div>
                   <div className={`${isDarkTheme ? 'text-gray-500' : 'text-gray-400'}`}>•</div>
                   <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>📄 Sohbet ve listeyi PDF olarak dışa aktarın</div>
                 </div>
@@ -276,13 +266,13 @@ export default function LandingPage() {
               </div>
               <div className={`p-6 rounded-2xl border ${isDarkTheme ? 'bg-slate-800/50 border-slate-700' : 'bg-white/80 border-gray-200'} shadow-md`}>
                 <div className="text-2xl mb-2">📄</div>
-                <div className="font-semibold mb-1">PDF/JSON Dışa Aktarma</div>
+                <div className="font-semibold mb-1">PDF Dışa Aktarma</div>
                 <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm`}>Sohbetinizi ve tercih listenizi tek tıkla paylaşılabilir dosyalara dönüştürün.</p>
               </div>
               <div className={`p-6 rounded-2xl border ${isDarkTheme ? 'bg-slate-800/50 border-slate-700' : 'bg-white/80 border-gray-200'} shadow-md`}>
-                <div className="text-2xl mb-2">🧮</div>
-                <div className="font-semibold mb-1">Token Sistemi</div>
-                <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm`}>Ücretsiz başlayın, ihtiyacınıza göre uygun fiyatlı token paketleriyle devam edin.</p>
+                <div className="text-2xl mb-2">🔎</div>
+                <div className="font-semibold mb-1">Kaynaklı Yanıtlar</div>
+                <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm`}>Her yanıtta hangi kaynağın ve aracın kullanıldığını, web bilgilerinde bağlantıları görün.</p>
               </div>
               <div className={`p-6 rounded-2xl border ${isDarkTheme ? 'bg-slate-800/50 border-slate-700' : 'bg-white/80 border-gray-200'} shadow-md`}>
                 <div className="text-2xl mb-2">🌗</div>
@@ -306,8 +296,8 @@ export default function LandingPage() {
                 Tercih Listesi Oluştur — Sizi öne geçirir
               </h3>
               <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-700'} text-base`}>
-                Hiçbir rehberlik platformunun sunmadığı şekilde, kriterlerinizi toplayıp YÖK Atlas verileriyle eşleştirir,
-                4 kategoride (Güvenli, Gerçekçi, Zor, Riskli) dengeli bir liste üretir. Üstelik sürükle-bırak ile
+                Kriterlerinizi toplayıp YÖK Atlas verileriyle eşleştirir,
+                Gerçekçi ve Güvenli olmak üzere iki kategoride bir liste üretir. Üstelik sürükle-bırak ile
                 düzenleyebilir, PDF olarak indirebilir ve listeniz hakkında anında sohbet ederek iyileştirebilirsiniz.
               </p>
             </div>
@@ -326,7 +316,7 @@ export default function LandingPage() {
                     <span>🧭</span>
                     <div>
                       <div className="font-semibold">Dengeli öneri dağılımı</div>
-                      <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Öneriler Güvenli / Gerçekçi / Zor / Riskli olarak gruplanır; hem hedef hem de güvenli seçenekler yan yana sunulur.</p>
+                      <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Öneriler Gerçekçi ve Güvenli olarak gruplanır; sıralamanıza yakın bölümler ile daha rahat seçenekler yan yana sunulur.</p>
                     </div>
                   </li>
                   <li className="flex gap-3">
@@ -346,15 +336,8 @@ export default function LandingPage() {
                   <li className="flex gap-3">
                     <span>📄</span>
                     <div>
-                      <div className="font-semibold">PDF/JSON dışa aktarma</div>
+                      <div className="font-semibold">PDF dışa aktarma</div>
                       <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Paylaşmak veya yazdırmak için listenizi ve sohbetinizi birkaç saniyede dışa aktarın.</p>
-                    </div>
-                  </li>
-                  <li className="flex gap-3">
-                    <span>🔒</span>
-                    <div>
-                      <div className="font-semibold">Güvenli ve adil token sistemi</div>
-                      <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Sadece başarılı AI yanıtlarında 1 token kullanılır. Bağlantı hatası gibi durumlarda token düşmez.</p>
                     </div>
                   </li>
                 </ul>
@@ -379,8 +362,6 @@ export default function LandingPage() {
                   <div className="flex flex-wrap gap-2 text-xs">
                     <span className={`px-2 py-1 rounded-full border ${isDarkTheme ? 'text-green-300 bg-green-900/20 border-green-700/40' : 'text-green-700 bg-green-50 border-green-200'}`}>Güvenli Tercih</span>
                     <span className={`px-2 py-1 rounded-full border ${isDarkTheme ? 'text-blue-300 bg-blue-900/20 border-blue-700/40' : 'text-blue-700 bg-blue-50 border-blue-200'}`}>Gerçekçi Tercih</span>
-                    <span className={`px-2 py-1 rounded-full border ${isDarkTheme ? 'text-orange-300 bg-orange-900/20 border-orange-700/40' : 'text-orange-700 bg-orange-50 border-orange-200'}`}>Zor Tercih</span>
-                    <span className={`px-2 py-1 rounded-full border ${isDarkTheme ? 'text-red-300 bg-red-900/20 border-red-700/40' : 'text-red-700 bg-red-50 border-red-200'}`}>Riskli Tercih</span>
                   </div>
                 </div>
                 <div className={`rounded-xl p-4 border ${isDarkTheme ? 'bg-slate-900/50 border-slate-700' : 'bg-gray-50 border-gray-200'}`}>
@@ -412,7 +393,7 @@ export default function LandingPage() {
             <div className="grid md:grid-cols-3 gap-6">
               <div className={`p-6 rounded-2xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} shadow-md`}>
                 <div className="text-xl mb-3">1️⃣ Kayıt ol / Giriş yap</div>
-                <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm`}>Hesabınızı oluşturun ve ücretsiz tokenlarınızla başlayın.</p>
+                <p className={`${isDarkTheme ? 'text-gray-300' : 'text-gray-600'} text-sm`}>Hesabınızı oluşturun ve hemen başlayın.</p>
               </div>
               <div className={`p-6 rounded-2xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} shadow-md`}>
                 <div className="text-xl mb-3">2️⃣ Modu seçin</div>
@@ -445,31 +426,17 @@ export default function LandingPage() {
             <div className="space-y-4">
               <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
                 <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
-                  <span>Ücretsiz başlangıçta neler var?</span>
-                  <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>+</span>
-                </summary>
-                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>10 token ile başlarsınız. Sohbet, üniversite rehberi ve temel önerileri deneyimleyebilirsiniz. Kredi kartı zorunlu değildir.</p>
-              </details>
-              <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
-                <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
                   <span>Tercih listemi dışa aktarabilir miyim?</span>
                   <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>+</span>
                 </summary>
-                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Evet. Sohbeti ve öneri listenizi PDF veya JSON olarak indirebilirsiniz.</p>
-              </details>
-              <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
-                <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
-                  <span>Tokenlarım biterse ne olur?</span>
-                  <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>+</span>
-                </summary>
-                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Sohbet üstünde kalan token sayınızı görürsünüz. İstediğiniz zaman yeni paket satın alabilirsiniz. Başarısız yanıtlar için token düşmeyiz.</p>
+                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Evet. Sohbeti ve öneri listenizi PDF olarak indirebilirsiniz.</p>
               </details>
               <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
                 <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
                   <span>Tercih listesi önerileri nasıl oluşturuluyor?</span>
                   <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>+</span>
                 </summary>
-                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Puan türü, hedef sıralama aralığı, şehir/dil/burs tercihleri ve seçtiğiniz bölümler ile YÖK Atlas verileri eşleştirilir. Çıktı; Güvenli/ Gerçekçi/ Zor/ Riskli kategorilerine dengeli dağıtılır.</p>
+                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Puan türü, hedef sıralama aralığı, şehir/dil/burs tercihleri ve seçtiğiniz bölümler ile YÖK Atlas verileri eşleştirilir. Öneriler Gerçekçi ve Güvenli olarak iki kategoriye ayrılır.</p>
               </details>
               <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
                 <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
@@ -506,13 +473,6 @@ export default function LandingPage() {
                 </summary>
                 <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Kriterler aynıysa öneriler benzer olabilir; ancak sohbetle yönlendirdiğinizde farklı kombinasyonlar üretilebilir. Manuel sıralamanız (kişisel düzen) korunur.</p>
               </details>
-              <details className={`group rounded-xl border ${isDarkTheme ? 'bg-slate-800/40 border-slate-700' : 'bg-white/80 border-gray-200'} p-5`}>
-                <summary className={`flex items-center justify-between cursor-pointer list-none ${isDarkTheme ? 'text-white' : 'text-gray-900'}`}>
-                  <span>Ücretsiz plan yeterli mi, kaç token gerekir?</span>
-                  <span className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>+</span>
-                </summary>
-                <p className={`mt-3 text-sm ${isDarkTheme ? 'text-gray-300' : 'text-gray-600'}`}>Tipik akışta bir liste üretimi 1 token, liste hakkında 1-2 soru daha 1-2 token kullanır. İlk 10 token çoğu öğrenci için denemeye fazlasıyla yeterlidir.</p>
-              </details>
             </div>
           </div>
         </section>
@@ -532,16 +492,6 @@ export default function LandingPage() {
                 }`}
               >
                 Sohbete Git
-              </button>
-              <button
-                onClick={() => router.push('/choose-plan')}
-                className={`cursor-pointer px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
-                  isDarkTheme
-                    ? 'bg-slate-800/60 hover:bg-slate-700/60 text-white border border-slate-700'
-                    : 'bg-white hover:bg-gray-50 text-gray-800 border border-gray-200'
-                }`}
-              >
-                Planları İncele
               </button>
             </div>
           </div>

@@ -13,6 +13,7 @@ import RecommendationsPanel from '../components/RecommendationsPanel';
 import DepartmentDropdown from '../components/DepartmentDropdown';
 import CityDropdown from '../components/CityDropdown';
 import { useTheme } from '../hooks/useTheme';
+import AnswerDetails from '../components/AnswerDetails';
 import { useAuth } from '../hooks/useAuth';
 import { ChatDatabase, type Recommendation } from '../utils/chatDatabase';
 
@@ -2035,8 +2036,9 @@ export default function ChatPage() {
 
   // Function to render text with markdown-style bold formatting
   const renderFormattedText = (text: string) => {
-    const parts = text.split(/(\*\*.*?\*\*)/g);
+    const parts = text.split(/(\*\*.*?\*\*|\*\(.*?\)\*)/g);
     return parts.map((part, index) => {
+      if (part.startsWith('*(') && part.endsWith(')*')) return <em key={index}>{part.slice(1, -1)}</em>;
       if (part.startsWith('**') && part.endsWith('**')) {
         const boldText = part.slice(2, -2);
         return <strong key={index} className="font-bold">{boldText}</strong>;
@@ -2946,6 +2948,7 @@ export default function ChatPage() {
                           }
                         `}>
                           <p className="text-sm leading-relaxed whitespace-pre-wrap font-medium">{renderFormattedText(message.text)}</p>
+                          {message.meta && <AnswerDetails meta={message.meta} />}
                           
                           {/* Show multiple choice buttons for preference questions */}
                           {!message.isUser && chatMode === 'preference' && (message as QuestionMessage).hasChoices && (message as QuestionMessage).questionStep && !answeredQuestions.has((message as QuestionMessage).questionStep!) && (
@@ -3027,14 +3030,6 @@ export default function ChatPage() {
                             }`}>
                               {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </div>
-                            {!message.isUser && (
-                              <div className="flex items-center space-x-1">
-                                <svg className="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                                <span className="text-xs text-green-500 font-medium">Doğrulandı</span>
-                              </div>
-                            )}
                           </div>
                         </div>
                         
