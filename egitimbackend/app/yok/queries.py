@@ -152,6 +152,29 @@ def search_programs(
     return result
 
 
+def list_universities(year: int = DEFAULT_YEAR) -> list[dict]:
+    """Every university of the year with its type and the city most of its programs are in."""
+    rows = _rows("select universite_adi name, il city, universite_turu type, count(*) n from programs where yil = ? "
+                 "group by 1, 2, 3 order by n", [year])
+    return list({r["name"]: {"name": r["name"], "city": r["city"], "type": r["type"]} for r in rows}.values())
+
+
+def university_programs(name: str, year: int = DEFAULT_YEAR) -> list[dict]:
+    """All programs of exactly this university. `codes` also has each program's codes of earlier years."""
+    rows = _rows("select program_id, fakulte_adi, bolum_adi, ogretim_duzeyi, puan_turu, siralama, taban_puani, "
+                 "genel_kontenjan, okul_birincisi_kontenjani, kontenjan_34_yas_ustu_kadin, kontenjan_sehit_gazi, "
+                 "kontenjan_deprem, toplam_kontenjan, toplam_yerlesen, yerlesme_orani, burs_turu, ogretim_dili, "
+                 "ogretim_turu, universite_turu from programs where yil = ? and uni_fold = ?", [year, fold(name)])
+    linked = _rows("with recursive chain(program_id, code) as ("
+                   "select program_id, program_id from programs where yil = ? and uni_fold = ? union "
+                   "select chain.program_id, p.eski_program_id from chain join programs p on p.program_id = chain.code "
+                   "where length(p.eski_program_id) = 9) select * from chain", [year, fold(name)])
+    codes: dict[str, list[str]] = {}
+    for link in linked:
+        codes.setdefault(link["program_id"], []).append(link["code"])
+    return [row | {"codes": codes[row["program_id"]]} for row in rows]
+
+
 def get_program(program_id: str, year: int = DEFAULT_YEAR) -> dict | None:
     rows = _rows("select * from programs where program_id = ? and yil = ?", [program_id, year])
     if not rows:

@@ -256,6 +256,10 @@ def read_saved(user_id: str) -> tuple[dict | None, list[dict]]:
             json.loads(row["recommendations"]) if row and row["recommendations"] else [])
 
 
+def save_recommendations(user_id: str, rows: list[dict]) -> None:
+    _save(user_id, "recommendations", rows)
+
+
 def _save(user_id: str, column: str, value: Any) -> None:
     text = None if value is None else json.dumps(value, ensure_ascii=False)
     with connect() as db:

@@ -10,6 +10,8 @@ def program(pid, uni, dept, rank, **extra):
         "id": int(pid) if pid.isdigit() else abs(hash(pid)) % 10**6, "program_id": pid,
         "universite_adi": uni, "fakulte_adi": "Fakülte", "bolum_adi": dept, "puan_turu": "SAY",
         "yil": 2026, "ogretim_duzeyi": "Lisans", "toplam_kontenjan": 60, "toplam_yerlesen": 60,
+        "genel_kontenjan": 58, "okul_birincisi_kontenjani": 2, "kontenjan_34_yas_ustu_kadin": 0,
+        "kontenjan_sehit_gazi": 0, "kontenjan_deprem": 0, "yerlesme_orani": 100.0,
         "taban_puani": "500,12345" if rank else None, "siralama": rank, "burs_turu": "Ücretsiz",
         "ogretim_dili": "Türkçe", "ogretim_turu": "Örgün Öğretim", "ogretim_suresi": "4 Yıl",
         "universite_turu": "Devlet", "il": "İstanbul", "ilce": None, "kosul_kodlari": None,

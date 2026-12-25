@@ -10,7 +10,7 @@ from pydantic import BaseModel, StringConstraints
 from app import llm
 from app.agents import Source
 from app.agents import router as agent_router
-from app.lists import builder
+from app.lists import builder, order
 from app.users import routes as users
 from app.users.db import connect
 
@@ -98,6 +98,14 @@ async def _normal_chat(request: ChatRequest, user: users.User) -> ChatReply:
                        if p["answer"] and not p["answer"].startswith(("[", "{"))][-REMEMBERED_PAIRS:]  # no errors, no raw lists
     answer = await _or_busy(agent_router.route(request.query, history))
     return ChatReply(message=answer.text, sources=answer.sources, steps=answer.steps)
+
+
+@routes.post("/recommendations/sort", status_code=204)
+async def sort_recommendations(user: users.CurrentUser) -> None:
+    """Orders the saved list by the student's preferences. An order the student made by hand stays."""
+    preferences, rows = users.read_saved(user.id)
+    if rows:
+        users.save_recommendations(user.id, await _or_busy(order.by_preference(rows, preferences)))
 
 
 @routes.post("/chat")

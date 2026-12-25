@@ -47,6 +47,7 @@ def _user(text: str) -> types.Content:
 def _config(system: str | None, **extra: Any) -> types.GenerateContentConfig:
     return types.GenerateContentConfig(
         system_instruction=system or None, temperature=0,
+        thinking_config=types.ThinkingConfig(thinking_level=settings.thinking),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True), **extra)
 
 

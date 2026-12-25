@@ -18,7 +18,7 @@ ROUTER = """Sen bir üniversite tercih asistanının yönlendiricisisin. Soruyu 
 Ajanlar:
 - yok: Taban puanı, başarı sıralaması, kontenjan, burs, puan türü, hangi üniversitede hangi bölüm var, sıralamaya göre bölüm arama, yıllara göre karşılaştırma (2024-2026), mesleğe uygun bölümler.
 - campus: Kampüs adları ve adresleri, kampüs olanakları, yurtların adları, yerleri ve genel tanıtımı. Metinleri eski olabilir, zamanla değişen sayıları bilmez.
-- web: Zamanla değişen sayılar (yatak kapasitesi, oda kişi sayısı, ücret, çalışma saati, kütüphane kuralları), ders programı, öğretim üyeleri, hangi fakültenin ya da hazırlığın hangi kampüste olduğu, üniversite tarihi, ulaşım, şehir yaşamı, burs başvurusu, güncel duyurular ve diğer ajanların bilmediği her şey.
+- web: Zamanla değişen sayılar (yatak kapasitesi, oda kişi sayısı, ücret, çalışma saati, kütüphane kuralları), ders programı, öğretim üyeleri, hangi fakültenin ya da hazırlığın hangi kampüste olduğu, üniversite tarihi, ulaşım, şehir yaşamı, burs başvurusu, güncel duyurular, üniversitelerin genel başarı sıralaması ("en iyi üniversiteler", URAP, THE, QS) ve diğer ajanların bilmediği her şey.
 
 Kurallar:
 - En az sayıda ajan seç. Soru birden fazla konu içeriyorsa her konu için bir görev aç.
@@ -29,7 +29,7 @@ Kurallar:
 
 MERGER = """Farklı ajanların yanıtlarını tek bir Türkçe yanıtta birleştir.
 Yalnızca verilen bilgileri kullan, sayıları ve adları aynen koru, yeni bilgi ekleme.
-Kullanıcı özel bir biçim istediyse ona uy. Ajanlardan söz etme."""
+Kullanıcı özel bir biçim ya da sayı istediyse ona uy. Ajanlardan söz etme."""
 
 
 class Task(BaseModel):

@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from pydantic import BaseModel
 
 from app import llm
+from app.config import settings
 from tests.fakes import FakeModel, text_turn, tool_turn
 
 TOOLS = [SimpleNamespace(name="slow", description="d", input_schema={"type": "object", "properties": {}})]
@@ -56,3 +57,10 @@ async def test_generate_can_return_a_model(monkeypatch):
 
     monkeypatch.setattr(llm, "_call", FakeModel(text_turn('{"n": 3}')))
     assert await llm.generate("s", schema=Answer) == Answer(n=3)
+
+
+async def test_the_model_thinks_only_as_much_as_configured(monkeypatch):
+    fake = FakeModel(text_turn("x"))
+    monkeypatch.setattr(llm, "_call", fake)
+    await llm.generate("soru")
+    assert fake.requests[0][1].thinking_config.thinking_level.value.lower() == settings.thinking
