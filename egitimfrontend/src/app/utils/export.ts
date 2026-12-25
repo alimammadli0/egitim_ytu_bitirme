@@ -32,34 +32,26 @@ function wrapText(pdf: jsPDF, text: string, maxWidth: number): string[] {
   return pdf.splitTextToSize(normalized, maxWidth);
 }
 
-// Load font properly for jsPDF with better error handling
-async function loadRobotoFont(): Promise<string | null> {
-  try {
-    const response = await fetch('/fonts/Roboto-Regular.ttf');
-    
-    if (!response.ok) {
-      throw new Error(`Font fetch failed: ${response.status} ${response.statusText}`);
-    }
-    
-    const arrayBuffer = await response.arrayBuffer();
-    
-    // Convert ArrayBuffer to base64 the proper way for jsPDF
-    const bytes = new Uint8Array(arrayBuffer);
-    let binary = '';
-    const len = bytes.byteLength;
-    
-    for (let i = 0; i < len; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    
-    const base64 = btoa(binary);
-    
-    return base64;
-    } catch (error) {
-    console.error('Font loading failed:', error);
-    return null;
-  }
+let font: Promise<string> | null = null;
+
+// The PDF's built-in fonts have no ş, ğ, ı or İ, so Roboto is needed. It is kept in memory after the first load.
+function loadRobotoFont(): Promise<string> {
+  font ??= fetch('/fonts/Roboto-Regular.ttf')
+    .then(async response => {
+      if (!response.ok) throw new Error(`Font fetch failed: ${response.status}`);
+      let binary = '';
+      for (const byte of new Uint8Array(await response.arrayBuffer())) binary += String.fromCharCode(byte);
+      return btoa(binary);
+    })
+    .catch(error => {
+      font = null; // the next export tries again
+      throw error;
+    });
+  return font;
 }
+
+// Loaded with the page, so exporting still works if the site is stopped while the page is open.
+if (typeof window !== 'undefined') loadRobotoFont().catch(() => {});
 
 export class ChatExporter {
   static async exportAsPDF(messages: Message[], options: ExportOptions = { format: 'pdf' }) {
@@ -71,26 +63,10 @@ export class ChatExporter {
         compress: true,
       });
 
-      // === Load and embed Roboto for full Turkish glyph support ===
-      const robotoBase64 = await loadRobotoFont();
-      let fontLoaded = false;
-      
-      if (robotoBase64) {
-        try {
-          pdf.addFileToVFS('Roboto-Regular.ttf', robotoBase64);
-          pdf.addFont('Roboto-Regular.ttf', 'Roboto', 'normal');
-          pdf.setFont('Roboto', 'normal');
-          fontLoaded = true;
-        } catch (fontError) {
-          console.error('Failed to embed Roboto font:', fontError);
-        }
-      }
-      
-      if (!fontLoaded) {
-        console.warn('Using fallback font: helvetica');
-        pdf.setFont('helvetica', 'normal');
-      }
-      
+      pdf.addFileToVFS('Roboto-Regular.ttf', await loadRobotoFont());
+      pdf.addFont('Roboto-Regular.ttf', 'Roboto', 'normal');
+      pdf.setFont('Roboto', 'normal');
+
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
       const margin = 20;
@@ -206,7 +182,7 @@ export class ChatExporter {
       return { success: true, fileName: filename };
     } catch (err) {
       console.error('PDF dışa aktarma hatası:', err);
-      return { success: false, error: 'PDF dışa aktarma başarısız oldu' };
+      return { success: false, error: 'PDF oluşturulamadı. Sitenin çalıştığından emin olup tekrar deneyin.' };
     }
   }
 

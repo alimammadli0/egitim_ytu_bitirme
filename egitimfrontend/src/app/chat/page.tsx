@@ -2322,10 +2322,7 @@ export default function ChatPage() {
         includeTimestamps: true, 
         includeStats: true 
       });
-      if (result.success) {
-      } else {
-        console.error('PDF dışa aktarma başarısız:', result.error);
-      }
+      if (!result.success) alert(result.error);
     } catch (error) {
       console.error('PDF dışa aktarma hatası:', error);
     } finally {

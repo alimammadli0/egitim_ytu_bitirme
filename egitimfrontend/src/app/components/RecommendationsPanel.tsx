@@ -465,7 +465,7 @@ export default function RecommendationsPanel({ isOpen, onCloseAction: onClose, i
       });
 
       if (!result.success) {
-        console.error('PDF dışa aktarma başarısız:', result.error);
+        alert(result.error);
       }
     } catch (error) {
       console.error('PDF dışa aktarma hatası:', error);
