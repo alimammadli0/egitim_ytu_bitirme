@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-25 02:38",
-  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-25 04:17",
+  "model": "gemini-3.8-flash",
   "sample": 200,
-  "accuracy": 0.845,
+  "accuracy": 0.87,
   "unseen": {
     "sample": 150,
-    "accuracy": 0.82
+    "accuracy": 0.84
   },
   "checked": {
     "sample": 0,
@@ -13,29 +13,29 @@
   },
   "unchecked": {
     "sample": 200,
-    "accuracy": 0.845
+    "accuracy": 0.87
   },
-  "with_links": 0.95,
+  "with_links": 0.91,
   "by_topic": {
     "ders programı": {
       "sample": 29,
-      "accuracy": 0.896551724137931
+      "accuracy": 0.9310344827586207
     },
     "hazırlık": {
       "sample": 20,
-      "accuracy": 0.7
+      "accuracy": 0.85
     },
     "kampüs": {
       "sample": 16,
-      "accuracy": 0.9375
+      "accuracy": 1.0
     },
     "kütüphane": {
       "sample": 31,
-      "accuracy": 0.8387096774193549
+      "accuracy": 0.8064516129032258
     },
     "tarihçe": {
       "sample": 21,
-      "accuracy": 0.9047619047619048
+      "accuracy": 1.0
     },
     "ulaşım": {
       "sample": 2,
@@ -43,7 +43,7 @@
     },
     "yemekhane": {
       "sample": 4,
-      "accuracy": 0.75
+      "accuracy": 0.5
     },
     "yurt": {
       "sample": 35,
@@ -55,25 +55,25 @@
     },
     "öğretmenler": {
       "sample": 15,
-      "accuracy": 0.8
+      "accuracy": 0.6666666666666666
     },
     "ücret": {
       "sample": 25,
-      "accuracy": 0.88
+      "accuracy": 0.96
     }
   },
   "by_university": {
     "Ankara": {
       "sample": 20,
-      "accuracy": 0.8
+      "accuracy": 0.85
     },
     "Bilkent": {
       "sample": 20,
-      "accuracy": 0.75
+      "accuracy": 0.85
     },
     "Boğaziçi": {
       "sample": 20,
-      "accuracy": 0.9
+      "accuracy": 0.85
     },
     "Ege": {
       "sample": 20,
@@ -85,7 +85,7 @@
     },
     "Koç": {
       "sample": 20,
-      "accuracy": 0.8
+      "accuracy": 0.85
     },
     "Marmara": {
       "sample": 20,
@@ -93,15 +93,15 @@
     },
     "ODTÜ": {
       "sample": 20,
-      "accuracy": 0.95
+      "accuracy": 1.0
     },
     "YTÜ": {
       "sample": 20,
-      "accuracy": 0.75
+      "accuracy": 0.85
     },
     "İTÜ": {
       "sample": 20,
-      "accuracy": 0.85
+      "accuracy": 0.8
     }
   },
   "target": 0.85,
@@ -111,11 +111,11 @@
       "id": "YTU-01",
       "university": "YTÜ",
       "topic": "yurt",
-      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu güncel resmî bilgilere göre 72 kişiliktir.\n\nANAHTAR: 72",
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu 72 kişiliktir (eski bilgilere göre 96 kişilik olarak da geçmektedir).\n\nANAHTAR: 72",
       "links": 2,
       "urls": [
-        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme",
-        "https://www.yildiz.edu.tr/kampus"
+        "https://www.yildiz.edu.tr/kampus",
+        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme"
       ],
       "tools": [
         "web_search"
@@ -129,11 +129,12 @@
       "id": "ITU-01",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İstanbul Teknik Üniversitesi (İTÜ) resmi burslar ve yurtlar koordinatörlüğü verilerine göre yurtların toplam kapasitesi 5.300 kişidir. ANAHTAR: 5300",
-      "links": 2,
+      "text": "İTÜ Burslar ve Yurtlar Koordinatörlüğü'nün en güncel verilerine göre İTÜ öğrenci yurtlarının toplam yatak kapasitesi 5.300 kişidir (resmî istatistik sayfasında ise 5.791 olarak da belirtilmektedir).\n\nANAHTAR: 5.300",
+      "links": 3,
       "urls": [
+        "https://yurtburs.itu.edu.tr",
         "https://yurtburs.itu.edu.tr/yurt",
-        "https://yurtburs.itu.edu.tr"
+        "https://sayilarla.itu.edu.tr"
       ],
       "tools": [
         "web_search"
@@ -147,7 +148,7 @@
       "id": "ODTU-01",
       "university": "ODTÜ",
       "topic": "yurt",
-      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nde 2026-2027 eğitim-öğretim yılı itibarıyla 20 yurt hizmet vermektedir.\n\nANAHTAR: 20",
+      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nde 2026-2027 eğitim-öğretim yılında 20 yurt hizmet vermektedir.\n\nANAHTAR: 20",
       "links": 1,
       "urls": [
         "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
@@ -171,7 +172,7 @@
         "https://rektorluk.bogazici.edu.tr/tr/pages/tarihce/4113",
         "http://bogaziciarsivleri.boun.edu.tr/sergi/robert.php",
         "https://turkmaarifansiklopedisi.org.tr/bogazici-universitesi",
-        "https://kalite.bogazici.edu.tr/sites/kalite.boun.edu.tr/files/bogazici_univ_kidr_2017.pdf"
+        "http://ogrenciler.boun.edu.tr/Content/files/universiteyi_tanima_el_kitabi_2013-2014.pdf"
       ],
       "tools": [
         "web_search"
@@ -185,10 +186,11 @@
       "id": "HU-01",
       "university": "Hacettepe",
       "topic": "ücret",
-      "text": "Hacettepe Üniversitesi Beytepe öğrenci yurtlarında 4 kişilik odanın 2025-2026 eğitim-öğretim yılı aylık barınma ücreti 2.090 TL'dir.\n\nANAHTAR: 2.090 ₺",
-      "links": 1,
+      "text": "Hacettepe Üniversitesi Beytepe Kız-Erkek Öğrenci Yurtlarında 4 kişilik odanın (18 m²) 2025-2026 dönemi aylık barınma ücreti 2.090 ₺'dir.\n\nANAHTAR: 2.090 ₺",
+      "links": 2,
       "urls": [
-        "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
+        "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf",
+        "https://unipedia.co/universiteler/hacettepe-universitesi/ucretler-ve-burslar"
       ],
       "tools": [
         "web_search"
@@ -202,7 +204,7 @@
       "id": "AU-01",
       "university": "Ankara",
       "topic": "ücret",
-      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde 2026-2027 akademik yılı için tek kişilik odanın aylık ücreti 5.970 TL'dir.\n\nANAHTAR: 5.970 TL",
+      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde tek kişilik odanın aylık ücreti 5.970 TL'dir.\n\nANAHTAR: 5.970 TL",
       "links": 1,
       "urls": [
         "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
@@ -219,7 +221,7 @@
       "id": "EGE-01",
       "university": "Ege",
       "topic": "yurt",
-      "text": "Ege Üniversitesi Öğrenci Köyü'nün öğrenci kapasitesi 2268 öğrencidir.\n\nANAHTAR: 2268",
+      "text": "Ege Üniversitesi Öğrenci Köyü'nde 2268 öğrenciye barınma imkânı sağlanmaktadır. Ayrıca sporcu katı da 69 kişiye barınma hizmeti sunabilmektedir.\n\nANAHTAR: 2268",
       "links": 1,
       "urls": [
         "https://ebp.ege.edu.tr/sayfa/barinma"
@@ -236,10 +238,11 @@
       "id": "MU-01",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi Mühendislik Fakültesi, Recep Tayyip Erdoğan Külliyesi Maltepe Yerleşkesi'ndedir.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi Maltepe Yerleşkesi",
-      "links": 1,
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi, Recep Tayyip Erdoğan Külliyesi (Maltepe Yerleşkesi) bünyesinde yer almaktadır.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi",
+      "links": 2,
       "urls": [
-        "https://eng.marmara.edu.tr"
+        "https://eng.marmara.edu.tr",
+        "https://eng.marmara.edu.tr/contact"
       ],
       "tools": [
         "web_search"
@@ -253,7 +256,7 @@
       "id": "KU-01",
       "university": "Koç",
       "topic": "yurt",
-      "text": "Koç Üniversitesi yurtlarının 2026-2027 eğitim yılı Güz Dönemi itibarıyla toplam yatak kapasitesinin 3.906 olması beklenmektedir. Rumeli Feneri Kampüsü'ndeki yurt binalarında 2.563 ve Batı Kampüs yurt binalarında 1.343 yatak kapasitesi bulunmaktadır.\nANAHTAR: 3.906",
+      "text": "2026 – 2027 eğitim yılı Güz Dönemi itibarıyla Koç Üniversitesi yurtlarının; Rumeli Feneri Kampüsü'nde 2.563 ve Batı Kampüsü'nde 1.343 kişilik olmak üzere toplam 3.906 yatak kapasitesine ulaşması beklenmektedir.\n\nANAHTAR: 3.906",
       "links": 1,
       "urls": [
         "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
@@ -270,10 +273,11 @@
       "id": "BILKENT-01",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Merkez Kampüs yurtlarında dört kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti 54.950 TL'dir.\n\nANAHTAR: 54.950 TL",
-      "links": 1,
+      "text": "Bilkent Üniversitesi Merkez Kampüs yurtlarında dört kişilik ranzalı/standart odanın (4S) 2026-2027 Bahar Yarıyılı kişi başı ücreti %10 KDV dahil 54.950 TL'dir.\n\nANAHTAR: 54.950 TL",
+      "links": 2,
       "urls": [
-        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler",
+        "https://yurtlar.bilkent.edu.tr/en/dormitory-fees"
       ],
       "tools": [
         "web_search"
@@ -287,12 +291,10 @@
       "id": "YTU-02",
       "university": "YTÜ",
       "topic": "yurt",
-      "text": "Yıldız Teknik Üniversitesi'nin İstanbul Kız Liseliler Yurdu 42 yatak kapasitesine sahiptir.\n\nANAHTAR: 42",
-      "links": 3,
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan İstanbul Kız Liseliler Yurdu 42 kişiliktir.\nANAHTAR: 42",
+      "links": 1,
       "urls": [
-        "http://yildiz.edu.tr/kampus/konaklama-yeme-icme",
-        "http://www.barinma.yildiz.edu.tr",
-        "https://iletisim.yildiz.edu.tr/sayfa/61"
+        "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
       ],
       "tools": [
         "web_search"
@@ -306,12 +308,10 @@
       "id": "ITU-02",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İstanbul Teknik Üniversitesi'nin (İTÜ) Arıoğlu Kız Öğrenci Yurdu'nun kapasitesi kaynaklara göre değişiklik göstermektedir; yurt kataloglarında 58 veya 60 öğrenci kapasiteli olduğu belirtilmiştir.\nANAHTAR: 60",
-      "links": 3,
+      "text": "İTÜ Yurtlar ve Burslar Ofisi'nin güncel tanıtım kataloğuna göre Arıoğlu Kız Öğrenci Yurdu 60 öğrenci kapasitelidir.\n\nANAHTAR: 60",
+      "links": 1,
       "urls": [
-        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
-        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0",
-        "https://www.instagram.com/p/DN5l7ciiAgr?img_index=2"
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
       ],
       "tools": [
         "web_search"
@@ -325,7 +325,7 @@
       "id": "ODTU-02",
       "university": "ODTÜ",
       "topic": "yurt",
-      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ) Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nün 2026-2027 eğitim-öğretim yılı için yurt kapasitesi 3710 kadın, 4152 erkek olmak üzere toplam 7862 öğrencidir.\n\nANAHTAR: 7862",
+      "text": "ODTÜ Yurtlar Müdürlüğü'nün 2026-2027 Eğitim-Öğretim Yılı Başvuru ve Kayıt Kılavuzu'na göre, ODTÜ yurtlarının toplam öğrenci kapasitesi 3.710 kadın ve 4.152 erkek olmak üzere 7.862'dir.\n\nANAHTAR: 7862",
       "links": 1,
       "urls": [
         "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
@@ -342,12 +342,11 @@
       "id": "BOUN-02",
       "university": "Boğaziçi",
       "topic": "tarihçe",
-      "text": "Robert Kolej'in kurulmasında Birleşik Devletler'den kaynak sağlayarak sorumluluğu üstlenen eğitmen ve mucit Dr. Cyrus Hamlin'dir.\n\nANAHTAR: Dr. Cyrus Hamlin",
-      "links": 3,
+      "text": "Robert Kolej'in kuruluşunda Birleşik Devletler'den kaynak sağlayarak koleji kurma sorumluluğunu üstlenen eğitmen, mucit, teknisyen ve mimar Dr. Cyrus Hamlin'dir.\n\nANAHTAR: Cyrus Hamlin",
+      "links": 2,
       "urls": [
         "http://www.boun.edu.tr/tr-TR/Content/Genel/Tarihce",
-        "https://www.ekovitrin.com/bogazici-universitesine-kimler-rektor-oldu-iste-dunden-bugune-bogazici-universitesi",
-        "https://open.metu.edu.tr/bitstream/handle/11511/104864/The Robert College_The Building of an American School in İstanbul, 1863-1971.pdf"
+        "https://www.ekovitrin.com/bogazici-universitesine-kimler-rektor-oldu-iste-dunden-bugune-bogazici-universitesi"
       ],
       "tools": [
         "web_search"
@@ -361,10 +360,9 @@
       "id": "HU-02",
       "university": "Hacettepe",
       "topic": "ücret",
-      "text": "Hacettepe Üniversitesi Sıhhiye Öğrenci Evleri'nde 1 kişilik odanın 2025-2026 akademik yılı aylık barınma ücreti 8.490 TL'dir.\n\nANAHTAR: 8.490 TL",
-      "links": 2,
+      "text": "Hacettepe Üniversitesi Sıhhiye Öğrenci Evleri'nde 1 kişilik odanın (9,8 m²) 2025-2026 dönemi aylık ücreti 8.490 ₺'dir.\n\nANAHTAR: 8.490 ₺",
+      "links": 1,
       "urls": [
-        "https://unipedia.co/universiteler/hacettepe-universitesi/ucretler-ve-burslar",
         "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf"
       ],
       "tools": [
@@ -379,7 +377,7 @@
       "id": "AU-02",
       "university": "Ankara",
       "topic": "ücret",
-      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde üç kişilik odanın kişi başı aylık ücreti 3.780 TL'dir.\n\nANAHTAR: 3.780 TL",
+      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Evi'nde 2026–2027 dönemi için üç kişilik odanın kişi başı aylık ücreti 3.780 TL'dir.\n\nANAHTAR: 3.780 TL",
       "links": 1,
       "urls": [
         "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
@@ -396,7 +394,7 @@
       "id": "EGE-02",
       "university": "Ege",
       "topic": "yurt",
-      "text": "Ege Üniversitesi Bilgi Paketi'nde yer alan bilgilere göre Öğrenci Köyü'nde barınma hizmeti veren 12 blok (bina) bulunmaktadır.\nANAHTAR: 12",
+      "text": "Ege Üniversitesi Öğrenci Köyü'nde barınma hizmeti veren 12 blok ve yerleşke içerisinde 1 sosyal tesis bulunmaktadır.\n\nANAHTAR: 12 blok ve 1 sosyal tesis",
       "links": 1,
       "urls": [
         "https://ebp.ege.edu.tr/sayfa/barinma"
@@ -413,12 +411,11 @@
       "id": "MU-02",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi Hukuk Fakültesi, Göztepe Yerleşkesi'ndedir.\n\nANAHTAR: Göztepe Yerleşkesi",
-      "links": 5,
+      "text": "Marmara Üniversitesi Hukuk Fakültesi Göztepe Yerleşkesi'ndedir.\n\nANAHTAR: Göztepe Yerleşkesi",
+      "links": 4,
       "urls": [
         "https://hukuk.marmara.edu.tr/ogrenci/ders/ders-programi",
         "https://hukuk.marmara.edu.tr/contact",
-        "https://hukuk.marmara.edu.tr/dosya/huk/FAK%C3%9CLTE/tanitim_brosuru.pdf?_t=1626944605",
         "https://hukuk.marmara.edu.tr/fakulte/tarihce",
         "https://www.marmara.edu.tr/kurumsal-iletisim/marmara-universitesi-tanitim-gunleri-2026"
       ],
@@ -434,11 +431,10 @@
       "id": "KU-02",
       "university": "Koç",
       "topic": "yurt",
-      "text": "Koç Üniversitesi'nin 2026-2027 eğitim yılı Güz Dönemi itibarıyla Batı Kampüs yurt binalarının 1.343 kişilik yatak kapasitesine ulaşması beklenmektedir.\n\nANAHTAR: 1.343",
-      "links": 2,
+      "text": "Koç Üniversitesi Batı Kampüs yurt binalarının yatak kapasitesinin 2026 – 2027 eğitim yılı Güz Dönemi itibarıyla 1.343 kişiye ulaşması beklenmektedir.\n\nANAHTAR: 1.343",
+      "links": 1,
       "urls": [
-        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/yurtlar",
-        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/yurtlar"
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/yurtlar"
       ],
       "tools": [
         "web_search"
@@ -452,10 +448,11 @@
       "id": "BILKENT-02",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Merkez Kampüs yurtlarında üç kişilik standart odanın 2026-2027 bahar yarıyılı kişi başı ücreti 80.730 TL'dir.\n\nANAHTAR: 80.730 TL",
-      "links": 1,
+      "text": "Bilkent Üniversitesi Merkez Kampüs yurtlarında üç kişilik standart odanın (3S) 2026-2027 Bahar Yarıyılı kişi başı ücreti %10 KDV dahil 80.730 TL'dir.\n\nANAHTAR: 80.730 TL",
+      "links": 2,
       "urls": [
-        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler",
+        "https://yurtlar.bilkent.edu.tr/en/dormitory-fees"
       ],
       "tools": [
         "web_search"
@@ -469,14 +466,12 @@
       "id": "YTU-03",
       "university": "YTÜ",
       "topic": "yurt",
-      "text": "Yıldız Teknik Üniversitesi'nin Şehide Türkan Türkmen Tekin Kız Öğrenci Yurdu 24 kişiliktir.\n\nANAHTAR: 24",
-      "links": 5,
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan Şehide Türkan Türkmen Tekin Kız Öğrenci Yurdu 24 kişiliktir.\n\nANAHTAR: 24",
+      "links": 3,
       "urls": [
         "http://www.bologna.yildiz.edu.tr/index.php?r=infoforstudents%2Faccommodation",
-        "http://www.barinma.yildiz.edu.tr/sayfa/5",
-        "https://www.yildiz.edu.tr/kampus/kampus-yasami/konaklama-yeme-icme",
-        "http://www.met.yildiz.edu.tr/sayfa/17/S%C4%B1k-Sorulan-Sorular/236",
-        "http://www.barinma.yildiz.edu.tr"
+        "https://barinma.yildiz.edu.tr/sayfa/5",
+        "https://www.yildiz.edu.tr/kampus/kampus-yasami/konaklama-yeme-icme"
       ],
       "tools": [
         "web_search"
@@ -490,7 +485,7 @@
       "id": "ITU-03",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İTÜ Zeynep Birkan Kız Öğrenci Yurdu 70 öğrenci kapasitelidir.\nANAHTAR: 70",
+      "text": "İTÜ Zeynep Birkan Kız Öğrenci Yurdu 70 öğrenci kapasitelidir.\n\nANAHTAR: 70",
       "links": 1,
       "urls": [
         "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
@@ -507,7 +502,7 @@
       "id": "ODTU-03",
       "university": "ODTÜ",
       "topic": "yurt",
-      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ) Yurtlar Müdürlüğü 2026-2027 eğitim-öğretim yılı başvuru ve kayıt kılavuzuna göre, yurtlar toplam 3710 kadın öğrenci kapasitesine sahiptir.\nANAHTAR: 3710",
+      "text": "ODTÜ Yurtlar Müdürlüğü'nün 2026-2027 Eğitim-Öğretim Yılı Başvuru ve Kayıt Kılavuzu'na göre, ODTÜ yurtlarının kadın öğrenci kapasitesi 3710'dur.\n\nANAHTAR: 3710",
       "links": 1,
       "urls": [
         "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
@@ -525,10 +520,9 @@
       "university": "Boğaziçi",
       "topic": "tarihçe",
       "text": "Boğaziçi Üniversitesi'ndeki Hamlin Hall binasının inşaatı 1871 yılında tamamlanmıştır.\n\nANAHTAR: 1871",
-      "links": 2,
+      "links": 1,
       "urls": [
-        "https://bogazici.edu.tr/Default.aspx?SectionID=16",
-        "https://yesilkampus.bogazici.edu.tr/tr/content/guney-kampus-i-erkek-yurdu-hamlin-hall"
+        "https://bogazici.edu.tr/Default.aspx?SectionID=16"
       ],
       "tools": [
         "web_search"
@@ -542,7 +536,7 @@
       "id": "HU-03",
       "university": "Hacettepe",
       "topic": "ücret",
-      "text": "Hacettepe Üniversitesi Beytepe Öğrenci Evleri'nde 1 kişilik stüdyo tipi odanın 2025-2026 akademik yılı aylık barınma ücreti 19.000 TL'dir.\n\nANAHTAR: 19.000 TL",
+      "text": "Hacettepe Üniversitesi Beytepe Öğrenci Evleri'nde 1 kişilik stüdyo tipi odanın 2025-2026 akademik yılı aylık barınma ücreti 19.000 ₺'dir.\n\nANAHTAR: 19.000 ₺",
       "links": 2,
       "urls": [
         "https://sksdb.hacettepe.edu.tr/bidbnew/2025_2026_barinma_ucretleri.pdf",
@@ -577,9 +571,10 @@
       "id": "EGE-03",
       "university": "Ege",
       "topic": "ücret",
-      "text": "Ege Üniversitesi'nde yabancı dilde öğretim yapan programlarda öğrenim ücreti ve katkı payı 1,5 katı olarak alınır.\n\nANAHTAR: 1,5 katı",
-      "links": 1,
+      "text": "Ege Üniversitesi'nde yabancı dilde öğretim yapan programlarda 2026-2027 eğitim-öğretim yılı için öğrenim ücreti ve katkı payı 1,5 katı (bir buçuk katı) olarak alınmaktadır.\n\nANAHTAR: 1,5 katı",
+      "links": 2,
       "urls": [
+        "https://mezunkampusu.com.tr/blog/klinik-psikoloji-yuksek-lisans-ucretleri",
         "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
       ],
       "tools": [
@@ -594,12 +589,10 @@
       "id": "MU-03",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi İlahiyat Fakültesi, Bağlarbaşı Yerleşkesi'ndedir.\n\nANAHTAR: Bağlarbaşı Yerleşkesi",
-      "links": 5,
+      "text": "Marmara Üniversitesi İlahiyat Fakültesi, Bağlarbaşı Yerleşkesi'nde yer almaktadır.\n\nANAHTAR: Bağlarbaşı Yerleşkesi",
+      "links": 3,
       "urls": [
         "https://ilahiyat.marmara.edu.tr/fakulte/genel-bilgiler",
-        "https://tr.wikipedia.org/wiki/Marmara_Üniversitesi_İlahiyat_Fakültesi",
-        "https://ilahiyat.marmara.edu.tr/fakulte/tarihce",
         "https://www.marmara.edu.tr/universite/yerleskeler",
         "https://www.marmara.edu.tr/kurumsal-iletisim/marmara-universitesi-tanitim-gunleri-2026"
       ],
@@ -615,7 +608,7 @@
       "id": "KU-03",
       "university": "Koç",
       "topic": "yurt",
-      "text": "Koç Üniversitesi'nin 2026 – 2027 eğitim yılı Güz Dönemi itibariyle Rumeli Feneri Kampüsü içindeki yurt binalarının yatak kapasitesinin 2.563 olması beklenmektedir.\n\nANAHTAR: 2.563",
+      "text": "2026–2027 eğitim yılı Güz Dönemi itibarıyla Koç Üniversitesi Rumeli Feneri Kampüsü içindeki yurt binalarının yatak kapasitesinin 2.563 kişiye ulaşması beklenmektedir.\n\nANAHTAR: 2.563",
       "links": 1,
       "urls": [
         "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/yurtlar"
@@ -632,15 +625,16 @@
       "id": "BILKENT-03",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Merkez Kampüs yurtlarında özel banyolu çift kişilik odanın (2B oda kodu) 2026-2027 bahar yarıyılı kişi başı ücreti 82.108,70 TL'dir.\n\nANAHTAR: 82.108,70 TL",
-      "links": 1,
+      "text": "Bilkent Üniversitesi Merkez Kampüs yurtlarında özel banyo ve tuvaletli çift kişilik (2B) odanın 2026-2027 Bahar Yarıyılı kişi başı ücreti %10 KDV dahil 210.870 TL'dir.\n\nANAHTAR: 210.870 TL",
+      "links": 2,
       "urls": [
-        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler",
+        "https://yurtlar.bilkent.edu.tr/en/dormitory-fees"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Bilkent Merkez Kampüs yurtlarında özel banyolu çift kişilik odanın 2026-2027 bahar yarıyılı kişi başı ücreti kaç TL'dir?",
       "expected": "210870",
       "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
@@ -649,7 +643,7 @@
       "id": "YTU-04",
       "university": "YTÜ",
       "topic": "yurt",
-      "text": "Yıldız Teknik Üniversitesi'nin kendi öğrenci yurtları Davutpaşa Kampüsü'ndedir.\n\nANAHTAR: Davutpaşa Kampüsü",
+      "text": "Yıldız Teknik Üniversitesi'nin kendi öğrenci yurtları Davutpaşa Kampüsü'nde yer almaktadır.\nANAHTAR: Davutpaşa Kampüsü",
       "links": 0,
       "urls": [],
       "tools": [
@@ -664,12 +658,13 @@
       "id": "ITU-04",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İstanbul Teknik Üniversitesi Ayazağa Kız Öğrenci Yurdu toplam 144 öğrenci kapasitelidir.\n\nANAHTAR: 144",
-      "links": 3,
+      "text": "İTÜ Ayazağa Kız Öğrenci Yurdu 144 öğrenci kapasitelidir.\n\nANAHTAR: 144",
+      "links": 4,
       "urls": [
-        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
         "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0",
-        "https://www.instagram.com/p/DN5l7ciiAgr?img_index=2"
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
+        "https://aday.ituimk.org.tr/itude-yurtlar-ve-burslar",
+        "https://www.guncel-egitim.org/istanbul-teknik-universitesi-itu-ogrenci-yurtlari"
       ],
       "tools": [
         "web_search"
@@ -683,7 +678,7 @@
       "id": "ODTU-04",
       "university": "ODTÜ",
       "topic": "yurt",
-      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü'nde yer alan yurtların erkek öğrenci kapasitesi 4152'dir.\n\nANAHTAR: 4152",
+      "text": "ODTÜ Sağlık, Kültür ve Spor Dairesi Başkanlığına bağlı Yurtlar Müdürlüğü bünyesindeki yurtların 2026-2027 eğitim-öğretim yılı erkek öğrenci kapasitesi 4152'dir.\n\nANAHTAR: 4152",
       "links": 1,
       "urls": [
         "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf"
@@ -700,12 +695,11 @@
       "id": "BOUN-04",
       "university": "Boğaziçi",
       "topic": "kampüs",
-      "text": "Boğaziçi Üniversitesi Kilyos Sarıtepe Kampüsü, Kuzey ve Güney kampüslere 34 km uzaklıktadır.\n\nANAHTAR: 34 km",
-      "links": 3,
+      "text": "Boğaziçi Üniversitesi Kilyos Sarıtepe Kampüsü, Kuzey ve Güney kampüslerin 34 km kuzeybatısında yer almaktadır.\n\nANAHTAR: 34 km",
+      "links": 2,
       "urls": [
         "https://www.boun.edu.tr/tr-TR/Content/Kampus_Yasami/Kampusler",
-        "https://sgdb.boun.edu.tr/sites/sgdb.boun.edu.tr/files/sgdbfiles/Ic_Degerlendirme_Raporlari/2019_kurum_ic_degerlendirme_raporu.pdf",
-        "https://tr.wikipedia.org/wiki/Boğaziçi_Üniversitesi_Sarıtepe_Kampüsü"
+        "https://bogazici.edu.tr/tr/campuses"
       ],
       "tools": [
         "web_search"
@@ -719,7 +713,7 @@
       "id": "HU-04",
       "university": "Hacettepe",
       "topic": "yurt",
-      "text": "Hacettepe Üniversitesi Sıhhiye Yerleşkesi Kız Öğrenci Yurdu'nun yatak kapasitesi 1.232'dir.\n\nANAHTAR: 1.232",
+      "text": "Hacettepe Üniversitesi Sıhhiye Yerleşkesi Kız Öğrenci Yurdu'nun yatak kapasitesi 352 odada toplam 1.232'dir.\n\nANAHTAR: 1.232",
       "links": 1,
       "urls": [
         "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
@@ -753,7 +747,7 @@
       "id": "EGE-04",
       "university": "Ege",
       "topic": "ücret",
-      "text": "Ege Üniversitesi 2026-2027 katkı payı ve öğrenim ücretleri Halk Bankası şubelerinden, ATM'lerinden veya OBYS'den sanal pos ile yatırılabilmektedir.\n\nANAHTAR: Halk Bankası",
+      "text": "Ege Üniversitesi 2026-2027 eğitim-öğretim yılı katkı payı ve öğrenim ücretleri Halk Bankası şubelerinden veya ATM'lerinden öğrenci numarası belirtilerek ya da OBYS üzerinden sanal pos ile yatırılabilmektedir.\n\nANAHTAR: Halk Bankası",
       "links": 1,
       "urls": [
         "https://oidb.ege.edu.tr/files/oidb/icerik/2026_2027_onlisans_lisans_katki_payi_ogrenim_ucreti.pdf"
@@ -770,13 +764,12 @@
       "id": "MU-04",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi Spor Bilimleri Fakültesi, Anadoluhisarı Yerleşkesi'ndedir.\nANAHTAR: Anadoluhisarı Yerleşkesi",
-      "links": 4,
+      "text": "Marmara Üniversitesi Spor Bilimleri Fakültesi, Anadolu Hisarı Yerleşkesi'ndedir.\n\nANAHTAR: Anadolu Hisarı Yerleşkesi",
+      "links": 3,
       "urls": [
-        "https://meobs.marmara.edu.tr/ProgramTanitim/spor-bilimleri-fakultesi/beden-egitimi-ve-spor-ogretmenligi-1093-807-0",
-        "https://aday.marmara.edu.tr/spor-bilimleri-fakultesi",
+        "https://www.marmara.edu.tr/kurumsal-iletisim/marmara-universitesi-tanitim-gunleri-2026",
         "https://sporbilimleri.marmara.edu.tr/en/contact",
-        "https://avesis.marmara.edu.tr/yayin/ee98dfe0-fc3d-4f03-883d-963df7c7afcd/spor-yonetiminde-secme-konular-i/document.pdf"
+        "https://meobs.marmara.edu.tr/ProgramTanitim/spor-bilimleri-fakultesi/antrenorluk-egitimi-1092-806-0"
       ],
       "tools": [
         "web_search"
@@ -790,12 +783,11 @@
       "id": "KU-04",
       "university": "Koç",
       "topic": "kütüphane",
-      "text": "Koç Üniversitesi'nin ana kütüphanesi Suna Kıraç Kütüphanesi'dir. Kaynaklarda 7/24 hizmet veren kütüphane olarak ise İstanbul Teknik Üniversitesi Mustafa İnan Kütüphanesi belirtilmiştir.\n\nANAHTAR: Suna Kıraç Kütüphanesi",
-      "links": 3,
+      "text": "Koç Üniversitesi'nin ana kütüphanesinin adı Suna Kıraç Kütüphanesi'dir.\nANAHTAR: Suna Kıraç Kütüphanesi",
+      "links": 2,
       "urls": [
-        "https://library.ku.edu.tr",
-        "https://libguides.ku.edu.tr/ilsw_2025/whatishappening",
-        "https://nek.istanbul.edu.tr/ekos/TEZ/ET000363.pdf"
+        "https://library.ku.edu.tr/ku",
+        "https://libguides.ku.edu.tr/c.php?g=730252&p=5323308"
       ],
       "tools": [
         "web_search"
@@ -809,15 +801,16 @@
       "id": "BILKENT-04",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Üniversitesi Doğu Kampüs yurtlarında standart tek kişilik odanın (D1S oda kodu) 2026-2027 akademik yılı bahar yarıyılı ücreti %10 KDV dahil 24.166,675 TL'dir.\n\nANAHTAR: 24.166,675 TL",
-      "links": 1,
+      "text": "Bilkent Üniversitesi Doğu Kampüs yurtlarında standart tek kişilik odanın (D1S) 2026-2027 akademik yılı bahar yarıyılı ücreti kişi başı (%10 KDV dahil) 166.675 TL'dir.\n\nANAHTAR: 166.675 TL",
+      "links": 2,
       "urls": [
-        "https://yurtlar.bilkent.edu.tr/tr/ucretler"
+        "https://yurtlar.bilkent.edu.tr/tr/ucretler",
+        "https://yurtlar.bilkent.edu.tr/en/dormitory-fees"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Bilkent Doğu Kampüs yurtlarında standart tek kişilik odanın 2026-2027 bahar yarıyılı ücreti kaç TL'dir?",
       "expected": "166675",
       "source_url": "https://yurtlar.bilkent.edu.tr/tr/ucretler"
@@ -826,10 +819,12 @@
       "id": "YTU-05",
       "university": "YTÜ",
       "topic": "yurt",
-      "text": "Yıldız Teknik Üniversitesi'nin resmî sitesindeki en güncel bilgilere göre, Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Kız Yurdu'nda odalar 3 kişiliktir.\nANAHTAR: 3",
-      "links": 1,
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan Çağdaş Yaşam Sennur Selçuk Öztap Öğrenci Yurdu'nda odalar 3 kişiliktir (eski bilgilere göre 4 kişilik olarak da belirtilmiştir).\n\nANAHTAR: 3 kişilik",
+      "links": 3,
       "urls": [
-        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme"
+        "https://barinma.yildiz.edu.tr/sayfa/5",
+        "https://www.yildiz.edu.tr/kampus/konaklama-yeme-icme",
+        "https://www.yildiz.edu.tr/en/en/en/campus/campus-life/accommodation-food-and-drink"
       ],
       "tools": [
         "web_search"
@@ -843,13 +838,10 @@
       "id": "ITU-05",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İstanbul Teknik Üniversitesi Ferhunde Birkan Kız Öğrenci Yurdu 360 öğrenci kapasitelidir.\nANAHTAR: 360",
-      "links": 4,
+      "text": "İTÜ Yurtlar ve Burslar Ofisi tanıtım kataloğuna göre Ferhunde Birkan Kız Öğrenci Yurdu toplam 360 öğrenci kapasitelidir.\n\nANAHTAR: 360",
+      "links": 1,
       "urls": [
-        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0",
-        "https://aday.ituimk.org.tr/itude-yurtlar-ve-burslar",
-        "https://www.guncel-egitim.org/istanbul-teknik-universitesi-itu-ogrenci-yurtlari",
-        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurtlarkatalog.pdf?sfvrsn=0"
+        "https://yurtburs.itu.edu.tr/docs/librariesprovider174/default-document-library/yurt-ofisi-tanitim-katalogu.pdf?sfvrsn=0"
       ],
       "tools": [
         "web_search"
@@ -863,9 +855,10 @@
       "id": "ODTU-05",
       "university": "ODTÜ",
       "topic": "yurt",
-      "text": "ODTÜ Faika Demiray Yurdu'nda 154 adet quadruple (4 kişilik) ve 6 adet double (2 kişilik) oda bulunmaktadır.\n\nANAHTAR: 2 ve 4 kişilik",
-      "links": 1,
+      "text": "ODTÜ Faika Demiray Yurdu'nda odalar genel olarak 4 kişiliktir (ayrıca yurtta 154 adet 4 kişilik ve 6 adet 2 kişilik oda bulunmaktadır).\n\nANAHTAR: 4",
+      "links": 2,
       "urls": [
+        "https://yurtlar.metu.edu.tr/sites/yurtlar.metu.edu.tr/files/2026-2027_basvuru_ve_kayit_kilavuzu.pdf",
         "https://yurtlar.metu.edu.tr/en/faika-demiray-dormitory"
       ],
       "tools": [
@@ -880,7 +873,7 @@
       "id": "BOUN-05",
       "university": "Boğaziçi",
       "topic": "kampüs",
-      "text": "Boğaziçi Üniversitesi'nde hazırlık eğitimi Asya kıyısında bulunan Anadolu Hisarı Kampüsü'nde verilmektedir.\n\nANAHTAR: Anadolu Hisarı Kampüsü",
+      "text": "Boğaziçi Üniversitesi'nde hazırlık eğitimi, Boğaz'ın Asya kıyısında bulunan Anadolu Hisarı Kampüsü'nde verilmektedir.\n\nANAHTAR: Anadolu Hisarı Kampüsü",
       "links": 1,
       "urls": [
         "https://www.boun.edu.tr/tr-TR/Content/Kampus_Yasami/Kampusler"
@@ -897,7 +890,7 @@
       "id": "HU-05",
       "university": "Hacettepe",
       "topic": "yurt",
-      "text": "Hacettepe Üniversitesi Beytepe Yerleşkesi Erkek Öğrenci Yurdu'nun yatak kapasitesi 1396 öğrencidir.\n\nANAHTAR: 1396",
+      "text": "Hacettepe Üniversitesi Beytepe Yerleşkesi Erkek Öğrenci Yurdu, 349 odada toplam 1.396 yatak (öğrenci) kapasitesine sahiptir.\n\nANAHTAR: 1396",
       "links": 2,
       "urls": [
         "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
@@ -915,7 +908,7 @@
       "id": "AU-05",
       "university": "Ankara",
       "topic": "ücret",
-      "text": "Ankara Üniversitesi Kızılcahamam Abdulkadir Özcan Erkek Öğrenci Evi'nde 2026-2027 dönemi için iki kişilik odanın kişi başı aylık ücreti 2.160 TL'dir.\n\nANAHTAR: 2.160 TL",
+      "text": "Ankara Üniversitesi Kızılcahamam Abdulkadir Özcan Erkek Öğrenci Evi'nde iki kişilik odanın kişi başı aylık ücreti 2.160 TL'dir.\n\nANAHTAR: 2.160 TL",
       "links": 1,
       "urls": [
         "https://sks.ankara.edu.tr/ogrenci-evleri-ucretleri"
@@ -932,7 +925,7 @@
       "id": "EGE-05",
       "university": "Ege",
       "topic": "tarihçe",
-      "text": "Ege Üniversitesi'nin kuruluşu hakkındaki kanun 1955 yılında yayımlanmıştır.\n\nANAHTAR: 1955",
+      "text": "Ege Üniversitesi'nin kuruluş kanunu olan 6595 sayılı kanun 20 Mayıs 1955 tarihinde yayımlanmıştır.\n\nANAHTAR: 1955",
       "links": 5,
       "urls": [
         "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
@@ -953,11 +946,11 @@
       "id": "MU-05",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi Güzel Sanatlar Fakültesi Acıbadem Yerleşkesi'ndedir.\n\nANAHTAR: Acıbadem Yerleşkesi",
+      "text": "Marmara Üniversitesi Güzel Sanatlar Fakültesi, Acıbadem Yerleşkesi'ndedir.\n\nANAHTAR: Acıbadem Yerleşkesi",
       "links": 2,
       "urls": [
-        "https://gsf.marmara.edu.tr/fakulte/genel-bilgiler",
-        "https://gsf.marmara.edu.tr/notice/mugsf-ozel-yetenek-giris-sinavlari-yerlestirme-sonuclari"
+        "https://www.marmara.edu.tr/universite/yerleskeler",
+        "https://eczacilik.marmara.edu.tr/dosya/ecz/Duyuru/2026/mezuniyet%202026/Marmara%20%C3%9Cniversitesi%20Tercih%20Rehberi/MU%CC%88TercihRehberi2026_1.pdf"
       ],
       "tools": [
         "web_search"
@@ -971,11 +964,11 @@
       "id": "KU-05",
       "university": "Koç",
       "topic": "kütüphane",
-      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nin metinlerde belirtilen koltuk / oturma kapasitesi kaynaklara göre 915'tir.\n\nANAHTAR: 915",
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nde 915 koltuk bulunmaktadır.\n\nANAHTAR: 915",
       "links": 2,
       "urls": [
         "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
-        "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi"
+        "https://en.wikipedia.org/wiki/Ko%C3%A7_University_Suna_K%C4%B1ra%C3%A7_Library"
       ],
       "tools": [
         "web_search"
@@ -989,10 +982,14 @@
       "id": "BILKENT-05",
       "university": "Bilkent",
       "topic": "tarihçe",
-      "text": "Bilkent Üniversitesi 20 Ekim 1984 tarihinde kurulmuştur.\n\nANAHTAR: 1984",
-      "links": 1,
+      "text": "Bilkent Üniversitesi, İhsan Doğramacı Vakıfları kararıyla 20 Ekim 1984 tarihinde kurulmuştur.\n\nANAHTAR: 1984",
+      "links": 5,
       "urls": [
-        "https://catalog.bilkent.edu.tr/general/history.html"
+        "https://catalog.bilkent.edu.tr/general/history.html",
+        "https://w3.bilkent.edu.tr/bilkent/historical-background",
+        "http://iaed.bilkent.edu.tr?page_id=31",
+        "https://w3.bilkent.edu.tr/tr/tarihce",
+        "https://catalog.bilkent.edu.tr/catalog_archive/2011-2012_Catalog.pdf"
       ],
       "tools": [
         "web_search"
@@ -1006,16 +1003,13 @@
       "id": "YTU-06",
       "university": "YTÜ",
       "topic": "yemekhane",
-      "text": "Yıldız Teknik Üniversitesi yemekhaneleri eğitim-öğretim dönemi boyunca günlük yaklaşık 10.000 kişiye (öğrenci ve çalışana) hizmet vermektedir.\n\nANAHTAR: 10.000",
-      "links": 2,
-      "urls": [
-        "http://www.beslenme.yildiz.edu.tr/sayfa/3",
-        "https://www.yildiz.edu.tr/kampus/kampus-yasami/konaklama-yeme-icme"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
-      "correct": true,
+      "correct": false,
       "question": "YTÜ yemekhaneleri eğitim-öğretim döneminde günde kaç kişiye hizmet veriyor?",
       "expected": "10000|10 bin|on bin",
       "source_url": "http://yildiz.edu.tr/kampus/konaklama-yeme-icme"
@@ -1024,7 +1018,7 @@
       "id": "ITU-06",
       "university": "İTÜ",
       "topic": "yurt",
-      "text": "İTÜ yurt kontenjanlarının %75'i üniversiteyi yeni kazanan lisans ve ön lisans öğrencilerine ayrılmaktadır.\n\nANAHTAR: %75",
+      "text": "İTÜ yurt kontenjanlarının %75’i ilgili yıl üniversiteyi yeni kazanan lisans ve ön lisans öğrencilerine ayrılmaktadır.\n\nANAHTAR: %75",
       "links": 1,
       "urls": [
         "https://yurtkayit.itu.edu.tr"
@@ -1060,16 +1054,13 @@
       "id": "BOUN-06",
       "university": "Boğaziçi",
       "topic": "kütüphane",
-      "text": "Boğaziçi Üniversitesi merkez kütüphanesi Kuzey Kampüs'te bulunmaktadır.\n\nANAHTAR: Kuzey Kampüs",
-      "links": 2,
-      "urls": [
-        "https://library.bogazici.edu.tr/tr/sikca-sorulan-sorular-0",
-        "https://intl.bogazici.edu.tr/campus-life"
-      ],
+      "text": "Bebek Kampüsü'nde kütüphane bulunduğu belirtilmektedir.\n\nANAHTAR: Bebek Kampüsü",
+      "links": 0,
+      "urls": [],
       "tools": [
-        "web_search"
+        "search_campus"
       ],
-      "correct": true,
+      "correct": false,
       "question": "Boğaziçi Üniversitesi merkez kütüphanesi hangi kampüstedir?",
       "expected": "Kuzey",
       "source_url": "https://library.bogazici.edu.tr/tr/pages/kutuphanenin-tarihcesi/4797"
@@ -1078,12 +1069,11 @@
       "id": "HU-06",
       "university": "Hacettepe",
       "topic": "yurt",
-      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu 928 öğrenciye barınma imkânı sağlamaktadır.\nANAHTAR: 928",
-      "links": 3,
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu, 232 odada toplam 928 öğrenciye barınma imkânı sağlamaktadır.\n\nANAHTAR: 928",
+      "links": 2,
       "urls": [
         "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
-        "https://sksdb.hacettepe.edu.tr/bidbnew/post.php?id=16&title=beytepe-ogrenci-yurtlari",
-        "https://hacettepe.edu.tr/yerleskedeyasam/barinma"
+        "https://sksdb.hacettepe.edu.tr/bidbnew/post.php?id=16&title=beytepe-ogrenci-yurtlari"
       ],
       "tools": [
         "web_search"
@@ -1097,11 +1087,12 @@
       "id": "AU-06",
       "university": "Ankara",
       "topic": "yurt",
-      "text": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi 12.10.1999 tarihinde hizmete girmiştir.\n\nANAHTAR: 1999",
-      "links": 2,
+      "text": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi 12 Ekim 1999 tarihinde hizmete girmiştir.\n\nANAHTAR: 1999",
+      "links": 3,
       "urls": [
         "https://sks.ankara.edu.tr/cumhuriyet-ogrenci-evi",
-        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+        "https://sks.ankara.edu.tr/ogrenci-evlermiz",
+        "https://www.law.ankara.edu.tr/hizmetler"
       ],
       "tools": [
         "web_search"
@@ -1115,14 +1106,13 @@
       "id": "EGE-06",
       "university": "Ege",
       "topic": "tarihçe",
-      "text": "Ege Üniversitesi'nin 1955 yılında kurulan ilk iki fakültesi Tıp Fakültesi ve Ziraat Fakültesi'dir.\n\nANAHTAR: Tıp ve Ziraat Fakülteleri",
-      "links": 5,
+      "text": "Ege Üniversitesi'nin 1955 yılında kurulan ilk iki fakültesi Tıp Fakültesi ve Ziraat Fakültesi'dir.\n\nANAHTAR: Tıp Fakültesi ve Ziraat Fakültesi",
+      "links": 4,
       "urls": [
         "https://ege.edu.tr/files/ogrencininelkitabi2013.pdf",
         "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
-        "https://obys.ege.edu.tr/ogrenci/ebp/tr/genel-tanitim.htm",
         "https://sbf.ege.edu.tr/files/sbf/icerik/kurum_geri_bil_rap_2017.pdf",
-        "https://ebp.ege.edu.tr"
+        "https://ataturkansiklopedisi.gov.tr/detay/1011/Ege-%C3%9Cniversitesi-(20-May%C4%B1s-1955)"
       ],
       "tools": [
         "web_search"
@@ -1136,7 +1126,7 @@
       "id": "MU-06",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi Mimarlık ve Tasarım Fakültesi, Mehmet Genç Külliyesi'nde yer almaktadır.\n\nANAHTAR: Mehmet Genç Külliyesi",
+      "text": "Marmara Üniversitesi Mimarlık ve Tasarım Fakültesi Mehmet Genç Külliyesi'nde yer almaktadır.\n\nANAHTAR: Mehmet Genç Külliyesi",
       "links": 3,
       "urls": [
         "https://meobs.marmara.edu.tr/ProgramTanitim/mimarlik-ve-tasarim-fakultesi/mimarlik-ingilizce-1334-979-0",
@@ -1155,11 +1145,10 @@
       "id": "KU-06",
       "university": "Koç",
       "topic": "kütüphane",
-      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'nde, kütüphanenin sunduğu kaynaklara ve kampüs bilgilerine göre farklı kaynaklarda belirtilen sayılar değişmekle birlikte (örneğin bazı sayfalarda 15, bazılarında 18 adet olduğu ifade edilmektedir), son güncel verilere ve kaynaklara dayanarak grupta belirtilen detaylar yer alır.\n\nANAHTAR: 15",
-      "links": 4,
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi ile ilgili resmî sayfalarda grup çalışma odası sayısı 15 veya 18 olarak belirtilmektedir.\n\nANAHTAR: 15 veya 18",
+      "links": 3,
       "urls": [
         "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
-        "https://libguides.ku.edu.tr/skl-yeni-ogrenci-destek-programi/tanitim",
         "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi",
         "https://adaylar.ku.edu.tr/koc-universitesinde-yasam/kampus-olanaklari"
       ],
@@ -1175,7 +1164,7 @@
       "id": "BILKENT-06",
       "university": "Bilkent",
       "topic": "tarihçe",
-      "text": "Bilkent Üniversitesi'nin kurucusu Prof. İhsan Doğramacı'dır.\n\nANAHTAR: İhsan Doğramacı",
+      "text": "Bilkent Üniversitesi, İhsan Doğramacı (Prof. İhsan Doğramacı) tarafından kurulmuştur.\n\nANAHTAR: İhsan Doğramacı",
       "links": 4,
       "urls": [
         "http://iaed.bilkent.edu.tr?page_id=31",
@@ -1195,12 +1184,12 @@
       "id": "YTU-07",
       "university": "YTÜ",
       "topic": "kampüs",
-      "text": "Davutpaşa Kışlası, 1999 yılında Yıldız Teknik Üniversitesi'ne (YTÜ) devredilmiştir.\n\nANAHTAR: 1999",
+      "text": "Davutpaşa Kışlası, 1999 yılında Yıldız Teknik Üniversitesi'nin (YTÜ) mülkiyetine verilmiştir.\n\nANAHTAR: 1999",
       "links": 3,
       "urls": [
-        "https://tanitim.yildiz.edu.tr/sayfa/kampusler.html",
-        "http://www.eory.yildiz.edu.tr/universite/haberler/iki-asirlik-hafiza-gun-yuzune-cikti-davutpasa-kislasinin-200-yillik-seruveni",
-        "https://www.instagram.com/p/DSnFkneDE2Z"
+        "https://www.yildiz.edu.tr/universite/universitelerimiz/kampusler",
+        "https://www.yildiz.edu.tr/universite/universitemiz/kampusler",
+        "https://tanitim.yildiz.edu.tr/sayfa/kampusler.html"
       ],
       "tools": [
         "web_search"
@@ -1214,7 +1203,7 @@
       "id": "ITU-07",
       "university": "İTÜ",
       "topic": "ücret",
-      "text": "İstanbul Teknik Üniversitesi (İTÜ) Gölet Öğrenci Yurtları'nda 2026-2027 eğitim-öğretim yılı için 1 kişilik suit odanın aylık aidatı 16.000,00 ₺'dir.\n\nANAHTAR: 16.000,00 ₺",
+      "text": "İTÜ Gölet Öğrenci Yurtları'nda 1 kişilik suit odanın 2026-2027 eğitim-öğretim yılındaki aylık aidatı 16.000,00 ₺'dir.\n\nANAHTAR: 16.000,00 ₺",
       "links": 1,
       "urls": [
         "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
@@ -1231,7 +1220,7 @@
       "id": "ODTU-07",
       "university": "ODTÜ",
       "topic": "tarihçe",
-      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), 15 Kasım 1956 tarihinde eğitime başlamıştır.\n\nANAHTAR: 1956",
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), 15 Kasım 1956 tarihinde \"Orta Doğu Yüksek Teknoloji Enstitüsü\" adıyla eğitime başlamıştır.\n\nANAHTAR: 1956",
       "links": 1,
       "urls": [
         "https://www.metu.edu.tr/tr/tarihce"
@@ -1263,7 +1252,7 @@
       "id": "HU-07",
       "university": "Hacettepe",
       "topic": "yurt",
-      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu'nda standart odalar 4 kişiliktir.\n\nANAHTAR: 4 kişilik",
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu'nda standart odalar 4 kişiliktir.\nANAHTAR: 4",
       "links": 2,
       "urls": [
         "https://universitem.hacettepe.edu.tr/barinma_olanaklari",
@@ -1281,11 +1270,11 @@
       "id": "AU-07",
       "university": "Ankara",
       "topic": "yurt",
-      "text": "Ankara Üniversitesi Cumhuriyet Öğrenci Evi; ana binasında 186 kişilik, ek hizmet binasında ise 74 kişilik kapasiteye sahiptir.\n\nANAHTAR: 186",
+      "text": "Ankara Üniversitesi Sağlık Kültür ve Spor Daire Başkanlığı verilerine göre Cumhuriyet Öğrenci Evi 172 kişilik kapasiteye sahiptir (bazı eski fakülte tanıtım sayfalarında bu sayı 216 olarak geçmektedir).\n\nANAHTAR: 172",
       "links": 2,
       "urls": [
-        "https://sks.ankara.edu.tr/cumhuriyet-ogrenci-evi",
-        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+        "https://www.law.ankara.edu.tr/hizmetler",
+        "https://sks.ankara.edu.tr/cumhuriyet-ogrenci-evi"
       ],
       "tools": [
         "web_search"
@@ -1299,14 +1288,13 @@
       "id": "EGE-07",
       "university": "Ege",
       "topic": "tarihçe",
-      "text": "1982 yılında Ege Üniversitesi'nin ikiye bölünmesiyle Dokuz Eylül Üniversitesi kurulmuştur.\n\nANAHTAR: Dokuz Eylül Üniversitesi",
-      "links": 5,
+      "text": "1982 yılında Ege Üniversitesi'nin bölünmesiyle Dokuz Eylül Üniversitesi kurulmuştur.\n\nANAHTAR: Dokuz Eylül Üniversitesi",
+      "links": 4,
       "urls": [
-        "https://www.ege.edu.tr/tr-1/dunden_bugune_ege_universitesi.html",
+        "https://70yil.ege.edu.tr/tarihce.html",
         "https://mezun.ege.edu.tr/tr-946/gecmisimiz.html",
-        "https://hukuk.deu.edu.tr/fakultemiz/tarihce/kisa-tarihce",
-        "https://ege.edu.tr/files/ogrencininelkitabi2013.pdf",
-        "https://egekitap.ege.edu.tr/files/elkitabi15-16/files/assets/common/downloads/publication.pdf"
+        "https://obys.ege.edu.tr/ogrenci/ebp/index.html",
+        "https://ege.edu.tr/files/ogrencininelkitabi2013.pdf"
       ],
       "tools": [
         "web_search"
@@ -1320,13 +1308,13 @@
       "id": "MU-07",
       "university": "Marmara",
       "topic": "kampüs",
-      "text": "Marmara Üniversitesi'nin alan itibarıyla en büyük yerleşkesi Recep Tayyip Erdoğan Külliyesi'dir.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi",
-      "links": 1,
+      "text": "Marmara Üniversitesi'nin yerleşkeleri içinde alan itibarıyla en büyüğü 2.637.169 m² yüzölçümü ile Recep Tayyip Erdoğan Külliyesi'dir.\n\nANAHTAR: Recep Tayyip Erdoğan Külliyesi",
+      "links": 2,
       "urls": [
-        "https://www.marmara.edu.tr/universite/yerleskeler"
+        "http://www.marmara.edu.tr/universite/yerleskeler",
+        "https://mmm.marmara.edu.tr?p=677"
       ],
       "tools": [
-        "search_campus",
         "web_search"
       ],
       "correct": true,
@@ -1338,14 +1326,10 @@
       "id": "KU-07",
       "university": "Koç",
       "topic": "kütüphane",
-      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'ndeki grup çalışma odaları 6 kişi kapasitelidir.\n\nANAHTAR: 6 kişi",
-      "links": 5,
+      "text": "Koç Üniversitesi Suna Kıraç Kütüphanesi'ndeki grup çalışma odaları altı (6) kişi kapasitelidir.\n\nANAHTAR: 6 kişilik",
+      "links": 1,
       "urls": [
-        "https://libguides.ku.edu.tr/skl-fye-program/introduction",
-        "https://libguides.ku.edu.tr/skl-yeni-ogrenci-destek-programi/tanitim",
-        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
-        "https://adaylar.ku.edu.tr/koc-universitesinde-yasam/kampus-olanaklari",
-        "https://registrar.ku.edu.tr/suna-kirac-kutuphanesi"
+        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular"
       ],
       "tools": [
         "web_search"
@@ -1359,11 +1343,11 @@
       "id": "BILKENT-07",
       "university": "Bilkent",
       "topic": "yurt",
-      "text": "Bilkent Üniversitesi yurtları, sayfalardaki güncel verilere göre yaklaşık 4.800 ila 4.904 öğrenciye ev sahipliği yapmaktadır.\n\nANAHTAR: 4.800 - 4.904",
+      "text": "Bilkent Üniversitesi yurtları 4.904 (veya yaklaşık 4.800) öğrenciye ev sahipliği yapmaktadır.\n\nANAHTAR: 4.904",
       "links": 3,
       "urls": [
-        "http://www.yurtlar.bilkent.edu.tr",
         "https://yurtlar.bilkent.edu.tr/tr/yurtlar",
+        "http://www.yurtlar.bilkent.edu.tr",
         "https://yurtlar.bilkent.edu.tr/tr/sikca-sorulan-sorular"
       ],
       "tools": [
@@ -1378,15 +1362,16 @@
       "id": "YTU-08",
       "university": "YTÜ",
       "topic": "kampüs",
-      "text": "Yıldız Teknik Üniversitesi'ne ait Davutpaşa Kampüsü'ndeki Davutpaşa Kışlası, Sultan II. Mahmud’un askeri reformları çerçevesinde 1826 yılında inşasına başlanarak bir yıl içinde tamamlanmış bir askerî yapıdır. Kaynaklarda kışlanın mimarına dair doğrudan bir isim tahmin edilmemekte; yapının bizzat II. Mahmud dönemi askerî reformları kapsamında inşa ettirildiği bilgisi yer almaktadır.\n\nANAHTAR: II. Mahmud dönemi askerî reformları",
-      "links": 1,
+      "text": "Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde yer alan tarihi Davutpaşa Kışlası'nın mimarının Krikor Balyan olduğu tahmin edilmektedir.\n\nANAHTAR: Krikor Balyan",
+      "links": 2,
       "urls": [
-        "https://www.yildiz.edu.tr/universite/haberler/davutpasa-kislasinin-200-yillik-hafizasi-fotograflarla-canlaniyor"
+        "https://www.ytukampus.com/konu/yildiz-teknik-universitesi-tarihce",
+        "http://www.yildiz.edu.tr/en/en/en/university/our-university/campuses"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "YTÜ Davutpaşa Kampüsü'ndeki tarihi kışlanın mimarının kim olduğu tahmin ediliyor?",
       "expected": "Balyan",
       "source_url": "https://www.yildiz.edu.tr/universite/universitelerimiz/kampusler"
@@ -1395,7 +1380,7 @@
       "id": "ITU-08",
       "university": "İTÜ",
       "topic": "ücret",
-      "text": "İTÜ Verda Üründül Kız Öğrenci Yurdu'nda 3 kişilik odanın 2026-2027 eğitim-öğretim yılı aylık aidatı 3.850,00 TL'dir.\n\nANAHTAR: 3.850,00 ₺",
+      "text": "İTÜ Verda Üründül Kız Öğrenci Yurdu'nda 3 kişilik odanın 2026-2027 eğitim-öğretim yılı aylık aidatı 3.850,00 ₺'dir.\n\nANAHTAR: 3.850,00 ₺",
       "links": 1,
       "urls": [
         "https://yurtburs.itu.edu.tr/yurt/yurt-ucretleri"
@@ -1412,13 +1397,11 @@
       "id": "ODTU-08",
       "university": "ODTÜ",
       "topic": "tarihçe",
-      "text": "Orta Doğu Teknik Üniversitesi, 15 Kasım 1956 tarihinde \"Orta Doğu Yüksek Teknoloji Enstitüsü\" adıyla eğitime başlamıştır.\n\nANAHTAR: Orta Doğu Yüksek Teknoloji Enstitüsü",
-      "links": 5,
+      "text": "ODTÜ, 15 Kasım 1956 tarihinde \"Orta Doğu Yüksek Teknoloji Enstitüsü\" adıyla eğitime başlamıştır.\n\nANAHTAR: Orta Doğu Yüksek Teknoloji Enstitüsü",
+      "links": 3,
       "urls": [
         "https://www.facebook.com/MiddleEastTechnicalUniversity/photos/odt%C3%BC-15-kas%C4%B1m-1956-tarihinde-orta-do%C4%9Fu-y%C3%BCksek-teknoloji-enstit%C3%BCs%C3%BC-ad%C4%B1yla-e%C4%9Fitime/984051440416800",
-        "https://www.elektrikport.com/universite/orta-dogu-teknik-universitesi-tercih-rehberi/12145",
         "http://odtuebi.com.tr/genel-bilgiler",
-        "https://www.youtube.com/watch?v=Aa8y3H99Faw",
         "https://60yil.metu.edu.tr/odtu-hakkinda"
       ],
       "tools": [
@@ -1433,11 +1416,11 @@
       "id": "BOUN-08",
       "university": "Boğaziçi",
       "topic": "kütüphane",
-      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden lisans öğrencileri en fazla 10 kitap ödünç alabilir.\n\nANAHTAR: 10",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden lisans öğrencileri toplamda 21 gün süreyle en fazla 10 kitap ödünç alabilmektedir.\n\nANAHTAR: 10",
       "links": 2,
       "urls": [
         "https://library.bogazici.edu.tr/tr/pages/sss/4837",
-        "https://library.bogazici.edu.tr/tr/node/100022910"
+        "https://library.bogazici.edu.tr/tr/kullanici-islemleri"
       ],
       "tools": [
         "web_search"
@@ -1451,13 +1434,16 @@
       "id": "HU-08",
       "university": "Hacettepe",
       "topic": "yurt",
-      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu, Hacettepe Üniversitesi Beytepe Kampüsü içerisinde yer almaktadır.\n\nANAHTAR: Beytepe Kampüsü",
-      "links": 0,
-      "urls": [],
-      "tools": [
-        "search_campus"
+      "text": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu, Süleyman Sağlam Öğrenci Kasabası’nda yer almaktadır.\n\nANAHTAR: Süleyman Sağlam Öğrenci Kasabası",
+      "links": 1,
+      "urls": [
+        "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
       ],
-      "correct": false,
+      "tools": [
+        "search_campus",
+        "web_search"
+      ],
+      "correct": true,
       "question": "Hacettepe Üniversitesi Beytepe Kız Öğrenci Yurdu hangi öğrenci kasabasında yer alır?",
       "expected": "Süleyman Sağlam",
       "source_url": "https://universitem.hacettepe.edu.tr/barinma_olanaklari"
@@ -1466,13 +1452,14 @@
       "id": "AU-08",
       "university": "Ankara",
       "topic": "yurt",
-      "text": "Ankara Üniversitesi Milli Piyango Öğrenci Evi, Ankara Üniversitesi Cebeci Kampüsü içerisinde yer almaktadır.\n\nANAHTAR: Cebeci Kampüsü",
+      "text": "Ankara Üniversitesi Milli Piyango Öğrenci Evi, Cebeci Kampüsü'nde yer almaktadır (ayrıca Gölbaşı 50. Yıl Yerleşkesi'nde bir ek hizmet binası bulunmaktadır).\n\nANAHTAR: Cebeci Kampüsü",
       "links": 2,
       "urls": [
-        "https://www.law.ankara.edu.tr/hizmetler",
-        "https://sks.ankara.edu.tr/ogrenci-evlermiz"
+        "https://sks.ankara.edu.tr/ogrenci-evlermiz",
+        "https://www.erasmus.ankara.edu.tr/en/housing"
       ],
       "tools": [
+        "search_campus",
         "web_search"
       ],
       "correct": true,
@@ -1484,7 +1471,7 @@
       "id": "EGE-08",
       "university": "Ege",
       "topic": "kampüs",
-      "text": "Ege Üniversitesi´nde 2023 yılı itibarıyla 19 fakülte bulunmaktadır.\n\nANAHTAR: 19",
+      "text": "Ege Üniversitesi'nde 2023 yılı itibarıyla 19 fakülte bulunmaktadır.\n\nANAHTAR: 19",
       "links": 1,
       "urls": [
         "https://70yil.ege.edu.tr/tarihce.html"
@@ -1501,10 +1488,11 @@
       "id": "MU-08",
       "university": "Marmara",
       "topic": "yurt",
-      "text": "Marmara Üniversitesi Mehmet Genç Külliyesi'nde 1 kız ve 1 erkek öğrenci yurdu olmak üzere toplam 2 öğrenci yurdu hizmet vermektedir.\nANAHTAR: 2",
-      "links": 3,
+      "text": "Marmara Üniversitesi Mehmet Genç Külliyesi'nde 1 kız ve 1 erkek öğrenci yurdu olmak üzere toplam 2 öğrenci yurdu hizmet vermektedir.\n\nANAHTAR: 2",
+      "links": 4,
       "urls": [
         "https://sks.marmara.edu.tr/iletisim/sikca-sorulan-sorular/ogrenci-yurtlari",
+        "https://sustainability.marmara.edu.tr/surdurulebilir-kampus/surdurulebilir-sehir-ve-peyzaj/surdurulebilir-barinma",
         "http://www.marmara.edu.tr/kampuste-yasam/barinma/yurtlar",
         "https://sks.marmara.edu.tr/hizmetlerimiz/barinma-hizmetleri"
       ],
@@ -1521,13 +1509,10 @@
       "university": "Koç",
       "topic": "kampüs",
       "text": "Koç Üniversitesi ana kampüsündeki kapalı spor salonu 2.000 izleyici oturma kapasitesine sahiptir.\n\nANAHTAR: 2.000",
-      "links": 5,
+      "links": 2,
       "urls": [
-        "https://www.ku.edu.tr/kesfet/hakkimizda/idari-birimler/ogrenci-dekanligi/spor-koordinatorlugu",
-        "https://adaylar.ku.edu.tr/sikca-sorulan-sorular/kampus-ile-ilgili-sorular",
         "https://www.ku.edu.tr/kesfet/hakkimizda/idari-birimler/ogrenci-dekanligi/spor-koordinatorlugu/tesisler",
-        "https://facultyguide.ku.edu.tr/tr/kampuste-yasam/spor-olanaklari",
-        "https://www.ku.edu.tr/en/explore/about-us/administrative-offices/dean-of-students/sport-center/facilities"
+        "https://facultyguide.ku.edu.tr/tr/kampuste-yasam/spor-olanaklari"
       ],
       "tools": [
         "web_search"
@@ -1541,11 +1526,11 @@
       "id": "BILKENT-08",
       "university": "Bilkent",
       "topic": "yurt",
-      "text": "Bilkent Üniversitesi yurtları 26 binadan oluşmaktadır.\n\nANAHTAR: 26",
+      "text": "Bilkent Üniversitesi resmî Yurtlar Müdürlüğü sayfalarında yurtların 26 (bazı sayfalarda 25) binadan oluştuğu belirtilmektedir.\n\nANAHTAR: 26",
       "links": 3,
       "urls": [
+        "https://yurtlar.bilkent.edu.tr/tr/yurtlar",
         "http://www.yurtlar.bilkent.edu.tr",
-        "https://physics.bilkent.edu.tr/prospective-students",
         "http://yurtlar.bilkent.edu.tr/tr/sikca-sorulan-sorular"
       ],
       "tools": [
@@ -1560,7 +1545,7 @@
       "id": "YTU-09",
       "university": "YTÜ",
       "topic": "kampüs",
-      "text": "Yıldız Teknik Üniversitesi'nin Beşiktaş'taki merkez kampüsünün adı Yıldız Kampüsü'dür.\nANAHTAR: Yıldız Kampüsü",
+      "text": "Yıldız Teknik Üniversitesi'nin Beşiktaş'ta bulunan kampüsünün adı Yıldız Kampüsü'dür.\nANAHTAR: Yıldız Kampüsü",
       "links": 0,
       "urls": [],
       "tools": [
@@ -1575,7 +1560,7 @@
       "id": "ITU-09",
       "university": "İTÜ",
       "topic": "yemekhane",
-      "text": "İstanbul Teknik Üniversitesi (İTÜ) yemek fiyatları düzenlemesine göre, 1 Ekim 2026 tarihinden itibaren öğrenci yemekhanesinde öğle yemeği fiyatı hafta içi ve hafta sonu olmak üzere 60,00-₺'dir.\n\nANAHTAR: 60,00-₺",
+      "text": "İTÜ'de 1 Ekim 2026 tarihinden itibaren geçerli olmak üzere öğrenci yemekhanesinde öğrenciler için öğle yemeği ücreti 60,00 TL'dir.\nANAHTAR: 60,00 TL",
       "links": 1,
       "urls": [
         "https://sks.itu.edu.tr/yemek-fiyatlari"
@@ -1592,15 +1577,15 @@
       "id": "ODTU-09",
       "university": "ODTÜ",
       "topic": "tarihçe",
-      "text": "Türkiye'de lisans düzeyinde şehir ve bölge planlama eğitimine ilk olarak 1961 yılında Orta Doğu Teknik Üniversitesi'nde (ODTÜ) başlanmıştır.\nANAHTAR: Şehir ve Bölge Planlama",
+      "text": "ODTÜ'de ilk olarak 1956 yılında öğretime açılan bölüm Mimarlık Bölümü'dür.\nANAHTAR: Mimarlık Bölümü",
       "links": 1,
       "urls": [
-        "https://www.spo.org.tr/cdn/portal/resimler/ekler/0da2e7510a2c0b6_ek.pdf"
+        "https://www.sozcu.com.tr/odtu-nasil-bir-universitedir-odtude-hangi-bolumler-var-wp1296610"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "ODTÜ'de öğretime ilk açılan bölüm hangisidir?",
       "expected": "Mimarlık",
       "source_url": "https://www.metu.edu.tr/tr/tarihce"
@@ -1609,7 +1594,7 @@
       "id": "BOUN-09",
       "university": "Boğaziçi",
       "topic": "kütüphane",
-      "text": "Boğaziçi Üniversitesi Kütüphanesi'nde lisans öğrencileri ödünç aldıkları kitapları 21 gün süreyle elinde tutabilmektedirler.\n\nANAHTAR: 21 gün",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nde lisans öğrencileri için ödünç verme süresi 21 gündür.\n\nANAHTAR: 21 gün",
       "links": 1,
       "urls": [
         "https://library.bogazici.edu.tr/tr/kullanici-islemleri"
@@ -1626,12 +1611,9 @@
       "id": "HU-09",
       "university": "Hacettepe",
       "topic": "kütüphane",
-      "text": "Hacettepe Üniversitesi kütüphanelerinden protokol ile gelen veya kurum dışı araştırmacılar dışındaki standart lisans öğrencisi ödünç kitap hakları sayfada açıkça yer almamakla birlikte, diğer üniversitelerin akademik personeli gibi kurallar protokoller çerçevesinde belirlenmiştir.\n\nANAHTAR: Belirtilmemiş",
-      "links": 2,
-      "urls": [
-        "https://library.hacettepe.edu.tr/yeni_sablon/sablon2021/oduncverme",
-        "https://library.hacettepe.edu.tr/oduncverme"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
@@ -1644,15 +1626,16 @@
       "id": "AU-09",
       "university": "Ankara",
       "topic": "yurt",
-      "text": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Yurdu'nda başarı düzeylerine göre seçilmiş çoğunluğu son sınıf öğrencisi olmak üzere 240 kişi barınmaktadır.\n\nANAHTAR: 240",
-      "links": 1,
+      "text": "Ankara Üniversitesi Eczacılık Fakültesi Eğitim-Öğretim Rehberi'nin güncel verisine göre Vehbi Koç Öğrenci Yurdu'nda başarı düzeylerine göre seçilmiş 200 son sınıf öğrencisi barınmaktadır (Hukuk Fakültesi tanıtım sayfasında ise bu sayı 240 olarak belirtilmiştir).\n\nANAHTAR: 200",
+      "links": 2,
       "urls": [
-        "https://www.law.ankara.edu.tr/hizmetler"
+        "https://www.law.ankara.edu.tr/hizmetler",
+        "https://www.pharmacy.ankara.edu.tr/wp-content/uploads/sites/1112/2024/02/TURKCE-Ogrenci-El-Rehberi-30.01.2024-guncel.pdf"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": true,
+      "correct": false,
       "question": "Ankara Üniversitesi Vehbi Koç Erkek Öğrenci Yurdu'nda kaç kişi barınıyor?",
       "expected": "240",
       "source_url": "https://www.law.ankara.edu.tr/hizmetler"
@@ -1661,14 +1644,14 @@
       "id": "EGE-09",
       "university": "Ege",
       "topic": "tarihçe",
-      "text": "Ege Üniversitesi, Türkiye'nin dördüncü üniversitesi olarak kurulmuştur.\n\nANAHTAR: 4.",
+      "text": "Ege Üniversitesi, Türkiye'nin dördüncü üniversitesi olarak kurulmuştur.\nANAHTAR: dördüncü",
       "links": 5,
       "urls": [
         "https://www.ege.edu.tr/tr-1/dunden_bugune_ege_universitesi.html",
         "https://sbf.ege.edu.tr/files/sbf/icerik/kurum_geri_bil_rap_2017.pdf",
-        "https://kalite.ege.edu.tr/files/kalite/icerik/Ege_KIDR_2024.pdf",
-        "https://mezun.ege.edu.tr/tr-946/gecmisimiz.html",
-        "https://sgdb.ege.edu.tr/files/sgdb/icerik/2020performansmin.pdf"
+        "https://izmirkizlisesi.meb.k12.tr/meb_iys_dosyalar/35/01/320178/dosyalar/2020_05/29222341_1950_YILINDAN_ONCE_KURULAN__UNYVERSYTELER.pdf?CHK=1de4de200714bb33164a97467cc8e543",
+        "https://odem.ege.edu.tr/files/odem/icerik/ODEM_26.pdf",
+        "https://kalite.ege.edu.tr/files/kalite/icerik/kurum_ic_deg_rap2017.pdf"
       ],
       "tools": [
         "web_search"
@@ -1682,7 +1665,7 @@
       "id": "MU-09",
       "university": "Marmara",
       "topic": "yurt",
-      "text": "Marmara Üniversitesi yurtlarına başvuracak öğrencilerin başvuru yaptığı tarihte 35 yaşını doldurmamış olması gerekmektedir.\n\nANAHTAR: 35",
+      "text": "Marmara Üniversitesi öğrenci yurtlarına başvuru yapacak öğrencilerin başvuru yaptığı tarihte 35 yaşını doldurmamış olması gerekmektedir.\n\nANAHTAR: 35",
       "links": 1,
       "urls": [
         "https://esks.marmara.edu.tr/yurtlar/icerikduyuru/icerik-detay-21/oumlrenci-yurtlarnda-barnma-artlar-nelerdir.html"
@@ -1714,7 +1697,7 @@
       "id": "BILKENT-09",
       "university": "Bilkent",
       "topic": "kütüphane",
-      "text": "Bilkent Üniversitesi Kütüphanesi'nden lisans öğrencileri en fazla 15 kitap ödünç alabilir.\n\nANAHTAR: 15 kitap",
+      "text": "Bilkent Üniversitesi Kütüphanesi'nden lisans öğrencileri 15 gün süreyle 15 kitap ödünç alabilir.\n\nANAHTAR: 15",
       "links": 3,
       "urls": [
         "https://library.bilkent.edu.tr/tr/kurallar",
@@ -1748,7 +1731,7 @@
       "id": "ITU-10",
       "university": "İTÜ",
       "topic": "yemekhane",
-      "text": "İstanbul Teknik Üniversitesi (İTÜ) Sağlık, Kültür ve Spor Daire Başkanlığı Yemek İşletmeleri Şube Müdürlüğü tarafından yayımlanan 01.10.2026 tarihinden itibaren geçerli yemek fiyatlarına göre, İTÜ öğrenci yemekhanesinde öğle yemeği misafir fiyatı 340,00 TL'dir.\n\nANAHTAR: 340,00 TL",
+      "text": "İTÜ'de 1 Ekim 2026 tarihinden itibaren geçerli olan yemek fiyat tarifesine göre öğrenci yemekhanesinde misafirler için öğle yemeği fiyatı 340,00 TL'dir.\n\nANAHTAR: 340 TL",
       "links": 1,
       "urls": [
         "https://sks.itu.edu.tr/yemek-fiyatlari"
@@ -1765,9 +1748,10 @@
       "id": "ODTU-10",
       "university": "ODTÜ",
       "topic": "kampüs",
-      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), bugünkü Ankara yerleşkesine 1963 yılında taşınmıştır.\n\nANAHTAR: 1963",
-      "links": 1,
+      "text": "Orta Doğu Teknik Üniversitesi (ODTÜ), ilk yıllarını Kızılay'da ve TBMM arkasındaki barakalarda geçirdikten sonra 1963 yılında bugünkü Ankara yerleşkesine taşınmıştır.\n\nANAHTAR: 1963",
+      "links": 2,
       "urls": [
+        "https://www.metu.edu.tr/system/files/odtu-kidr-01072016.pdf",
         "https://gezimanya.com/gezilecek-yerler/ortadogu-teknik-universitesi"
       ],
       "tools": [
@@ -1782,11 +1766,11 @@
       "id": "BOUN-10",
       "university": "Boğaziçi",
       "topic": "kütüphane",
-      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden yüksek lisans ve doktora öğrencileri toplamda en fazla 20 kitap ödünç alabilirler.\n\nANAHTAR: 20 kitap",
+      "text": "Boğaziçi Üniversitesi Kütüphanesi'nden yüksek lisans (master) ve doktora öğrencileri 21 gün süreyle toplam en fazla 20 kitap ödünç alabilirler.\n\nANAHTAR: 20",
       "links": 2,
       "urls": [
         "https://library.bogazici.edu.tr/tr/sikca-sorulan-sorular-0",
-        "https://library.bogazici.edu.tr/tr/pages/sss/4837"
+        "https://library.bogazici.edu.tr/tr/kullanici-islemleri"
       ],
       "tools": [
         "web_search"
@@ -1800,12 +1784,9 @@
       "id": "HU-10",
       "university": "Hacettepe",
       "topic": "kütüphane",
-      "text": "Hacettepe Üniversitesi kütüphanelerinde kitaplar için belirli sabit bir gün sınırı verilmemiş olup günlük olarak ücretlendirildiği belirtilmektedir (Sayfa 1 ve 2'deki tablolarda Kitap maddesinin karşısında süre olarak \"Günlük\" ibaresi yer almaktadır).\n\nANAHTAR: Günlük",
-      "links": 2,
-      "urls": [
-        "https://library.hacettepe.edu.tr/oduncverme",
-        "https://library.hacettepe.edu.tr/yeni_sablon/sablon2021/oduncverme"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
@@ -1818,18 +1799,18 @@
       "id": "AU-10",
       "university": "Ankara",
       "topic": "ders programı",
-      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde 2013 ve sonrası girişli öğrenciler için zorunlu staj, normalde 3. sınıf sonunda yapılması beklenen 30 iş günlük bir stajdan ibarettir. Ancak bu staj iki farklı yerde daha kısa stajlar olarak yapılacaksa, bir seferde 20 iş gününden kısa stajlara izin verilmediğinden farklı yerlerde staj yapacaklar en az 20+20=40 iş günü staj yaparlar.\n\nANAHTAR: 30 iş günü (tek staj için) veya en az 40 iş günü (iki farklı staj için)",
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği Bölümü'nde 2013 ve sonrası girişli öğrenciler için zorunlu staj, normalde tek seferde yapıldığında 30 iş günüdür. İki farklı yerde daha kısa stajlar olarak yapılmak istendiğinde ise en az 20+20=40 iş günü yapılması gerekmektedir.\n\nANAHTAR: 30 iş günü",
       "links": 4,
       "urls": [
         "https://comp.eng.ankara.edu.tr/home",
         "https://comp.eng.ankara.edu.tr/staj",
-        "https://comp.eng.ankara.edu.tr/en/undergraduate",
-        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi"
+        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi",
+        "https://comp.eng.ankara.edu.tr/lisans"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde 2013 ve sonrası girişli öğrencilerin zorunlu stajı kaç iş günüdür?",
       "expected": "30|otuz",
       "source_url": "https://comp.eng.ankara.edu.tr/staj"
@@ -1838,10 +1819,12 @@
       "id": "EGE-10",
       "university": "Ege",
       "topic": "kütüphane",
-      "text": "Ege Üniversitesi kütüphane yönergesine göre lisans ve ön lisans öğrencileri 14 gün süre ile 3 kitap ödünç alabilir.\n\nANAHTAR: 3 kitap",
-      "links": 1,
+      "text": "Ege Üniversitesi Kütüphane Yönergesi'ne göre lisans öğrencileri 14 gün süre ile 3 kitap ödünç alabilir.\n\nANAHTAR: 3",
+      "links": 3,
       "urls": [
-        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf",
+        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html"
       ],
       "tools": [
         "web_search"
@@ -1856,9 +1839,10 @@
       "university": "Marmara",
       "topic": "kütüphane",
       "text": "Marmara Üniversitesi kütüphanesinden lisans öğrencileri 5 kitap ödünç alabilir.\n\nANAHTAR: 5",
-      "links": 1,
+      "links": 2,
       "urls": [
-        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri",
+        "http://kutuphane.marmara.edu.tr/en/services/circulation-services/circulation-services-transactions"
       ],
       "tools": [
         "web_search"
@@ -1872,10 +1856,12 @@
       "id": "KU-10",
       "university": "Koç",
       "topic": "ücret",
-      "text": "Koç Üniversitesi'nde Tıp Fakültesi dışındaki ücretli lisans programlarının 2026-2027 akademik yılı yıllık peşin ücreti YKS yeni kayıt ve yurt içi yatay geçiş öğrencileri için 2.180.000,00 TL'dir.\n\nANAHTAR: 2.180.000,00 TL",
-      "links": 1,
+      "text": "Koç Üniversitesi'nde Tıp Fakültesi dışındaki ücretli lisans programlarının 2026-2027 akademik yılı peşin eğitim ücreti KDV dahil 2.180.000 TL'dir.\n\nANAHTAR: 2.180.000 TL",
+      "links": 3,
       "urls": [
-        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
+        "https://www.basarisiralamalari.com/koc-universitesi-ucretleri-ve-burslari",
+        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri",
+        "https://yksprogram.com.tr/universiteler/koc-universitesi"
       ],
       "tools": [
         "web_search"
@@ -1889,12 +1875,13 @@
       "id": "BILKENT-10",
       "university": "Bilkent",
       "topic": "kütüphane",
-      "text": "Bilkent Üniversitesi Kütüphanesi'nde lisans öğrencileri kitapları 15 gün süreyle ödünç alabilmektedir.\nANAHTAR: 15 gün",
-      "links": 3,
+      "text": "Bilkent Üniversitesi Kütüphanesi'nde lisans öğrencileri kitapları 15 gün süreyle ödünç alabilir.\n\nANAHTAR: 15 gün",
+      "links": 4,
       "urls": [
         "https://library.bilkent.edu.tr/tr/kurallar",
         "https://library.bilkent.edu.tr/tr/sss",
-        "https://library.bilkent.edu.tr/rules"
+        "https://library.bilkent.edu.tr/rules",
+        "https://library.bilkent.edu.tr/library-users"
       ],
       "tools": [
         "web_search"
@@ -1908,15 +1895,15 @@
       "id": "YTU-11",
       "university": "YTÜ",
       "topic": "hazırlık",
-      "text": "Yıldız Teknik Üniversitesi'nde (YTÜ) İngilizce hazırlık öğretiminden muaf olmak için (İngilizce Öğretmenliği dışındaki programlar için) TOEFL iBT sınavından en az 50 puan almak gerekmektedir.\n\nANAHTAR: 50",
+      "text": "Yıldız Teknik Üniversitesi güncel eşdeğerlik tablosuna göre, İngilizce Öğretmenliği dışındaki programlarda İngilizce hazırlık öğretiminden muaf olabilmek için TOEFL IBT sınavından en az 72 puan (CB harf notu karşılığı) almak gerekmektedir.\n\nANAHTAR: 72",
       "links": 1,
       "urls": [
-        "https://kalite.yildiz.edu.tr/login/sys/admin/subPages/img/Y1-000-D-03-Yabanc%C4%B1%20Diller%20Y%C3%BCksekokulu%20%C3%96%C4%9Fretim%20ve%20S%C4%B1nav%20Y%C3%B6netmeli%C4%9Fi_Rev00.pdf"
+        "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "YTÜ'de İngilizce hazırlıktan muaf olmak için TOEFL iBT sınavından en az kaç puan gerekir (İngilizce Öğretmenliği dışındaki programlar)?",
       "expected": "72",
       "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
@@ -1925,7 +1912,7 @@
       "id": "ITU-11",
       "university": "İTÜ",
       "topic": "tarihçe",
-      "text": "İstanbul Teknik Üniversitesi'nin (İTÜ) kökeni olan Mühendishane-i Bahr-i Hümayun, 1773 yılında kurulmuştur.\n\nANAHTAR: 1773",
+      "text": "İTÜ'nün kökeni olan Mühendishane-i Bahr-i Hümayun 1773 yılında kurulmuştur.\n\nANAHTAR: 1773",
       "links": 5,
       "urls": [
         "https://yandex.com.tr/yaozet/education/itu-nun-tarihi-ve-ozellikleri-oYRJ3z74",
@@ -1946,11 +1933,11 @@
       "id": "ODTU-11",
       "university": "ODTÜ",
       "topic": "tarihçe",
-      "text": "ODTÜ Eğitim Fakültesi, kaynaklardaki bilgilere göre 1982 yılında resmi olarak kurulmuş; ancak fakültenin (School of Education) üniversitedeki açılışı ve hizmet vermesi çok daha önceki yıllara (1950'li yıllara) uzanmaktadır. Fakültenin kendisi 1982 yılında kurulmuş olsa da üniversite 1956'dan beri eğitim vermektedir.\n\nANAHTAR: 1982",
+      "text": "ODTÜ Eğitim Fakültesi resmi olarak 1982 yılında kurulmuş olmakla birlikte, fakülte olarak planlaması ve hizmet süreci 1959 yılında başlamıştır. Fakülte bünyesinde yer alan programların temeli olan Eğitim Bölümü'nde ilk lisans programları 1974 yılında açılmış ve ilk mezunlar 1979 yılında verilmiştir; resmi fakülte statüsüyle ise 1982 yılından itibaren eğitime başlanmıştır.\n\nANAHTAR: 1982",
       "links": 2,
       "urls": [
-        "https://www.metu.edu.tr/tr/tarihce",
-        "https://fedu.metu.edu.tr/tr/tarihce"
+        "https://fedu.metu.edu.tr/tr/tarihce",
+        "https://fedu.metu.edu.tr/sites/fedu.metu.edu.tr/files/docs/reportsactivites/strategicplan/stratejik_plan_raporu_05.03.2018.pdf"
       ],
       "tools": [
         "web_search"
@@ -1964,11 +1951,11 @@
       "id": "BOUN-11",
       "university": "Boğaziçi",
       "topic": "hazırlık",
-      "text": "Boğaziçi Üniversitesi'nde 12 Haziran 2026 tarihinden itibaren geçerli olmak üzere yeni puanlamalı TOEFL iBT ile İngilizce hazırlıktan muaf olmak veya yeterliliği sağlamak için genel puanın en az 4.5 olması, ayrıca Okuma, Dinleme, Konuşma ve Yazma bölümlerinin her birinden en az 4.5 puan alınması (veya yazma puanı 4.5'in altındaysa TWE sınavından geçer not alınması) gerekmektedir.\n\nANAHTAR: 4.5",
+      "text": "Boğaziçi Üniversitesi'nde 12 Haziran 2026 itibarıyla geçerli olan yeni kriterlere göre TOEFL iBT sınavından en az 4.5 genel puan (ve her bir bölümden en az 4.5 puan) alınması gerekmektedir.\n\nANAHTAR: 4.5",
       "links": 2,
       "urls": [
         "https://adaylar.bogazici.edu.tr/en-EN/Page/ApplicationDocuments/Graduate",
-        "https://globalstudents.bogazici.edu.tr/tr/pages/ingilizce-yeterlik-ve-muafiyet/3018"
+        "https://bandladder.com/guides/bogazici-university-ielts-requirement"
       ],
       "tools": [
         "web_search"
@@ -1982,7 +1969,7 @@
       "id": "HU-11",
       "university": "Hacettepe",
       "topic": "kütüphane",
-      "text": "Hacettepe Üniversitesi kütüphanelerinde protokol ile gelen akademik personel ve araştırmacılar, ayırtılmamış kaynakları 1 kez uzatabilmektedir.\n\nANAHTAR: 1 kez",
+      "text": "Hacettepe Üniversitesi kütüphane kurallarına göre, ayırtılmamış bir kitabın süresi 1 kez uzatılabilir.\n\nANAHTAR: 1",
       "links": 1,
       "urls": [
         "https://library.hacettepe.edu.tr/oduncverme"
@@ -1999,10 +1986,11 @@
       "id": "AU-11",
       "university": "Ankara",
       "topic": "ders programı",
-      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde zorunlu staj tek seferde bir yerde yapılabileceği gibi iki farklı yerde daha kısa stajlar olarak da yapılabilir ancak bir seferde 20 iş gününden kısa stajlara izin verilmemektedir.\n\nANAHTAR: 20 iş günü",
-      "links": 1,
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği Bölümü kurallarına göre, bir seferde 20 iş gününden kısa stajlara izin verilmemektedir. Dolayısıyla bir seferde yapılan staj en az 20 iş günü olmalıdır.\n\nANAHTAR: 20",
+      "links": 2,
       "urls": [
-        "https://comp.eng.ankara.edu.tr/home"
+        "https://comp.eng.ankara.edu.tr/home",
+        "https://comp.eng.ankara.edu.tr/staj"
       ],
       "tools": [
         "web_search"
@@ -2016,13 +2004,11 @@
       "id": "EGE-11",
       "university": "Ege",
       "topic": "kütüphane",
-      "text": "Ege Üniversitesi kütüphane yönergesine göre lisans öğrencileri kitapları 14 gün süreyle ödünç alabilir.\n\nANAHTAR: 14 gün",
-      "links": 4,
+      "text": "Ege Üniversitesi kütüphane yönergesine göre lisans öğrencileri kitapları 14 gün süre ile ödünç alabilir.\n\nANAHTAR: 14",
+      "links": 2,
       "urls": [
         "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
-        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf",
-        "http://kutuphane.ege.edu.tr/tr-1926/odunc_verme.html",
-        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html"
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
       ],
       "tools": [
         "web_search"
@@ -2036,7 +2022,7 @@
       "id": "MU-11",
       "university": "Marmara",
       "topic": "kütüphane",
-      "text": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri kitapları 10 gün süreyle ödünç alabilirler.\n\nANAHTAR: 10 gün",
+      "text": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri kitapları 10 gün süreyle ödünç alabilir.\n\nANAHTAR: 10 gün",
       "links": 2,
       "urls": [
         "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri",
@@ -2054,10 +2040,9 @@
       "id": "KU-11",
       "university": "Koç",
       "topic": "ücret",
-      "text": "Koç Üniversitesi Tıp Fakültesi'nin 2026-2027 akademik yılı ücretli (burssuz) yıllık peşin öğrenim ücreti KDV dahil 3.249.000,00 TL'dir.\n\nANAHTAR: 3.249.000 TL",
-      "links": 2,
+      "text": "Koç Üniversitesi Kayıt ve Öğrenci İşleri Direktörlüğü verilerine göre, 2026-2027 akademik yılı için Tıp Fakültesi'nin burssuz (ücretli) yıllık peşin ücreti 3.249.000 TL'dir.\n\nANAHTAR: 3.249.000 TL",
+      "links": 1,
       "urls": [
-        "https://www.basarisiralamalari.com/koc-universitesi-ucretleri-ve-burslari",
         "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
       ],
       "tools": [
@@ -2072,7 +2057,7 @@
       "id": "BILKENT-11",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 3 kredili dersin ücreti 96.000 TL'dir.\n\nANAHTAR: 96.000 TL",
+      "text": "Bilkent Üniversitesi 2026 yılı yaz okulunda T.C. uyruklu öğrenciler için 3 kredili dersin ücreti (%10 KDV dahil) 96.000 TL'dir.\n\nANAHTAR: 96.000 TL",
       "links": 3,
       "urls": [
         "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri",
@@ -2091,10 +2076,11 @@
       "id": "YTU-12",
       "university": "YTÜ",
       "topic": "hazırlık",
-      "text": "Yıldız Teknik Üniversitesi'nde İngilizce hazırlıktan muaf olmak için (İngilizce Öğretmenliği dışındaki programlar) YDS'den 100 üzerinden en az 60 puan almanız gerekir.\n\nANAHTAR: 60",
-      "links": 2,
+      "text": "Yıldız Teknik Üniversitesi'nde (YTÜ) İngilizce Öğretmenliği dışındaki programlarda zorunlu İngilizce hazırlık öğretiminden muaf olmak için YDS'den en az 60 puan almak gerekir.\n\nANAHTAR: 60",
+      "links": 3,
       "urls": [
         "https://englishtestlab.com.tr/blog",
+        "https://www.akademik.com.tr/yildiz-teknik-universitesi-hazirlik-atlama-kursu",
         "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
       ],
       "tools": [
@@ -2109,13 +2095,14 @@
       "id": "ITU-12",
       "university": "İTÜ",
       "topic": "tarihçe",
-      "text": "Baron de Tott\nANAHTAR: Baron de Tott",
-      "links": 4,
+      "text": "İTÜ'nün kökeni olan Mühendishane-i Bahr-i Hümayun'un kurucusu Macar soylusu Baron de Tott'dur.\n\nANAHTAR: Baron de Tott",
+      "links": 5,
       "urls": [
         "https://hst.itu.edu.tr/hakkimizda/itu-tarihcesi",
         "https://www.tutap.com.tr/detay_tanitim/istanbul-teknik-universitesi/467",
         "https://biyografiler.com/bilgi/istanbul-teknik-universitesi",
-        "https://www.instagram.com/p/Cz3kr0NMAR8"
+        "https://www.instagram.com/p/Cz3kr0NMAR8",
+        "https://www.turkererturk.com.tr/muhendishane-i-bahri-i-humayun"
       ],
       "tools": [
         "web_search"
@@ -2129,13 +2116,10 @@
       "id": "ODTU-12",
       "university": "ODTÜ",
       "topic": "kampüs",
-      "text": "Orta Doğu Teknik Üniversitesi'nde (ODTÜ) 5 fakülte bulunmaktadır.\n\nANAHTAR: 5",
-      "links": 4,
+      "text": "Orta Doğu Teknik Üniversitesi'nde (ODTÜ) 43 lisans programının yürütüldüğü 5 fakülte bulunmaktadır.\n\nANAHTAR: 5",
+      "links": 1,
       "urls": [
-        "https://www.sahaistanbul.org.tr/en/universite/orta-dogu-teknik-universitesi",
-        "https://tr.wikipedia.org/wiki/ODT%C3%9C_E%C4%9Fitim_Fak%C3%BCltesi",
-        "https://www.sozcu.com.tr/odtu-nasil-bir-universitedir-odtude-hangi-bolumler-var-wp1296610",
-        "https://www.metu.edu.tr/tr/node?page=105"
+        "https://www.sozcu.com.tr/odtu-nasil-bir-universitedir-odtude-hangi-bolumler-var-wp1296610"
       ],
       "tools": [
         "web_search"
@@ -2149,11 +2133,10 @@
       "id": "BOUN-12",
       "university": "Boğaziçi",
       "topic": "hazırlık",
-      "text": "Boğaziçi Üniversitesi'nin kendi İngilizce yeterlik sınavında (BUEPT/BÜYES) hazırlıktan muafiyet için en az \"C\" harf notu gerekmektedir.\n\nANAHTAR: C",
-      "links": 2,
+      "text": "Boğaziçi Üniversitesi İngilizce Dil Yeterlik Sınavı'nda (BÜYES/BUEPT) başarılı sayılarak muafiyet elde etmek için adayların en az \"C\" puanı/notu almaları gerekmektedir.\n\nANAHTAR: C",
+      "links": 1,
       "urls": [
-        "https://oidb.bogazici.edu.tr/tr/announcements/2026-yili-7592-sayili-af-kanunu-basvurusu-hak/4275",
-        "https://adaylar.boun.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Klinik_Psikoloji"
+        "https://oidb.bogazici.edu.tr/tr/announcements/2026-yili-7592-sayili-af-kanunu-basvurusu-hak/4275"
       ],
       "tools": [
         "web_search"
@@ -2167,7 +2150,7 @@
       "id": "HU-12",
       "university": "Hacettepe",
       "topic": "kütüphane",
-      "text": "Hacettepe Üniversitesi Beytepe Kütüphanesi'nde 15 adet grup çalışma odası mevcuttur.\nANAHTAR: 15",
+      "text": "Hacettepe Üniversitesi Beytepe Kütüphanesi'nde 15 adet grup çalışma odası mevcuttur.\n\nANAHTAR: 15",
       "links": 1,
       "urls": [
         "https://library.hacettepe.edu.tr/gcalismaodalari"
@@ -2184,13 +2167,12 @@
       "id": "AU-12",
       "university": "Ankara",
       "topic": "ders programı",
-      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde staj çalışmaları 7. yarıyılda yer alan staj dersi kapsamında gerçekleşmektedir.\n\nANAHTAR: 7. yarıyıl",
-      "links": 4,
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği Bölümü'nde staj dersi 7. yarıyılda (4. sınıfın 1. döneminde) yer almaktadır.\n\nANAHTAR: 7. yarıyıl",
+      "links": 3,
       "urls": [
         "https://comp.eng.ankara.edu.tr/staj",
         "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi",
-        "https://comp.eng.ankara.edu.tr/home",
-        "https://comp.eng.ankara.edu.tr/lisans"
+        "https://comp.eng.ankara.edu.tr/home"
       ],
       "tools": [
         "web_search"
@@ -2204,12 +2186,12 @@
       "id": "EGE-12",
       "university": "Ege",
       "topic": "kütüphane",
-      "text": "Ege Üniversitesi kütüphane yönergesine göre doktora ve lisansüstü (yüksek lisans) öğrencileri 5 kitap ödünç alabilirler.\n\nANAHTAR: 5 kitap",
+      "text": "Ege Üniversitesi kütüphane yönergesine göre doktora ve lisansüstü (yüksek lisans) öğrencileri 14 gün süreyle 5 kitap ödünç alabilmektedir.\n\nANAHTAR: 5 kitap",
       "links": 3,
       "urls": [
         "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
-        "https://kutuphane.ege.edu.tr/eng-1926/lending.html",
-        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html"
+        "https://kutuphane.ege.edu.tr/tr-1926/kullanicihizmetleri.html",
+        "https://kutuphane.ege.edu.tr/eng-1926/lending.html"
       ],
       "tools": [
         "web_search"
@@ -2223,10 +2205,11 @@
       "id": "MU-12",
       "university": "Marmara",
       "topic": "kütüphane",
-      "text": "Marmara Üniversitesi kütüphanesinde lisans öğrencileri ödünç aldıkları kitapların süresini 3 kez uzatabilmektedir.\n\nANAHTAR: 3 kez",
-      "links": 1,
+      "text": "Marmara Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığının güncel ödünç işlemleri kurallarına göre, lisans öğrencileri ödünç aldıkları kitaplar için uzatma işlemini 3 kez yapabilmektedir.\n\nANAHTAR: 3",
+      "links": 2,
       "urls": [
-        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri"
+        "https://kutuphane.marmara.edu.tr/hizmetler/odunc-hizmetleri/odunc-islemleri",
+        "http://kutuphane.marmara.edu.tr/en/services/circulation-services/circulation-services-transactions"
       ],
       "tools": [
         "web_search"
@@ -2240,11 +2223,10 @@
       "id": "KU-12",
       "university": "Koç",
       "topic": "ücret",
-      "text": "Koç Üniversitesi'nde Tıp dışındaki %50 destek burslu lisans programlarının 2026-2027 akademik yılı yıllık peşin ücreti 1.090.000 TL'dir.\n\nANAHTAR: 1.090.000 TL",
-      "links": 4,
+      "text": "Koç Üniversitesi'nde Tıp Fakültesi haricindeki lisans programları için 2026-2027 akademik yılı %50 destek burslu yıllık peşin öğrenim ücreti 1.090.000 TL'dir.\n\nANAHTAR: 1.090.000 TL",
+      "links": 3,
       "urls": [
         "https://www.basarisiralamalari.com/koc-universitesi-ucretleri-ve-burslari",
-        "https://www.yenisafak.com/galeri/ozgun/vakif-universitesi-burslari-2026-ozel-universite-yuzde-50-indirimli-fiyati-4842991",
         "https://yksprogram.com.tr/universiteler/koc-universitesi",
         "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-yks-yurtici-yatay-gecis-t-c-vatandasi-yurtdisi-transfer-ogrencileri/odeme-bilgileri/yks-yeni-kayit-ve-yurt-ici-yatay-gecis-odeme-bilgileri"
       ],
@@ -2260,12 +2242,11 @@
       "id": "BILKENT-12",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Üniversitesi yaz okulunda T.C. uyruklu öğrenciler için 4 kredili dersin ücreti %10 KDV dahil 120.000 TL'dir.\n\nANAHTAR: 120.000 TL",
-      "links": 3,
+      "text": "Bilkent Üniversitesi 2026 yılı yaz okulunda T.C. uyruklu öğrenciler için 4 kredili bir dersin ücreti %10 KDV dahil 120.000 TL'dir.\n\nANAHTAR: 120.000 TL",
+      "links": 2,
       "urls": [
         "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri",
-        "https://w3.bilkent.edu.tr/www/yaz-okulu-ucretleri",
-        "https://w3.bilkent.edu.tr/bilkent/summer-school-fees"
+        "https://w3.bilkent.edu.tr/www/yaz-okulu-ucretleri"
       ],
       "tools": [
         "web_search"
@@ -2279,11 +2260,10 @@
       "id": "YTU-13",
       "university": "YTÜ",
       "topic": "hazırlık",
-      "text": "Yıldız Teknik Üniversitesi'nde İngilizce hazırlıktan muaf olmak için (İngilizce Öğretmenliği dışındaki programlar) PTE Academic sınavından en az 55 puan almak gerekmektedir.\n\nANAHTAR: 55",
-      "links": 2,
+      "text": "Yıldız Teknik Üniversitesi'nde (YTÜ) İngilizce hazırlık muafiyeti için PTE Academic sınavından alınması gereken en düşük puan 55'tir.\n\nANAHTAR: 55",
+      "links": 1,
       "urls": [
-        "https://www.akademik.com.tr/yildiz-teknik-universitesi-hazirlik-atlama-kursu",
-        "https://kalite.yildiz.edu.tr/login/sys/admin/subPages/img/Y1-000-D-03-Yabanc%C4%B1%20Diller%20Y%C3%BCksekokulu%20%C3%96%C4%9Fretim%20ve%20S%C4%B1nav%20Y%C3%B6netmeli%C4%9Fi_Rev00.pdf"
+        "https://www.akademik.com.tr/yildiz-teknik-universitesi-hazirlik-atlama-kursu"
       ],
       "tools": [
         "web_search"
@@ -2297,7 +2277,7 @@
       "id": "ITU-13",
       "university": "İTÜ",
       "topic": "kütüphane",
-      "text": "İstanbul Teknik Üniversitesi'nde 7/24 hizmet veren kütüphane Mustafa İnan Kütüphanesi'dir.\n\nANAHTAR: İTÜ Mustafa İnan Kütüphanesi",
+      "text": "İstanbul Teknik Üniversitesi'nde 7/24 açık hizmet veren kütüphane Mustafa İnan Kütüphanesi'dir.\n\nANAHTAR: Mustafa İnan Kütüphanesi",
       "links": 1,
       "urls": [
         "https://kutuphane.itu.edu.tr"
@@ -2314,11 +2294,11 @@
       "id": "ODTU-13",
       "university": "ODTÜ",
       "topic": "kütüphane",
-      "text": "ODTÜ Kütüphanesi'nde lisans öğrencileri kitapların süresini başka bir okuyucu tarafından ayırtılmamış olması koşuluyla 2 kez uzatabilirler.\n\nANAHTAR: 2 kez",
+      "text": "ODTÜ Kütüphanesi'nde lisans öğrencileri, ödünç aldıkları kitap başka bir kullanıcı tarafından ayırtılmamışsa, ödünç alma süresini 2 kez uzatabilirler.\n\nANAHTAR: 2",
       "links": 2,
       "urls": [
-        "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular",
-        "https://odtu101.com/101/kampus-101/kutuphane/kitap-odunc-alma"
+        "https://odtu101.com/101/kampus-101/kutuphane/kitap-odunc-alma",
+        "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
       ],
       "tools": [
         "web_search"
@@ -2332,14 +2312,14 @@
       "id": "BOUN-13",
       "university": "Boğaziçi",
       "topic": "hazırlık",
-      "text": "Boğaziçi Üniversitesi'nde İngilizce yeterlik muafiyeti için IELTS Akademik genel puanı en az 6.5 ve Akademik Yazma Bölümü puanı en az 6.5 olmalıdır.\n\nANAHTAR: 6.5",
+      "text": "Boğaziçi Üniversitesi'nde İngilizce yeterlik için kabul edilen IELTS Academic genel puanı en az 6.5 olmalıdır.\n\nANAHTAR: 6.5",
       "links": 5,
       "urls": [
         "https://adaylar.bogazici.edu.tr/tr-TR/Arsiv/Agustos2025/Lisansustu/isletme",
         "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/lisansustu/Tarih",
         "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/II_Ogretim/isletme_Bilisim_sistemleri",
-        "https://adaylar.bogazici.edu.tr/tr-TR/Arsiv/Agustos2025/Lisansustu/Yabanci_Diller_Egitimi_(ingiliz_Dili_Egitimi)",
-        "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Yonetim_Bilisim_sistemleri"
+        "https://adaylar.bogazici.edu.tr/tr-TR/Sayfa/Basvuru/Lisansustu/Yonetim_Bilisim_sistemleri",
+        "https://rehberpanda.com/blog/2026-bogazici-universitesi-giris-tanitim-kabul-sartlari-ogrenci-yasami"
       ],
       "tools": [
         "web_search"
@@ -2370,12 +2350,9 @@
       "id": "AU-13",
       "university": "Ankara",
       "topic": "öğretmenler",
-      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği'nde Staj Komisyonu Başkanı Prof. Dr. Recep Eryiğit'tir.\n\nANAHTAR: Prof. Dr. Recep Eryiğit",
-      "links": 4,
+      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği Bölümü'nde Staj Komisyonu Başkanı (Sorumlusu) Prof. Dr. Recep Eryiğit'tir.\n\nANAHTAR: Prof. Dr. Recep Eryiğit",
+      "links": 1,
       "urls": [
-        "https://comp.eng.ankara.edu.tr/akademik-personel",
-        "https://comp.eng.ankara.edu.tr/home",
-        "https://comp.eng.ankara.edu.tr/2022/03/07/staj-bilgilendirmesi",
         "https://comp.eng.ankara.edu.tr/komisyonlar"
       ],
       "tools": [
@@ -2390,11 +2367,11 @@
       "id": "EGE-13",
       "university": "Ege",
       "topic": "kütüphane",
-      "text": "Ege Üniversitesi kütüphane yönergesine göre ödünç alınan yayınların süresi 2 kez uzatılabilir.\n\nANAHTAR: 2",
+      "text": "Ege Üniversitesi Kütüphane Yönergesi'ne göre üyeler, ödünç aldıkları yayınların süresini 2 kez uzatma hakkına sahiptir.\n\nANAHTAR: 2",
       "links": 2,
       "urls": [
-        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf",
-        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf"
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/5-Kutuphane_Yonergesi_SON.pdf",
+        "https://kutuphane.ege.edu.tr/files/kutuphane/icerik/yonerge1%20(2).pdf"
       ],
       "tools": [
         "web_search"
@@ -2408,11 +2385,9 @@
       "id": "MU-13",
       "university": "Marmara",
       "topic": "kütüphane",
-      "text": "Marmara Üniversitesi kütüphanelerinde merkezi sisteme bağlı olarak kütüphane otomasyonu kullanılmaktadır.\n\nANAHTAR: Kütüphane otomasyonu",
-      "links": 1,
-      "urls": [
-        "https://kutuphane.marmara.edu.tr/dosya/kutuphane/Kalite/KDDB2021.pdf"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
@@ -2425,7 +2400,7 @@
       "id": "KU-13",
       "university": "Koç",
       "topic": "ücret",
-      "text": "Koç Üniversitesi'nde taksitli ödemeler yalnızca Yapı ve Kredi Bankası aracılığıyla yapılmakta olup, taksit planları sayfalarda 4 taksit (Güz dönemi taksit tablosuna göre) olarak belirtilmiştir.\n\nANAHTAR: 4",
+      "text": "Koç Üniversitesi'nde kredi kartı ile ödemeler yalnızca tek çekim olarak yapılabilmekte olup kredi kartına taksit imkânı bulunmamaktadır (taksitli ödemeler yalnızca Yapı ve Kredi Bankası aracılığıyla yapılmaktadır).\n\nANAHTAR: 1",
       "links": 2,
       "urls": [
         "https://fad.ku.edu.tr/announcement/2024-2025-akademik-yil-guz-somestr-kayit-yenileme-duyurusu-uluslararasi-tc-vatandasi-ogrenciler-icin",
@@ -2443,10 +2418,10 @@
       "id": "BILKENT-13",
       "university": "Bilkent",
       "topic": "ücret",
-      "text": "Bilkent Üniversitesi yaz okulunda uluslararası öğrenciler için 3 kredili dersin ücreti 1.640 ABD Dolarıdır.\n\nANAHTAR: 1.640 ABD Doları",
+      "text": "Bilkent Üniversitesi'nin 2026 yılı yaz okulu ücretlerine göre uluslararası öğrenciler için 3 kredili bir dersin ücreti 1.640 ABD dolarıdır.\n\nANAHTAR: 1.640 ABD Doları",
       "links": 1,
       "urls": [
-        "https://w3.bilkent.edu.tr/tr/yaz-okulu-ucretleri"
+        "https://w3.bilkent.edu.tr/www/yaz-okulu-ucretleri"
       ],
       "tools": [
         "web_search"
@@ -2460,13 +2435,16 @@
       "id": "YTU-14",
       "university": "YTÜ",
       "topic": "hazırlık",
-      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
-      "links": 0,
-      "urls": [],
+      "text": "Yıldız Teknik Üniversitesi (YTÜ) Yabancı Diller Yüksekokulu Öğretim ve Sınav Yönergesi'ne göre İngilizce Yeterlik Sınavı'nda (İYS) AA notu alabilmek için 90-100 puan aralığında yer almak, yani en az 90 puan almak gerekir.\n\nANAHTAR: 90",
+      "links": 2,
+      "urls": [
+        "https://ybd.yildiz.edu.tr/sites/ybd.yildiz.edu.tr/files/YT%C3%9C%20YABANCI%20D%C4%B0LLER%20Y%C3%9CKSEKOKULU%20%C3%96%C4%9ERET%C4%B0M%20VE%20SINAV%20Y%C3%96NERGES%C4%B0%203%20Eyl%C3%BCl%202021.pdf",
+        "https://ybd.yildiz.edu.tr/sites/ybd.yildiz.edu.tr/files/YDYO%20Y%C3%B6nergesi%2031_10_2023.pdf"
+      ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "YTÜ İngilizce Yeterlik Sınavı'nda (İYS) AA notu almak için en az kaç puan gerekir?",
       "expected": "90",
       "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-ingilizce-hazirlik-ogretimi-ve-ingilizce-yeterlik-sinavi-iys-ve-ingilizce-1-2-muafiyet-sinavi-hk.pdf"
@@ -2475,10 +2453,10 @@
       "id": "ITU-14",
       "university": "İTÜ",
       "topic": "kütüphane",
-      "text": "İTÜ Denizcilik Fakültesi kütüphanesinin çalışma saatleri ve kütüphane bilgileri İTÜ Gemi İnşaatı ve Deniz Bilimleri Fakültesi kütüphanesi sayfasında yer almaktadır. Bu sayfaya göre kütüphane hafta içi 08.30 - 12.00 ve 13.00 - 17.00 saatleri arasında hizmet vermektedir; yani akşam saat 17.00'de kapanmaktadır.\nANAHTAR: 17.00",
+      "text": "İTÜ Denizcilik Fakültesi Kütüphanesi akademik dönemde hafta içi 08:00 - 17:00 saatleri arasında hizmet vermekte olup saat 17:00'de kapanmaktadır.\n\nANAHTAR: 17:00",
       "links": 1,
       "urls": [
-        "https://gidb.itu.edu.tr/arastirma/fakulte-kutuphanesi"
+        "https://kutuphane.itu.edu.tr/en/about/opening-hours"
       ],
       "tools": [
         "web_search"
@@ -2492,7 +2470,7 @@
       "id": "ODTU-14",
       "university": "ODTÜ",
       "topic": "kütüphane",
-      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden A tipi ders kitapları 3 saat süreyle ödünç verilir; saat 16:00'dan sonra alınan ders kitabı ertesi sabah saat 11:00'e kadar iade edilmelidir.\n\nANAHTAR: 3 saat",
+      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden A tipi ders kitapları 3 saat süreyle ödünç verilir (saat 16:00’dan sonra alınan ders kitabı ise ertesi sabah saat 11:00’e kadar iade edilmelidir).\n\nANAHTAR: 3 saat",
       "links": 1,
       "urls": [
         "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
@@ -2509,7 +2487,7 @@
       "id": "BOUN-14",
       "university": "Boğaziçi",
       "topic": "ders programı",
-      "text": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği'nin 2025 öğretim programında CMPE160 kodlu dersin adı \"Nesne Tabanlı Programlamaya Giriş\"tir.\n\nANAHTAR: Nesne Tabanlı Programlamaya Giriş",
+      "text": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği Bölümü'nün 2025 öğretim programında CMPE160 kodlu dersin adı \"Nesne Tabanlı Programlamaya Giriş\" olarak geçmektedir.\n\nANAHTAR: Nesne Tabanlı Programlamaya Giriş",
       "links": 1,
       "urls": [
         "http://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
@@ -2526,14 +2504,13 @@
       "id": "HU-14",
       "university": "Hacettepe",
       "topic": "tarihçe",
-      "text": "Hacettepe Üniversitesi 8 Temmuz 1967 tarihinde kurulmuştur.\n\nANAHTAR: 1967",
-      "links": 5,
+      "text": "Hacettepe Üniversitesi, 8 Temmuz 1967 tarih ve 892 sayılı Kanun ile 1967 yılında kurulmuştur.\n\nANAHTAR: 1967",
+      "links": 4,
       "urls": [
         "https://universitem.hacettepe.edu.tr/tarihce-en",
-        "https://orsanocal@hacettepe.edu.tr/hakkinda/tarihce",
+        "https://www.hacettepe.edu.tr/hakkinda/tarihce",
         "https://universitem.hacettepe.edu.tr/tarihce",
-        "https://www.hacettepe.edu.tr/about/history",
-        "http://www.kalitekomisyonu.hacettepe.edu.tr/Kgbr060320.pdf"
+        "https://www.hacettepe.edu.tr/about/history"
       ],
       "tools": [
         "web_search"
@@ -2562,12 +2539,11 @@
       "id": "EGE-14",
       "university": "Ege",
       "topic": "ders programı",
-      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans eğitimi 1982-1983 eğitim-öğretim yılında başlamıştır.\n\nANAHTAR: 1982-1983",
-      "links": 5,
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans eğitimi 1982-1983 eğitim-öğretim yılında ön kayıt sistemi ile alınan 25 öğrenci ile başlamıştır.\n\nANAHTAR: 1982-1983",
+      "links": 4,
       "urls": [
         "https://bilmuh.ege.edu.tr/files/bilmuh/icerik/tanitim/Brosur_2020.pdf",
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/2626/932001",
-        "https://bilmuh.ege.edu.tr/tr-4069/genel_bilgiler.html",
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001"
       ],
@@ -2583,12 +2559,12 @@
       "id": "MU-14",
       "university": "Marmara",
       "topic": "ders programı",
-      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE1241 kodlu dersin adı Computer Programming I'dir.\n\nANAHTAR: Computer Programming I",
+      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE1241 kodlu dersin adı \"Computer Programming I\"dır.\n\nANAHTAR: Computer Programming I",
       "links": 3,
       "urls": [
-        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/documents/syllabus_tr/fall/v0/CSE1241.pdf",
-        "https://meobs.marmara.edu.tr/Ders/computer-programming-i/cse1241-79576-4199",
-        "https://cse-eng.marmara.edu.tr/en/undergraduate-program/curriculum"
+        "https://cse-eng.marmara.edu.tr/lisans-programi/bolum-mufredati",
+        "https://cse-eng.marmara.edu.tr/en/undergraduate-program/curriculum",
+        "https://meobs.marmara.edu.tr/Ders/computer-programming-i/cse1241-79576-4199"
       ],
       "tools": [
         "web_search"
@@ -2602,11 +2578,11 @@
       "id": "KU-14",
       "university": "Koç",
       "topic": "ders programı",
-      "text": "Koç Üniversitesi Bilgisayar Mühendisliği ders planındaki COMP 106 kodlu ders \"Bilgisayar Bilimleri ve Mühendisliği için Ayrık Matematik\" konusundadır. Ders içeriğinde mantık, matematiksel akıl yürütme, kümeler, fonksiyonların büyüme hızı, algoritma karmaşıklık analizi, sayı kuramı, matematiksel tümevarım, kombinatorik, yineleme, çıkaran fonksiyonlar, bağıntılar, çizgeler ve hesaplama modelleri konuları işlenmektedir.\nANAHTAR: Ayrık Matematik",
+      "text": "Koç Üniversitesi Bilgisayar Mühendisliği ders planındaki COMP 106 kodlu ders \"Bilgisayar Bilimleri ve Mühendisliği İçin Ayrık Matematik\" konusundadır; mantık, matematiksel akıl yürütme, kümeler, fonksiyonların büyüme hızı, algoritma karmaşıklık analizi, sayı kuramı, matematiksel tümevarım, kombinatorik, yineleme, çıkaran fonksiyonlar, bağıntılar, çizgeler ve hesaplama modelleri konularını içerir.\n\nANAHTAR: Ayrık Matematik",
       "links": 2,
       "urls": [
-        "https://eng.ku.edu.tr?p=15263",
-        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-tanimlari/zorunlu-alan"
+        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-tanimlari/zorunlu-alan",
+        "https://apdd.ku.edu.tr/akademik-programlar/anadal-cift-anadal-yandal-ve-uzmanlasma-programlari/anadal-programlari/muhendislik-fakultesi/bilgisayar-muhendisligi"
       ],
       "tools": [
         "web_search"
@@ -2620,10 +2596,11 @@
       "id": "BILKENT-14",
       "university": "Bilkent",
       "topic": "ders programı",
-      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programında 2 yaz stajı bulunmaktadır. Ders programına göre 3. yıl güz döneminde CS 299 Yaz Stajı I ve 4. yıl güz döneminde CS 399 Yaz Stajı II olmak üzere toplamda iki yaz stajı yer almaktadır.\n\nANAHTAR: 2",
-      "links": 1,
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programı müfredatında CS 299 (Yaz Stajı I) ve CS 399 (Yaz Stajı II) olmak üzere 2 yaz stajı bulunmaktadır.\n\nANAHTAR: 2",
+      "links": 2,
       "urls": [
-        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf"
+        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf",
+        "https://w3.bilkent.edu.tr/web/kalite_guvencesi/DonemlikOlcumRaporlari/2023-2024/CS_2023-2024_Ara_Donem_Raporu.pdf"
       ],
       "tools": [
         "web_search"
@@ -2637,7 +2614,7 @@
       "id": "YTU-15",
       "university": "YTÜ",
       "topic": "ders programı",
-      "text": "YTÜ Modern Diller Bölümü tarafından verilen tüm derslerde yüzde 70 devam zorunluluğu vardır.\n\nANAHTAR: %70",
+      "text": "Yıldız Teknik Üniversitesi Modern Diller Bölümü (MDB) tarafından verilen tüm derslerde devam zorunluluğu %70'tir.\n\nANAHTAR: %70",
       "links": 1,
       "urls": [
         "http://ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
@@ -2654,11 +2631,9 @@
       "id": "ITU-15",
       "university": "İTÜ",
       "topic": "hazırlık",
-      "text": "İTÜ Yabancı Diller Yüksekokulu Yeterlik Sınavı'nda başarılı sayılabilmek için öğrencilerin birinci aşamadan yeterli puanı (25/50) alması ve ikinci aşama puanlarının da en az 25/50 olması gerekmektedir.\n\nANAHTAR: 25/50",
-      "links": 1,
-      "urls": [
-        "https://ydy.itu.edu.tr/programlar/lisans-hazirlik-programi/yeterlilik-sinavi"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
@@ -2671,7 +2646,7 @@
       "id": "ODTU-15",
       "university": "ODTÜ",
       "topic": "kütüphane",
-      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden alınan ders kitaplarının saatlik gecikme bedeli 5 TL'dir.\n\nANAHTAR: 5 TL",
+      "text": "ODTÜ Kütüphanesi Rezerv Birimi'nden ödünç alınan ders kitaplarının saatlik gecikme bedeli 5 TL'dir.\n\nANAHTAR: 5 TL",
       "links": 1,
       "urls": [
         "https://lib.metu.edu.tr/tr/sikca-sorulan-sorular"
@@ -2688,10 +2663,9 @@
       "id": "BOUN-15",
       "university": "Boğaziçi",
       "topic": "ders programı",
-      "text": "Boğaziçi Bilgisayar Mühendisliği'nin 2025 öğretim programında \"Veri Tabanı Sistemlerine Giriş\" dersinin kodu CMPE222'dir.\n\nANAHTAR: CMPE222",
-      "links": 2,
+      "text": "Boğaziçi Üniversitesi Bilgisayar Mühendisliği 2025 öğretim programında \"Veri Tabanı Sistemlerine Giriş\" dersinin kodu CMPE222'dir.\n\nANAHTAR: CMPE222",
+      "links": 1,
       "urls": [
-        "https://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum-pre-2025",
         "https://cmpe.bogazici.edu.tr/tr/undergraduate/curriculum"
       ],
       "tools": [
@@ -2706,14 +2680,12 @@
       "id": "HU-15",
       "university": "Hacettepe",
       "topic": "tarihçe",
-      "text": "Hacettepe Tıp Fakültesi'nin başlangıcı sayılan Çocuk Sağlığı Kürsüsü, 2 Şubat 1954 tarihinde Prof. Dr. İhsan Doğramacı tarafından kurulmuştur.\nANAHTAR: Prof. Dr. İhsan Doğramacı",
-      "links": 5,
+      "text": "Hacettepe Tıp Fakültesi'nin başlangıcı sayılan Çocuk Sağlığı Kürsüsü, 2 Şubat 1954 tarihinde Ankara Üniversitesi Tıp Fakültesi'ne bağlı olarak Prof. Dr. İhsan Doğramacı tarafından kurulmuştur.\n\nANAHTAR: Prof. Dr. İhsan Doğramacı",
+      "links": 3,
       "urls": [
         "https://mkurudayioglu@hacettepe.edu.tr/hakkinda/tarihce",
-        "https://sgdb.hacettepe.edu.tr/sayfa_dosyalari/raporlar/performans_programi/2021performansprogrami.pdf",
         "https://kalite.hacettepe.edu.tr/fs_/files/Raporlar/KIDR2024.pdf",
-        "https://universitem.hacettepe.edu.tr/tarihce",
-        "https://tip.hacettepe.edu.tr/tr/tarihce-6"
+        "https://universitem.hacettepe.edu.tr/tarihce"
       ],
       "tools": [
         "web_search"
@@ -2727,13 +2699,11 @@
       "id": "AU-15",
       "university": "Ankara",
       "topic": "öğretmenler",
-      "text": "Ankara Üniversitesi Bilgisayar Mühendisliği öğretim üyelerinden Doç. Dr. Yılmaz AR, Mühendislik Fakültesi Dekan Yardımcısıdır.\n\nANAHTAR: Doç. Dr. Yılmaz AR",
-      "links": 4,
+      "text": "Ankara Üniversitesi Mühendislik Fakültesi Dekan Yardımcısı olan Bilgisayar Mühendisliği öğretim üyesi Doç. Dr. Yılmaz AR'dır.\n\nANAHTAR: Doç. Dr. Yılmaz AR",
+      "links": 2,
       "urls": [
         "https://www.eng.ankara.edu.tr/idari-yapi",
-        "https://www.eng.ankara.edu.tr/en/administrative-structure",
-        "https://www.eng.ankara.edu.tr/degisim-programlari",
-        "https://www.eng.ankara.edu.tr/2025/05/23/fakultemiz-akademik-genel-kurul-toplantisi-emeklilik-ve-odul-toreni-gerceklestirildi"
+        "https://www.eng.ankara.edu.tr/en/administrative-structure"
       ],
       "tools": [
         "web_search"
@@ -2747,10 +2717,12 @@
       "id": "EGE-15",
       "university": "Ege",
       "topic": "ders programı",
-      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans programı toplam 240 AKTS'dir.\n\nANAHTAR: 240 AKTS",
-      "links": 1,
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği lisans programı toplam 240 AKTS'dir.\nANAHTAR: 240",
+      "links": 3,
       "urls": [
-        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/2626/932001",
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001"
       ],
       "tools": [
         "web_search"
@@ -2764,12 +2736,13 @@
       "id": "MU-15",
       "university": "Marmara",
       "topic": "ders programı",
-      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE2225 kodlu dersin adı Data Structures dersidir.\nANAHTAR: Data Structures",
-      "links": 3,
+      "text": "Marmara Üniversitesi Bilgisayar Mühendisliği güncel müfredatında CSE2225 kodlu dersin adı Data Structures'tır.\n\nANAHTAR: Data Structures",
+      "links": 4,
       "urls": [
         "https://cse-eng.marmara.edu.tr/dosya/eng/cse/documents/syllabus_tr/fall/v0/CSE2225.pdf",
         "https://cse-eng.marmara.edu.tr/lisans-programi/bolum-mufredati",
-        "https://meobs.marmara.edu.tr/Ders/data-structures/cse2225-79493-4199"
+        "https://meobs.marmara.edu.tr/Ders/data-structures/cse2225-79493-4199",
+        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/documents/general/PrerequisiteTree_2020.pdf"
       ],
       "tools": [
         "web_search"
@@ -2783,10 +2756,9 @@
       "id": "KU-15",
       "university": "Koç",
       "topic": "ders programı",
-      "text": "Koç Üniversitesi Bilgisayar Mühendisliği ders planında yer alan COMP 132 kodlu dersin adı \"İleri Programlama\"dır.\n\nANAHTAR: İleri Programlama",
-      "links": 2,
+      "text": "Koç Üniversitesi Bilgisayar Mühendisliği lisans ders planında COMP 132 kodlu dersin adı \"İleri Programlama\" (metinde \"LERİ PROGRAMLAMA\" şeklinde geçmektedir) olarak yer almaktadır.\n\nANAHTAR: İleri Programlama",
+      "links": 1,
       "urls": [
-        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-tanimlari/zorunlu-alan",
         "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/ders-plani"
       ],
       "tools": [
@@ -2801,11 +2773,9 @@
       "id": "BILKENT-15",
       "university": "Bilkent",
       "topic": "ders programı",
-      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği bölümü ile ilgili sağlanan metinlerde her bir yaz stajının (CS 299 ve CS 399) kaç hafta sürmesi gerektiğine dair açık bir hafta bilgisi yer almamaktadır; metinlerde sadece CS 299 Yaz Stajı I ve CS 399 Yaz Stajı II derslerinin alındığı belirtilmektedir. ANAHTAR: Belirtilmemiş",
-      "links": 1,
-      "urls": [
-        "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
@@ -2818,10 +2788,10 @@
       "id": "YTU-16",
       "university": "YTÜ",
       "topic": "ders programı",
-      "text": "Yıldız Teknik Üniversitesi Modern Diller Bölümü'nün 3 kredilik derslerinde toplam devamsızlık hakkı 12 ders saatidir.\n\nANAHTAR: 12 ders saati",
+      "text": "Yıldız Teknik Üniversitesi (YTÜ) Modern Diller Bölümü tarafından verilen 3 kredilik tüm derslerde toplam devamsızlık hakkı 12 ders saatidir.\n\nANAHTAR: 12",
       "links": 1,
       "urls": [
-        "http://www.ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
+        "https://ybd.yildiz.edu.tr/modern-diller/sikca-sorulan-sorular"
       ],
       "tools": [
         "web_search"
@@ -2835,7 +2805,7 @@
       "id": "ITU-16",
       "university": "İTÜ",
       "topic": "hazırlık",
-      "text": "İTÜ lisans hazırlık muafiyeti için 21 Ocak 2026'dan önce girilen TOEFL iBT sınavından en az 91 puan gerekmektedir.\n\nANAHTAR: 91",
+      "text": "İTÜ'de lisans/ön lisans hazırlık programları için 21 Ocak 2026 öncesinde girilen TOEFL iBT sınavından gereken minimum puan 72'dir (120 üzerinden 72-90 aralığı ING 100 - 112A - 201A için yeterlidir).\n\nANAHTAR: 72",
       "links": 1,
       "urls": [
         "https://www.sis.itu.edu.tr/TR/mevzuat/ingilizce-gecerli-sinavlar.php"
@@ -2843,7 +2813,7 @@
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "İTÜ lisans hazırlık muafiyeti için 21 Ocak 2026'dan önce girilen TOEFL iBT sınavından en az kaç puan gerekir?",
       "expected": "72",
       "source_url": "https://www.sis.itu.edu.tr/TR/mevzuat/ingilizce-gecerli-sinavlar.php"
@@ -2852,10 +2822,9 @@
       "id": "ODTU-16",
       "university": "ODTÜ",
       "topic": "ücret",
-      "text": "ODTÜ Ankara Mühendislik Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen ve programlarına 2023-2024 Güz Dönemi veya sonrasında başlayan lisans öğrencileri için 2026-2027 akademik yılı dönemlik öğrenim ücreti 1200 USD'dir.\n\nANAHTAR: 1200 USD",
-      "links": 2,
+      "text": "ODTÜ Ankara ve Erdemli Kampuslarında yurt dışından öğrenci kontenjanı kapsamında Mühendislik Fakültesi'ne 2023-2024 Güz Dönemi ve sonrasında başlayan lisans öğrencileri için 2026-2027 akademik yılı dönemlik öğrenim ücreti 1200 USD'dir.\n\nANAHTAR: 1200 USD",
+      "links": 1,
       "urls": [
-        "https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf",
         "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
       ],
       "tools": [
@@ -2870,7 +2839,7 @@
       "id": "BOUN-16",
       "university": "Boğaziçi",
       "topic": "öğretmenler",
-      "text": "Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği bölüm başkanı Günhan Dündar'dır.\nANAHTAR: Günhan Dündar",
+      "text": "Boğaziçi Üniversitesi Elektrik-Elektronik Mühendisliği bölüm başkanı Günhan Dündar'dır.\n\nANAHTAR: Günhan Dündar",
       "links": 2,
       "urls": [
         "http://www.boun.edu.tr/tr/pages/lisans-programlari/56",
@@ -2888,13 +2857,13 @@
       "id": "HU-16",
       "university": "Hacettepe",
       "topic": "ders programı",
-      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü 1977 yılında lisans eğitimi vermeye başlamıştır.\n\nANAHTAR: 1977",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü, 1977 yılında lisans eğitimi vermeye başlamıştır.\n\nANAHTAR: 1977",
       "links": 4,
       "urls": [
         "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html",
         "https://akts.hacettepe.edu.tr/program_detay.php?prg_oid=PRGRAM_0000000000000000000010070&birim_kod=2010&programduzey=5&submenuheader=2&durum=&prg_kod=20102",
         "https://cs.hacettepe.edu.tr/tanitim",
-        "https://akts.hacettepe.edu.tr/program_detay.php?prg_oid=410c626453af0ef8015867af56ac3730&birim_kod=2010&programduzey=5&submenuheader=2&durum=&prg_kod=20104"
+        "https://akts.hacettepe.edu.tr/program_detay.php?birim_ref=AKDBRM_0000000000000000000000558&birim_kod=2010&prg_oid=PRGRAM_0000000000000000000000510&prg_kod=20101&programduzey=3&submenuheader=2"
       ],
       "tools": [
         "web_search"
@@ -2908,12 +2877,13 @@
       "id": "AU-16",
       "university": "Ankara",
       "topic": "tarihçe",
-      "text": "Ankara Üniversitesi'nin temelini oluşturan Ankara Hukuk Mektebi 1925 yılında açılmıştır.\n\nANAHTAR: 1925",
-      "links": 4,
+      "text": "Ankara Üniversitesi'nin temelini oluşturan Ankara Hukuk Mektebi (Ankara Adliye Hukuk Mektebi), 5 Kasım 1925 tarihinde açılmıştır.\n\nANAHTAR: 1925",
+      "links": 5,
       "urls": [
-        "https://www.law.ankara.edu.tr/wp-content/uploads/sites/190/2019/10/Atat%C3%BCrk%C3%BCn-konusmas%C4%B1.pdf",
         "https://www.law.ankara.edu.tr/tarihce-2",
         "https://www.law.ankara.edu.tr/en/about-the-faculty",
+        "https://www.law.ankara.edu.tr/tarihce",
+        "https://tbbdergisi.barobirlik.org.tr/ViewPDF-ankara-hukuk-fakultesinin-kurulusu-ve-eski-binalari-7",
         "https://tomer.ankara.edu.tr/kalite"
       ],
       "tools": [
@@ -2928,12 +2898,12 @@
       "id": "EGE-16",
       "university": "Ege",
       "topic": "öğretmenler",
-      "text": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümü'nde 2026 itibarıyla toplam 17 öğretim üyesi görev yapmaktadır.\n\nANAHTAR: 17",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümünde 2026 itibarıyla 8 profesör, 5 doçent ve 4 doktor öğretim üyesi olmak üzere toplam 17 öğretim üyesi görev yapmaktadır.\n\nANAHTAR: 17",
       "links": 3,
       "urls": [
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/2626/932001",
-        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001",
-        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001"
+        "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001"
       ],
       "tools": [
         "web_search"
@@ -2947,7 +2917,7 @@
       "id": "MU-16",
       "university": "Marmara",
       "topic": "ders programı",
-      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği'nde toplam staj süresi 60 iş günüdür.\n\nANAHTAR: 60 iş günü",
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümü'nde toplam zorunlu staj süresi 60 iş günüdür.\n\nANAHTAR: 60",
       "links": 1,
       "urls": [
         "https://cse-eng.marmara.edu.tr/lisans-programi/staj"
@@ -2964,15 +2934,15 @@
       "id": "KU-16",
       "university": "Koç",
       "topic": "ders programı",
-      "text": "Sayfalardaki bilgilere göre Koç Üniversitesi Bilgisayar Mühendisliği programında COMP 132 dersinin ön koşulu açıkça belirtilmemiştir; ancak COMP 132 dersi bazı diğer derslerin (örn. COMP 416, COMP 429, COMP 319A, COMP 319B) ön koşulu olarak geçmektedir.\n\nANAHTAR: Belirtilmemiş",
+      "text": "Koç Üniversitesi Bilgisayar Mühendisliği lisans programı müfredatına göre COMP 132 (Advanced Programming) dersinin ön koşulu COMP 100 dersidir.\n\nANAHTAR: COMP 100",
       "links": 1,
       "urls": [
-        "https://eng.ku.edu.tr/bilgisayar-muhendisligi/lisans/uzmanlik-alanlari"
+        "https://eng.ku.edu.tr/en/computer-engineering/undergraduate/curriculum"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Koç Üniversitesi Bilgisayar Mühendisliği'nde COMP 132 dersinin ön koşulu olan dersin kodu nedir?",
       "expected": "COMP 100|COMP100",
       "source_url": "https://eng.ku.edu.tr?p=15263"
@@ -2981,7 +2951,7 @@
       "id": "BILKENT-16",
       "university": "Bilkent",
       "topic": "ders programı",
-      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği müfredatında CS 102 kodlu dersin adı \"Algoritmalar ve Programlama II / Algorithms and Programming II\" olarak geçmektedir.\n\nANAHTAR: Algoritmalar ve Programlama II",
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği müfredatında CS 102 kodlu dersin adı \"Algoritmalar ve Programlama II\" (İngilizce: Algorithms and Programming II) olarak geçmektedir.\n\nANAHTAR: Algoritmalar ve Programlama II",
       "links": 1,
       "urls": [
         "https://w3.bilkent.edu.tr/web/kalite_guvencesi/YillikFaaliyetRaporlari/2025-2026/CS2025-2026YillikRaporu.pdf"
@@ -2998,12 +2968,13 @@
       "id": "YTU-17",
       "university": "YTÜ",
       "topic": "kütüphane",
-      "text": "Yıldız Teknik Üniversitesi Kütüphanesi’nin Yıldız Kampüsü'ndeki şube kütüphanesinin adı Şevket Sabancı Şube Kütüphanesidir.\n\nANAHTAR: Şevket Sabancı Şube Kütüphanesi",
+      "text": "Yıldız Teknik Üniversitesi Yıldız Yerleşkesi'ndeki şube kütüphanesinin adı Şevket Sabancı Şube Kütüphanesi'dir.\n\nANAHTAR: Şevket Sabancı Şube Kütüphanesi",
       "links": 1,
       "urls": [
         "https://ktp.yildiz.edu.tr/https:/ktp.yildiz.edu.tr/hakkinda/tarihce/tarihce"
       ],
       "tools": [
+        "search_campus",
         "web_search"
       ],
       "correct": true,
@@ -3015,15 +2986,13 @@
       "id": "ITU-17",
       "university": "İTÜ",
       "topic": "öğretmenler",
-      "text": "İTÜ Bilgisayar ve Bilişim Fakültesi'nin dekanı Prof. Dr. Abdül Halim Zaim'dir.\n\nANAHTAR: Prof. Dr. Abdül Halim Zaim",
-      "links": 1,
-      "urls": [
-        "https://bbf.itu.edu.tr/docs/librariesprovider62/faaliyet_raporlari/2025_yili_raporu.pdf?sfvrsn=1d3254bd_6"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
-      "correct": true,
+      "correct": false,
       "question": "İTÜ Bilgisayar ve Bilişim Fakültesi'nin dekanı kimdir?",
       "expected": "Zaim",
       "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
@@ -3032,7 +3001,7 @@
       "id": "ODTU-17",
       "university": "ODTÜ",
       "topic": "ücret",
-      "text": "ODTÜ Ankara Eğitim Fakültesi'nde yurt dışından öğrenci kontenjanıyla gelen ve programına 2023-2024 Güz Dönemi ve sonrasında başlayan lisans öğrencileri için 2026-2027 dönemlik öğrenim ücreti 800 USD'dir.\n\nANAHTAR: 800 USD",
+      "text": "ODTÜ Ankara Kampusu'nda yurt dışından öğrenci kontenjanı kapsamında Eğitim Fakültesi lisans programlarına 2023-2024 Güz Dönemi ve sonrasında başlayan öğrenciler için 2026-2027 akademik yılı dönemlik öğrenim ücreti 800 USD'dir.\n\nANAHTAR: 800 USD",
       "links": 1,
       "urls": [
         "https://iso.metu.edu.tr/tr/system/files/2026-2027_ogrenim_ucretleri_14092026.pdf"
@@ -3050,9 +3019,10 @@
       "university": "Boğaziçi",
       "topic": "öğretmenler",
       "text": "Boğaziçi Üniversitesi İnşaat Mühendisliği bölüm başkanı Serdar Soyöz'dür.\n\nANAHTAR: Serdar Soyöz",
-      "links": 1,
+      "links": 2,
       "urls": [
-        "http://www.boun.edu.tr/en/pages/lisans-programlari/521"
+        "http://www.boun.edu.tr/en/pages/lisans-programlari/521",
+        "https://ce.boun.edu.tr"
       ],
       "tools": [
         "web_search"
@@ -3066,7 +3036,7 @@
       "id": "HU-17",
       "university": "Hacettepe",
       "topic": "ders programı",
-      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü'nde lisans programı için Bilgisayar Bilimleri, Bilgisayar Donanımı, Bilgisayar Yazılımı ve Yapay Zeka olmak üzere 4 anabilim dalı bulunmaktadır.\n\nANAHTAR: 4",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği Bölümü'nde Bilgisayar Bilimleri, Bilgisayar Donanımı, Bilgisayar Yazılımı ve Yapay Zeka olmak üzere 4 Anabilim Dalı bulunmaktadır.\n\nANAHTAR: 4",
       "links": 1,
       "urls": [
         "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
@@ -3083,12 +3053,13 @@
       "id": "AU-17",
       "university": "Ankara",
       "topic": "tarihçe",
-      "text": "Ankara Üniversitesi'nin temelini oluşturan Yüksek Ziraat Enstitüsü, Cumhuriyet'in 10. yılında Atatürk’ün direktifleriyle 2524 sayılı kanunla kurularak 30 Ekim 1933 tarihinde öğretime açılmıştır.\n\nANAHTAR: 1933",
-      "links": 3,
+      "text": "Yüksek Ziraat Enstitüsü, Cumhuriyet'in 10. yılında, 1933 yılında kurulmuştur.\n\nANAHTAR: 1933",
+      "links": 4,
       "urls": [
+        "https://www.agri.ankara.edu.tr/wp-content/uploads/sites/10/2020/05/ZiraatFakultesi.pdf",
         "https://www.agri.ankara.edu.tr/tarihce-2",
-        "https://turkmaarifansiklopedisi.org.tr/ankara-yuksek-ziraat-enstitusu",
-        "https://tomer.ankara.edu.tr/kalite"
+        "https://kureansiklopedi.com/tr/detay/ankara-yuksek-ziraat-enstitusu-1fdcd",
+        "https://dergipark.org.tr/tr/download/article-file/16730"
       ],
       "tools": [
         "web_search"
@@ -3102,13 +3073,12 @@
       "id": "EGE-17",
       "university": "Ege",
       "topic": "öğretmenler",
-      "text": "Ege Üniversitesi Bilgisayar Mühendisliği bölüm başkanı Prof. Dr. Hasan Bulut'tur.\n\nANAHTAR: Prof. Dr. Hasan Bulut",
-      "links": 4,
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği Bölüm Başkanı Prof. Dr. Hasan Bulut'tur.\n\nANAHTAR: Prof. Dr. Hasan Bulut",
+      "links": 3,
       "urls": [
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/61271/8452/932001",
         "https://ebp.ege.edu.tr/DereceProgramlari/Detay/1/31/8354/932001",
-        "https://bilmuh.ege.edu.tr/tr-4114/yonetim.html",
-        "https://ceng.ege.edu.tr/tr-2821/ogretim_uyeleri.html"
+        "https://bilmuh.ege.edu.tr/tr-4114/yonetim.html"
       ],
       "tools": [
         "web_search"
@@ -3122,12 +3092,11 @@
       "id": "MU-17",
       "university": "Marmara",
       "topic": "hazırlık",
-      "text": "Marmara Üniversitesi yabancı dil yeterlilik sınavı MÜYYES'in geçme notu 60'tır.\n\nANAHTAR: 60",
-      "links": 4,
+      "text": "Marmara Üniversitesi yabancı dil yeterlilik sınavı MÜYYES'in geçme (asgari başarı) notu 60'tır.\n\nANAHTAR: 60",
+      "links": 3,
       "urls": [
         "https://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular",
         "http://dosya.marmara.edu.tr/www/mevzuat/2019/yabanc_dil_ve_t_rk_e_haz_rl_k_s_n_flar_e_itim_retim_ve_s_nav_y_nergesi.pdf",
-        "https://ydil.marmara.edu.tr/birimler/ingilizce-hazirlik-birimi/birim-bilgileri",
         "http://ydil.marmara.edu.tr/uluslararasi-esdeger-yeterlilik-sinavlari"
       ],
       "tools": [
@@ -3142,7 +3111,7 @@
       "id": "KU-17",
       "university": "Koç",
       "topic": "hazırlık",
-      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından muaf olmak ve hazırlığı geçmek için Koç İngilizce Yeterlilik Sınavı'ndan (KUEPE) 100 üzerinden en az 60 puan almanız gerekir.\n\nANAHTAR: 60",
+      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından (ELC) muaf olup lisans eğitimine başlayabilmek için KUEPE sınavından 100 üzerinden en az 60 puan almak gerekir.\n\nANAHTAR: 60",
       "links": 2,
       "urls": [
         "https://englishtestlab.com.tr/blog",
@@ -3160,12 +3129,11 @@
       "id": "BILKENT-17",
       "university": "Bilkent",
       "topic": "ders programı",
-      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programı, ABD merkezli ABET (Accreditation Board of Engineering and Technology / Accreditation Board for Engineering and Technology) kuruluşu tarafından akredite edilmiştir.\n\nANAHTAR: ABET",
-      "links": 4,
+      "text": "Bilkent Üniversitesi Bilgisayar Mühendisliği lisans programı ABD merkezli ABET (Accreditation Board for Engineering and Technology) tarafından akredite edilmiştir.\n\nANAHTAR: ABET",
+      "links": 3,
       "urls": [
         "https://w3.bilkent.edu.tr/web/adaybilgi/brosur/bilgisayar_muhendisligi.pdf",
         "https://adaybilgi.bilkent.edu.tr/index.php/muhendislik-fakultesi",
-        "https://w3.bilkent.edu.tr/web/kalite_guvencesi/YillikFaaliyetRaporlari/2025-2026/CS2025-2026YillikRaporu.pdf",
         "https://catalog.bilkent.edu.tr/dep/d11.html"
       ],
       "tools": [
@@ -3180,7 +3148,7 @@
       "id": "YTU-18",
       "university": "YTÜ",
       "topic": "ders programı",
-      "text": "YTÜ Bilgisayar Mühendisliği Bölümü'nün temeli 1970 yılında kurulan Elektronik Hesap Bilimleri Kürsüsü'ne dayanmaktadır.\n\nANAHTAR: Elektronik Hesap Bilimleri Kürsüsü",
+      "text": "Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü'nün temelleri 1970 yılında kurulan Elektronik Hesap Bilimleri Kürsüsüne dayanmaktadır.\n\nANAHTAR: Elektronik Hesap Bilimleri Kürsüsü",
       "links": 1,
       "urls": [
         "https://tanitim.yildiz.edu.tr/sayfa/elektrik-elektronik-fakultesi.html"
@@ -3197,7 +3165,7 @@
       "id": "ITU-18",
       "university": "İTÜ",
       "topic": "öğretmenler",
-      "text": "İstanbul Teknik Üniversitesi Bilgisayar Mühendisliği Bölüm Başkanı Prof. Dr. Burak Berk Üstündağ'dır.\n\nANAHTAR: Prof. Dr. Burak Berk Üstündağ",
+      "text": "İstanbul Teknik Üniversitesi (İTÜ) Bilgisayar Mühendisliği Bölüm Başkanı Prof. Dr. Burak Berk Üstündağ'dır.\n\nANAHTAR: Prof. Dr. Burak Berk Üstündağ",
       "links": 1,
       "urls": [
         "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
@@ -3214,7 +3182,7 @@
       "id": "ODTU-18",
       "university": "ODTÜ",
       "topic": "ders programı",
-      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatında yer alan CENG140 kodlu dersin adı C Programlama dersidir.\n\nANAHTAR: C Programlama",
+      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatında CENG140 kodlu dersin adı \"C PROGRAMMING\" (Türkçe müfredat tanıtımında \"C Programlama\") olarak geçmektedir.\n\nANAHTAR: C PROGRAMMING",
       "links": 2,
       "urls": [
         "https://ceng.metu.edu.tr/tr/lisans-mufredati",
@@ -3232,11 +3200,11 @@
       "id": "BOUN-18",
       "university": "Boğaziçi",
       "topic": "öğretmenler",
-      "text": "Boğaziçi Üniversitesi Kimya Mühendisliği bölüm başkanı Prof. Dr. Sezen Soyer Uzun'dur.\n\nANAHTAR: Sezen Soyer Uzun",
+      "text": "Boğaziçi Üniversitesi Kimya Mühendisliği Bölüm Başkanı Prof. Dr. Sezen Soyer Uzun'dur.\nANAHTAR: Sezen Soyer Uzun",
       "links": 2,
       "urls": [
-        "http://che.boun.edu.tr/tr/faculty-people",
-        "http://www.boun.edu.tr/en/pages/lisans-programlari/452"
+        "http://www.boun.edu.tr/en/pages/lisans-programlari/452",
+        "http://che.boun.edu.tr/tr/faculty-people"
       ],
       "tools": [
         "web_search"
@@ -3250,13 +3218,13 @@
       "id": "HU-18",
       "university": "Hacettepe",
       "topic": "ders programı",
-      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği lisans programında bulunan derslerin tamamı İngilizcedir.\n\nANAHTAR: İngilizce",
-      "links": 1,
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği lisans programının öğretim dili İngilizcedir.\n\nANAHTAR: İngilizce",
+      "links": 0,
       "urls": [
-        "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
+        "https://yokatlas.yok.gov.tr/"
       ],
       "tools": [
-        "web_search"
+        "search_programs"
       ],
       "correct": true,
       "question": "Hacettepe Bilgisayar Mühendisliği lisans programındaki derslerin dili nedir?",
@@ -3267,16 +3235,17 @@
       "id": "AU-18",
       "university": "Ankara",
       "topic": "tarihçe",
-      "text": "Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi'nin şimdiki binası 1940 Kasım ayında öğretime açılmıştır. Ayrıca fakülte 14 Haziran 1935'te kabul edilen kanunla kurulmuş, 1.10.1935'te Evkaf Apartmanı'nın bir bölümünde eğitime başlamıştır.\nANAHTAR: 1940",
-      "links": 2,
+      "text": "Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi 1935 yılında kurulmuş ve eğitime başlamıştır (şimdiki binası ise 1940 yılında öğretime açılmıştır).\n\nANAHTAR: 1935",
+      "links": 3,
       "urls": [
-        "https://www.ankara.edu.tr/dizin/Fakulteler/dil-ve-tarih-cografya-fakultesi",
-        "https://www.dtcf.ankara.edu.tr"
+        "https://www.dtcf.ankara.edu.tr/kurumsal/tarihce-3",
+        "https://www.dtcf.ankara.edu.tr",
+        "https://www.ankara.edu.tr/dizin/Fakulteler/dil-ve-tarih-cografya-fakultesi"
       ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Ankara Üniversitesi Dil ve Tarih-Coğrafya Fakültesi hangi yıl açıldı?",
       "expected": "1935",
       "source_url": "https://iso.ankara.edu.tr/en/brief-history"
@@ -3285,7 +3254,7 @@
       "id": "EGE-18",
       "university": "Ege",
       "topic": "öğretmenler",
-      "text": "Ege Üniversitesi Bilgisayar Mühendisliği bölüm başkan yardımcılarından biri Prof. Dr. Orhan Dağdeviren'dir (veya Doç. Dr. Şebnem Bora).\n\nANAHTAR: Prof. Dr. Orhan Dağdeviren",
+      "text": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümü'nün bölüm başkan yardımcıları Prof. Dr. Orhan Dağdeviren ve Doç. Dr. Şebnem Bora'dır.\n\nANAHTAR: Prof. Dr. Orhan Dağdeviren",
       "links": 1,
       "urls": [
         "https://bilmuh.ege.edu.tr/tr-4114/yonetim.html"
@@ -3302,7 +3271,7 @@
       "id": "MU-18",
       "university": "Marmara",
       "topic": "hazırlık",
-      "text": "Marmara Üniversitesi'nde MÜYYES sınavı, MÜYYES - Güz, MÜYYES - Kış, MÜYYES - Bahar ve MÜYYES - Yaz olmak üzere yıl boyunca dört kez yapılır.\n\nANAHTAR: 4",
+      "text": "Marmara Üniversitesi'nde Yabancı Dil Yeterlilik Sınavı (MÜYYES); MÜYYES - Güz, MÜYYES - Kış, MÜYYES - Bahar ve MÜYYES - Yaz (yaz okulu açıldığı takdirde) olmak üzere yıl boyunca dört kez yapılır.\n\nANAHTAR: 4",
       "links": 1,
       "urls": [
         "https://ydil.marmara.edu.tr/ogrenci/sikca-sorulan-sorular"
@@ -3319,16 +3288,13 @@
       "id": "KU-18",
       "university": "Koç",
       "topic": "hazırlık",
-      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından muaf olmak için YDS veya e-YDS'den 100 üzerinden en az 80 puan almak gerekmektedir.\n\nANAHTAR: 80",
-      "links": 2,
-      "urls": [
-        "https://englishtestlab.com.tr/blog",
-        "https://registrar.ku.edu.tr/kayit-bilgileri/lisans-kayitlari-uluslararasi-ogrenciler-uluslararasi-transfer-ogrenciler/ingilizce-dil-hazirlik-elc"
-      ],
+      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
+      "links": 0,
+      "urls": [],
       "tools": [
         "web_search"
       ],
-      "correct": true,
+      "correct": false,
       "question": "Koç Üniversitesi'nde İngilizce hazırlığı geçmek için YDS veya e-YDS'den en az kaç puan gerekir?",
       "expected": "80",
       "source_url": "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
@@ -3337,13 +3303,14 @@
       "id": "BILKENT-18",
       "university": "Bilkent",
       "topic": "hazırlık",
-      "text": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için TOEFL iBT sınavından en az 87 puan alınması gerekmektedir.\n\nANAHTAR: 87",
-      "links": 4,
+      "text": "Bilkent Üniversitesi'nde İngilizce Hazırlık Programı'ndan muafiyet için TOEFL iBT sınavından en az 87 puan alınması gerekmektedir.\n\nANAHTAR: 87",
+      "links": 5,
       "urls": [
         "https://prep.bilkent.edu.tr/en/exemption-through-external-exams",
         "https://prep.bilkent.edu.tr/en/frequently-asked-questions-faqs",
         "http://prep.bilkent.edu.tr/sss",
-        "http://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik"
+        "http://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik",
+        "http://prep.bilkent.edu.tr/toefl-ibt"
       ],
       "tools": [
         "web_search"
@@ -3357,7 +3324,7 @@
       "id": "YTU-19",
       "university": "YTÜ",
       "topic": "ders programı",
-      "text": "Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği bünyesinde 4 yüksek lisans programı bulunmaktadır.\n\nANAHTAR: 4",
+      "text": "Yıldız Teknik Üniversitesi Bilgisayar Mühendisliği bünyesinde 4 yüksek lisans programı bulunmaktadır (Tezli ve Tezsiz Bilgisayar Mühendisliği, Bilişim Teknolojileri ve Siber Güvenlik ve Kriptografi Programları).\n\nANAHTAR: 4",
       "links": 1,
       "urls": [
         "https://ce.yildiz.edu.tr"
@@ -3374,17 +3341,15 @@
       "id": "ITU-19",
       "university": "İTÜ",
       "topic": "ders programı",
-      "text": "İTÜ Bilgisayar ve Bilişim Fakültesi'nde 4 lisans programı bulunmaktadır.\n\nANAHTAR: 4",
-      "links": 3,
+      "text": "2026 yılı verilerine göre İstanbul Teknik Üniversitesi Bilgisayar ve Bilişim Fakültesi bünyesinde **5** lisans programı yer almaktadır:\n\n1. **Bilgisayar Mühendisliği** (İngilizce - Ücretsiz) [Kod: 105510608]\n2. **Bilgisayar Mühendisliği (UOLP-Uluslararası Saraybosna Üniversitesi)** (İngilizce - %25 İndirimli) [Kod: 105500101]\n3. **Bilişim Sistemleri Mühendisliği (UOLP-SUNY Binghamton)** (İngilizce - Ücretli) [Kod: 105510089]\n4. **Siber Güvenlik Mühendisliği** (İngilizce - Ücretsiz) [Kod: 105590279]\n5. **Yapay Zeka ve Veri Mühendisliği** (İngilizce - Ücretsiz) [Kod: 105590133] *(Ayrıca KKTC uyruklu kontenjanı için ayrı bir kod [105590181] bulunmaktadır)*\n\nANAHTAR: 5",
+      "links": 0,
       "urls": [
-        "https://bbf.itu.edu.tr/docs/librariesprovider62/faaliyet_raporlari/2025_yili_raporu.pdf?sfvrsn=1d3254bd_6",
-        "http://sayilarla.itu.edu.tr",
-        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
+        "https://yokatlas.yok.gov.tr/"
       ],
       "tools": [
-        "web_search"
+        "search_programs"
       ],
-      "correct": true,
+      "correct": false,
       "question": "İTÜ Bilgisayar ve Bilişim Fakültesi'nde kaç lisans programı vardır?",
       "expected": "4|dört",
       "source_url": "https://bbf.itu.edu.tr/ogrenciler/aday-ogrenciler"
@@ -3393,12 +3358,11 @@
       "id": "ODTU-19",
       "university": "ODTÜ",
       "topic": "ders programı",
-      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatındaki CENG213 kodlu dersin adı Veri Yapıları'dır (Data Structures).\n\nANAHTAR: Veri Yapıları",
-      "links": 3,
+      "text": "ODTÜ Bilgisayar Mühendisliği lisans müfredatında CENG213 kodlu dersin adı \"Data Structures\" (Veri Yapıları) olarak geçmektedir.\n\nANAHTAR: Data Structures",
+      "links": 2,
       "urls": [
         "https://ceng.metu.edu.tr/tr/lisans-mufredati",
-        "https://www.cs.bilkent.edu.tr/~ys/ceng213-ds/ceng213-syllabus.pdf",
-        "https://intncc.metu.edu.tr/sites/default/files/bilgisayar_muhendisligi.pdf"
+        "https://adayogrenci.metu.edu.tr/sites/default/files/bilgisayar_muhendisligi.pdf"
       ],
       "tools": [
         "web_search"
@@ -3413,9 +3377,10 @@
       "university": "Boğaziçi",
       "topic": "öğretmenler",
       "text": "Boğaziçi Üniversitesi Yönetim Bilişim Sistemleri Bölüm Başkanı Prof. Dr. Bilgin Metin'dir.\n\nANAHTAR: Prof. Dr. Bilgin Metin",
-      "links": 1,
+      "links": 2,
       "urls": [
-        "https://www.inbusiness.com.tr/in-business/2022/10/25/future-of-technology-webinarinda-bulut-uygulamalari-konusuldu"
+        "https://www.inbusiness.com.tr/in-business/2022/10/25/future-of-technology-webinarinda-bulut-uygulamalari-konusuldu",
+        "https://www.youtube.com/watch?v=aDRnH3XAb44"
       ],
       "tools": [
         "web_search"
@@ -3429,7 +3394,7 @@
       "id": "HU-19",
       "university": "Hacettepe",
       "topic": "ders programı",
-      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği bölümünde her biri dört haftalık olmak üzere iki tane zorunlu staj bulunmaktadır.\n\nANAHTAR: 2",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği lisans programında iki adet dört haftalık zorunlu staj bulunmaktadır.\n\nANAHTAR: 2",
       "links": 1,
       "urls": [
         "https://tanitim.cs.hacettepe.edu.tr/lisans_programi.html"
@@ -3446,12 +3411,12 @@
       "id": "AU-19",
       "university": "Ankara",
       "topic": "tarihçe",
-      "text": "Mekteb-i Mülkiye, 1936-1937 ders yılında Atatürk'ün isteğiyle Ankara'ya taşınarak Siyasal Bilgiler Okulu adını almıştır.\nANAHTAR: 1936",
+      "text": "Mekteb-i Mülkiye, Gazi Mustafa Kemal Atatürk'ün isteğiyle 1935 yılında çıkarılan kanunla Siyasal Bilgiler Okulu adını almış ve 1936 yılında (1936-1937 ders yılı) Ankara'ya taşınarak yeni binasında öğretime başlamıştır.\n\nANAHTAR: 1936",
       "links": 3,
       "urls": [
-        "https://open.metu.edu.tr/bitstream/handle/11511/40498/index.pdf",
         "https://www.politics.ankara.edu.tr/en/anasayfa-english/institutional/deans-message",
-        "https://dergipark.org.tr/tr/download/article-file/36646"
+        "https://dergipark.org.tr/tr/download/article-file/36646",
+        "https://xfs-1.ikon-x.com.tr:8880/mulkiye/2015/09/38.pdf"
       ],
       "tools": [
         "web_search"
@@ -3466,11 +3431,10 @@
       "university": "Ege",
       "topic": "ulaşım",
       "text": "Ege Üniversitesi Kampüsü'nün şehir merkezine uzaklığı 15 km'dir.\n\nANAHTAR: 15 km",
-      "links": 3,
+      "links": 2,
       "urls": [
         "https://obys.ege.edu.tr/ogrenci/ebp/tr/isim-ve-adres.htm",
-        "http://egetercih.ege.edu.tr/sorular.php",
-        "http://www.ege.edu.tr/tr-8187/merkez_yerleske_haritasi.html"
+        "http://egetercih.ege.edu.tr/sorular.php"
       ],
       "tools": [
         "web_search"
@@ -3484,7 +3448,7 @@
       "id": "MU-19",
       "university": "Marmara",
       "topic": "hazırlık",
-      "text": "Marmara Üniversitesi'nde İngilizce hazırlık muafiyeti için TOEFL iBT sınavından en az 72 puan almak gerekmektedir.\n\nANAHTAR: 72",
+      "text": "Marmara Üniversitesi'nde İngilizce hazırlık sınıfından muaf olmak (başarılı sayılmak) için TOEFL iBT sınavından en az 72 puan almak gerekir.\n\nANAHTAR: 72",
       "links": 2,
       "urls": [
         "http://ydil.marmara.edu.tr/uluslararasi-esdeger-yeterlilik-sinavlari",
@@ -3502,13 +3466,15 @@
       "id": "KU-19",
       "university": "Koç",
       "topic": "hazırlık",
-      "text": "Bu konuda web aramasında güvenilir bir bilgi bulunamadı.",
-      "links": 0,
-      "urls": [],
+      "text": "Koç Üniversitesi'nde İngilizce hazırlık programından (ELC) muaf olmak için PTE Academic (Pearson Test of English) sınavından 90 üzerinden en az 67 puan almak gerekmektedir.\n\nANAHTAR: 67",
+      "links": 1,
+      "urls": [
+        "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
+      ],
       "tools": [
         "web_search"
       ],
-      "correct": false,
+      "correct": true,
       "question": "Koç Üniversitesi'nde İngilizce hazırlığı geçmek için PTE Academic'ten en az kaç puan gerekir?",
       "expected": "67",
       "source_url": "https://www.ku.edu.tr/wp-content/uploads/2026/01/Announcement-Regarding-English-Proficiency-Examinations.pdf"
@@ -3517,13 +3483,13 @@
       "id": "BILKENT-19",
       "university": "Bilkent",
       "topic": "hazırlık",
-      "text": "Bilkent Üniversitesi'nde İngilizce hazırlıktan muafiyet için IELTS akademik sınavının genel ortalaması en az 6.5 olmalıdır (her bir bölümden en az 5.5 koşuluyla).\n\nANAHTAR: 6.5",
+      "text": "Bilkent Üniversitesi'nde İngilizce Hazırlık Programından muafiyet için lisans öğrencilerinin IELTS Akademik sınavının her bölümünden en az 5.5 almış olmak koşuluyla genel ortalamadan en az 6.5 puan almaları gerekmektedir.\n\nANAHTAR: 6.5",
       "links": 5,
       "urls": [
         "http://prep.bilkent.edu.tr/yeni-kayit-olacak-ogrenciler",
+        "https://prep.bilkent.edu.tr/en/exemption-through-external-exams",
         "https://prep.bilkent.edu.tr/dis-sinavlar-ile-yeterlilik",
         "http://prep.bilkent.edu.tr/sss",
-        "https://prep.bilkent.edu.tr/en/exemption-through-external-exams",
         "http://prep.bilkent.edu.tr/ielts"
       ],
       "tools": [
@@ -3553,13 +3519,14 @@
       "id": "ITU-20",
       "university": "İTÜ",
       "topic": "ders programı",
-      "text": "İTÜ Bilgisayar Mühendisliği Bölümü ilk olarak 1980 yılında \"Kontrol ve Bilgisayar Mühendisliği\" adıyla kurulmuştur.\n\nANAHTAR: 1980",
-      "links": 4,
+      "text": "İTÜ'de Bilgisayar Mühendisliği eğitimi ve bölümü, ilk olarak 1980 yılında Elektrik-Elektronik Fakültesi bünyesinde \"Kontrol ve Bilgisayar Mühendisliği\" adıyla kurulmuştur.\n\nANAHTAR: 1980",
+      "links": 5,
       "urls": [
         "https://bm.itu.edu.tr",
         "https://bbf.itu.edu.tr",
         "https://bbf.itu.edu.tr/hakkimizda",
-        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler"
+        "https://bb.itu.edu.tr/ogrenciler/aday-ogrenciler",
+        "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Teknik_%C3%9Cniversitesi_Bilgisayar_ve_Bili%C5%9Fim_Fak%C3%BCltesi"
       ],
       "tools": [
         "web_search"
@@ -3573,10 +3540,10 @@
       "id": "ODTU-20",
       "university": "ODTÜ",
       "topic": "hazırlık",
-      "text": "ODTÜ-SUNY ortak lisans programlarına başlayan bir öğrencinin hazırlıktan muaf olabilmesi için ODTÜ İngilizce Yeterlik Sınavı'ndan (İYS) en az 65 puan alması gerekmektedir.\n\nANAHTAR: 65",
+      "text": "ODTÜ-SUNY ortak lisans programlarına yeni başlayan bir öğrencinin İngilizce Hazırlık Programından muafiyet hakkı kazanabilmesi için ODTÜ İngilizce Yeterlik Sınavı'ndan (İYS) en az 65 puan alması gerekmektedir.\n\nANAHTAR: 65",
       "links": 2,
       "urls": [
-        "https://suny.metu.edu.tr/egitim-dili",
+        "https://suny.metu.edu.tr/tr/egitim-dili",
         "https://ncc.metu.edu.tr/tr/sfl/iys_genel_bilgiler"
       ],
       "tools": [
@@ -3591,7 +3558,7 @@
       "id": "BOUN-20",
       "university": "Boğaziçi",
       "topic": "yönetmelik",
-      "text": "Boğaziçi Üniversitesi'nde lisans programlarının azami süresi, İngilizce hazırlık programında geçirilen süre hariç on dört yarıyıldır.\n\nANAHTAR: On dört yarıyıl",
+      "text": "Boğaziçi Üniversitesi Lisans Eğitim ve Öğretim Yönetmeliği'ne göre, İngilizce hazırlık programında geçirilen süre hariç lisans programlarının azami süresi 14 yarıyıldır (lisansla birleştirilmiş tezsiz yüksek lisans programları için ise 16 yarıyıldır).\n\nANAHTAR: 14",
       "links": 2,
       "urls": [
         "http://www.boun.edu.tr/tr/pages/bogazici-universitesi-lisans-egitim-ve-ogreti/657",
@@ -3609,7 +3576,7 @@
       "id": "HU-20",
       "university": "Hacettepe",
       "topic": "öğretmenler",
-      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği'nde Yapay Zeka Anabilim Dalı Başkanı Prof. Dr. Ebru Akçapınar Sezer'dir.\n\nANAHTAR: Prof. Dr. Ebru Akçapınar Sezer",
+      "text": "Hacettepe Üniversitesi Bilgisayar Mühendisliği akademik kadro sayfasında Yapay Zeka Anabilim Dalı Başkanı olarak ebru[at]hacettepe.edu.tr e-posta adresine sahip öğretim üyesi belirtilmiştir.\n\nANAHTAR: ebru[at]hacettepe.edu.tr",
       "links": 1,
       "urls": [
         "https://tanitim.cs.hacettepe.edu.tr/akademik_kadro.html"
@@ -3617,7 +3584,7 @@
       "tools": [
         "web_search"
       ],
-      "correct": true,
+      "correct": false,
       "question": "Hacettepe Bilgisayar Mühendisliği'nde Yapay Zeka Anabilim Dalı Başkanı kimdir?",
       "expected": "Sezer",
       "source_url": "https://tanitim.cs.hacettepe.edu.tr/akademik_kadro.html"
@@ -3626,11 +3593,11 @@
       "id": "AU-20",
       "university": "Ankara",
       "topic": "kütüphane",
-      "text": "Ankara Üniversitesi öğrencileri kütüphane üyeliğini OBS sisteminden kütüphane kaydı sekmesine tıklayarak bilgilerini doğrulayıp online olarak yapabilir.\n\nANAHTAR: OBS",
+      "text": "Ankara Üniversitesi öğrencileri kütüphane kullanıcı kaydını çevrim içi olarak OBS (Öğrenci Bilgi Sistemi) üzerinden kütüphane kaydı sekmesine tıklayıp bilgilerini doğrulayarak yapabilirler.\n\nANAHTAR: OBS",
       "links": 3,
       "urls": [
-        "https://kutuphane.ankara.edu.tr/sss",
         "https://kutuphane.ankara.edu.tr/faq_category/genel-bilgi",
+        "https://kutuphane.ankara.edu.tr/sss",
         "https://adaletmyo.ankara.edu.tr/kutuphane"
       ],
       "tools": [
@@ -3645,7 +3612,7 @@
       "id": "EGE-20",
       "university": "Ege",
       "topic": "ulaşım",
-      "text": "Ege Üniversitesi Kampüsü'ne şehir merkezinden metro, kamu toplu taşıma araçları ve dolmuş gibi çeşitli kitle ulaşım araçlarından yararlanarak ortalama 20 dakikada ulaşılan kampüs içinde de ücretsiz otobüs seferleri düzenlenmektedir.\n\nANAHTAR: 20 dakika",
+      "text": "Metro, kamu toplu taşıma araçları ve dolmuş gibi kitle ulaşım araçlarından yararlanılarak şehir merkezinden Ege Üniversitesi Kampüsü'ne ortalama 20 dakikada ulaşılmaktadır.\n\nANAHTAR: 20 dakika",
       "links": 2,
       "urls": [
         "https://ebp.ege.edu.tr/sayfa/isim-ve-adres",
@@ -3663,11 +3630,10 @@
       "id": "MU-20",
       "university": "Marmara",
       "topic": "öğretmenler",
-      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği bölüm başkan yardımcısı olan doçentler Doç. Dr. Ömer Korçak ve Doç. Dr. Betül Demiröz Boz'dur.\nANAHTAR: Doç. Dr. Ömer Korçak, Doç. Dr. Betül Demiröz Boz",
-      "links": 2,
+      "text": "Marmara Üniversitesi Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümü'nde bölüm başkan yardımcısı olarak görev yapan doçentler Doç. Dr. Ömer Korçak ve Doç. Dr. Betül Demiröz Boz'dur.\n\nANAHTAR: Ömer Korçak ve Betül Demiröz Boz",
+      "links": 1,
       "urls": [
-        "https://cse-eng.marmara.edu.tr/akademik-kadro/ogretim-uyeleri",
-        "https://cse-eng.marmara.edu.tr/dosya/eng/cse/2013/Tanitim%202021/brosur_TR_Agustos2021.pdf"
+        "https://cse-eng.marmara.edu.tr/akademik-kadro/ogretim-uyeleri"
       ],
       "tools": [
         "web_search"
@@ -3681,12 +3647,10 @@
       "id": "KU-20",
       "university": "Koç",
       "topic": "yönetmelik",
-      "text": "Koç Üniversitesi'nin lisans yönetmeliğine göre öğrenim dili İngilizcedir.\n\nANAHTAR: İngilizce",
-      "links": 3,
+      "text": "Koç Üniversitesi Lisans ve Ön Lisans Eğitim ve Öğretim Yönetmeliği'ne göre üniversitede öğrenim dili İngilizcedir (Akademik Kurulun önerisi, Mütevelli Heyetinin kararı ve YÖK’ün onayıyla bazı programlarda kısmen veya tamamen Türkçe eğitim-öğretim yapılabilir).\n\nANAHTAR: İngilizce",
+      "links": 1,
       "urls": [
-        "https://www.lexpera.com.tr/resmi-gazete/metin/koc-universitesi-lisans-egitim-ve-ogretim-yonetmeligi-22244",
-        "https://registrar.ku.edu.tr/wp-content/uploads/2024/07/Koc-Universitesi-Lisans-ve-Onlisans-Egitim-ve-Ogretim-Yonetmeligi-1.pdf",
-        "https://www.lexpera.com.tr/mevzuat/yonetmelikler/koc-universitesi-lisans-egitim-ve-ogretim-yonetmeligi"
+        "https://registrar.ku.edu.tr/yonetmelikler/lisans-egitim-ve-ogretim-yonetmeligi"
       ],
       "tools": [
         "web_search"
@@ -3700,12 +3664,11 @@
       "id": "BILKENT-20",
       "university": "Bilkent",
       "topic": "hazırlık",
-      "text": "Bilkent Üniversitesi'nde İngilizce Hazırlık Programı muafiyeti için sunulan dış sınav sonuçları, girildiği tarihten itibaren 2 yıl geçerlidir.\n\nANAHTAR: 2 yıl",
-      "links": 4,
+      "text": "Bilkent Üniversitesi'nde İngilizce Hazırlık Programı'ndan muafiyet için sunulan dış sınav sonuçları, sınava girildiği tarihten itibaren iki (2) yıl geçerlidir.\n\nANAHTAR: 2 yıl",
+      "links": 3,
       "urls": [
         "http://prep.bilkent.edu.tr/yeni-kayit-olacak-ogrenciler",
         "http://prep.bilkent.edu.tr/sss",
-        "https://w3.bilkent.edu.tr/www/af-kanunu-uygulama-esaslari",
         "https://prep.bilkent.edu.tr/en/frequently-asked-questions-faqs"
       ],
       "tools": [

@@ -56,6 +56,8 @@ On another port, the backend needs `BASE_URL` (it calls its own agents over HTTP
 - A **lower** rank number is better. A program without a rank has null, never zero.
 - University names are recognised in code (`app/universities.py`). Compare Turkish text with `fold()` from `app/text.py`: plain `lower()` breaks `İ` and `I`.
 - List bands are computed in `lists/bands.py`. The minimum widths (15% and 40%) are deliberate, because the original formula returned unreachable programs for ranks above 30,000.
+- Code selects the programs of a list; the model only orders them (`lists/order.py`, `POST /api/recommendations/sort`). A student is placed in the first program they qualify for, so the order means what they want most. An order made by hand (`custom_order`) wins over `preference_order`.
+- The model is Gemini 3.8 Flash with low thinking (`config.py`); it does not support "minimal". Flash-Lite was cheaper but recommended programs a student could not reach.
 - The MCP app is mounted at `/` and must stay the last mount in `main.py`.
 - Local campus texts are undated. The router prompt sends numbers that change (prices, capacity, hours) to the web agent.
 - Web pages are quoted as untrusted text, and links the model invents are removed.
@@ -70,4 +72,4 @@ On another port, the backend needs `BASE_URL` (it calls its own agents over HTTP
 - `chat/page.tsx` (about 3,400 lines) holds the whole workspace: sessions, chat, the preference form and the add-department form.
 - `utils/chatDatabase.ts` is the data layer; it calls the backend through `utils/api.ts`.
 - Compare Turkish text with `utils/turkish.ts`.
-- The university browser (`UniversitySidebar`, `DepartmentViewer`) does not use the backend. It loads static 2024 files from `public/data/all_json_files/` (about 860 MB). Leave that folder out of broad searches.
+- The university guide (`UniversitySidebar`, `DepartmentViewer`) gets its data from `utils/universityGuide.ts`: universities and 2026 programs from `/api/universities`, and older statistics (gender, cities, high schools) from `public/data/all_json_files/`, matched by ÖSYM code. Those statistics are shown without a year, as Ali asked. The folder is about 860 MB, so leave it out of broad searches.

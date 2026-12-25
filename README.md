@@ -32,7 +32,7 @@ Yönlendirici, soruyu uygun ajanlara dağıtır, ajanları aynı anda çalışt�
 | Çoklu ajan yönlendirme | `app/agents/router.py` |
 | Web araması | `app/agents/web_agent.py`: yanıtlar bağlantılarıyla gelir |
 
-Dil modeli Gemini 3.5 Flash-Lite'tır. Tercih listesindeki bölümleri model değil, kod seçer.
+Dil modeli Gemini 3.8 Flash'tır (düşük düşünme düzeyi). Tercih listesine girecek bölümleri kod seçer; model yalnızca seçilen bölümleri öğrencinin tercihlerine göre sıralar.
 
 ## Kurulum
 
@@ -79,19 +79,19 @@ cd egitimfrontend && npx tsc --noEmit && npm run lint && npm run build
 
 ### Ölçüm sonuçları
 
-25 Aralık 2026, Gemini 3.5 Flash-Lite:
+25 Aralık 2026, Gemini 3.8 Flash. Karşılaştırma için önceki model de verilmiştir:
 
-| Ölçüm | Hedef | Sonuç | Örnek |
-|---|---|---|---|
-| Veritabanı doğruluğu | %90 | **%99,4** | 5.000 program |
-| Web doğruluğu | %85 | **%84,5** | 200 soru |
-| Hız, 5 kullanıcı | – | **%86,4** | 20 tur |
-| Hız, 10 kullanıcı | %80 | **%82,5** | 20 tur |
+| Ölçüm | Hedef | Sonuç | Örnek | Önceki model (3.5 Flash-Lite) |
+|---|---|---|---|---|
+| Veritabanı doğruluğu | %90 | **%100,0** | 5.000 program | %99,4 |
+| Web doğruluğu | %85 | **%87,0** | 200 soru | %84,5 |
+| Hız, 5 kullanıcı | – | **%77,0** | 20 tur | %86,4 |
+| Hız, 10 kullanıcı | %80 | **%86,6** | 20 tur | %82,5 |
 
-- Web doğruluğu hedefin bir yanıt altındadır: 200 sorunun 169'u doğru, hedef 170.
-- Web ölçümünde yönergeler ilk 50 soruya bakılarak iyileştirildi. Hiç bakılmamış 150 soruda doğruluk %82,0'dır. İlk 110 yanıt, son düzeltmelerden önceki sürümle toplandı.
+- Yeni model daha doğru ama daha yavaştır: tek isteğin ortalama süresi 1,75 sn'den 6,69 sn'ye çıktı.
+- Hız, tek isteğin ortalama süresinin aynı anda gelen isteklerin tamamının bitme süresine (10 kullanıcıda 7,73 sn) oranıdır. Yanıt süresi turdan tura çok değişir (tek kullanıcıda 4,9-13,3 sn); 5 kullanıcıdaki sonucun 10 kullanıcıdakinden düşük çıkması muhtemelen bundandır. Ortalama yerine medyanla 10 kullanıcı sonucu yaklaşık %84'tür. Yalnızca YÖK verisi soruları kullanıldı; web aramalı sorular ölçülmedi.
+- Web ölçümünde yönergeler daha önce ilk 50 soruya bakılarak iyileştirildi. Hiç bakılmamış 150 soruda doğruluk %84,0'dır.
 - Web sorularının doğru yanıtlarını henüz bir kişi kontrol etmedi. Bu yanıtlar, asistanın da kullandığı Tavily aramasıyla bulundu; sonuç bir miktar iyimser olabilir.
-- Hız, tek isteğin ortalama süresinin (1,75 sn) aynı anda gelen isteklerin tamamının bitme süresine (10 kullanıcıda 2,12 sn) oranıdır. Yalnızca YÖK verisi soruları kullanıldı; web aramalı sorular ölçülmedi.
 
 Ayrıntılar: [veritabanı](egitimbackend/evals/reports/db_accuracy.md), [web](egitimbackend/evals/reports/web_accuracy.md), [hız](egitimbackend/evals/reports/speed.md).
 
@@ -110,7 +110,7 @@ uv run python -m evals.speed --rounds 10
 - Veriler 2024-2026 YÖK Atlas sonuçlarıdır; geçmiş sıralamalar bu yılın sonucunu garanti etmez.
 - Özel yetenek sınavıyla öğrenci alan programlar yoktur.
 - Kampüs ve yurt metinlerinin tarihi belli değildir. Ücret, kapasite gibi değişen bilgiler bu yüzden web'den aranır.
-- Üniversite rehberindeki ayrıntılı bölüm sayfaları 2024 verisini kullanır.
+- Üniversite rehberindeki puan, sıralama ve kontenjanlar 2026 verisidir. Cinsiyet, şehir, lise ve kayıt istatistiklerinin 2026 verisi olmadığı için bunlar daha eski bir yıla aittir.
 - Proje tek bilgisayarda gösterim için hazırlanmıştır, internete açık bir hizmet değildir.
 
 ## Ekran görüntüleri
