@@ -9,6 +9,7 @@ import { generateChatTitleYKS } from '../utils/generatesessionname';
 import FloatingMenu from '../components/FloatingMenu';
 import Sidebar, { ChatSession } from '../components/Sidebar';
 import UniversitySidebar from '../components/UniversitySidebar';
+import { tidyMarkdown } from '../utils/markdown';
 import RecommendationsPanel from '../components/RecommendationsPanel';
 import DepartmentDropdown from '../components/DepartmentDropdown';
 import CityDropdown from '../components/CityDropdown';
@@ -360,6 +361,10 @@ export default function ChatPage() {
         const { success: recSuccess, error: recError } = await chatDatabase.saveUserRecommendations(allRecommendations);
         
         if (recSuccess) {
+          // Without this order the list is still usable, sorted by ranking
+          setTypingMessage("Tercih listeniz sıralanıyor");
+          const { success: isSorted } = await chatDatabase.sortRecommendations();
+
           // Update status to show user now has both preferences and recommendations
           setHasExistingPreferences(true);
           setHasExistingRecommendations(true);
@@ -380,7 +385,9 @@ export default function ChatPage() {
           // Just update the UI message to show the simple confirmation instead of raw JSON
           if (aiMessage) {
             // Replace the AI message content with our simple message
-            aiMessage.text = "Tercih listesi oluşturuldu.";
+            aiMessage.text = isSorted
+              ? "Tercih listesi oluşturuldu ve tercihlerinize göre sıralandı."
+              : "Tercih listesi oluşturuldu.";
             // Add the modified AI message to the UI
             setMessages(prev => [...prev, aiMessage]);
           }
@@ -499,7 +506,7 @@ export default function ChatPage() {
         } else if (aiMessage) {
           // Use the existing recommendation parsing logic here...
           // This is complex logic, so I'll reference the existing implementation
-          handleRecommendationResponse(aiMessage);
+          await handleRecommendationResponse(aiMessage);
         }
       } catch (error) {
         console.error('Unexpected error creating recommendation list:', error);
@@ -1594,7 +1601,8 @@ export default function ChatPage() {
               scholarship_type: String(rec.scholarship_type),
               university_type: String(rec.university_type),
               category: String(rec.category),
-              custom_order: rec.custom_order ? Number(rec.custom_order) : undefined
+              custom_order: rec.custom_order,
+              preference_order: rec.preference_order
             });
 
             // Combine existing and new recommendations
@@ -1606,6 +1614,12 @@ export default function ChatPage() {
             const { success: recSuccess, error: recError } = await chatDatabase.saveUserRecommendations(combinedRecommendations);
             
             if (recSuccess) {
+              // Without this order the new programs come last, sorted by ranking
+              setTypingMessage("Tercih listeniz sıralanıyor");
+              setIsTyping(true);
+              await chatDatabase.sortRecommendations();
+              setIsTyping(false);
+
               // Save add department completion as QA pair
               // Use a more robust pairIndex calculation to avoid duplicates
               const { data: existingPairs } = await chatDatabase.getSessionQAPairs(currentSessionId);
@@ -2035,7 +2049,7 @@ export default function ChatPage() {
 
   // Function to render text with markdown-style bold formatting
   const renderFormattedText = (text: string) => {
-    const parts = text.split(/(\*\*.*?\*\*|\*\(.*?\)\*)/g);
+    const parts = tidyMarkdown(text).split(/(\*\*.*?\*\*|\*\(.*?\)\*)/g);
     return parts.map((part, index) => {
       if (part.startsWith('*(') && part.endsWith(')*')) return <em key={index}>{part.slice(1, -1)}</em>;
       if (part.startsWith('**') && part.endsWith('**')) {

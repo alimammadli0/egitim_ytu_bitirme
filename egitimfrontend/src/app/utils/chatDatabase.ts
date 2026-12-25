@@ -41,7 +41,8 @@ export interface Recommendation {
   scholarship_type: string;
   university_type: string;
   category: string;
-  custom_order?: number;
+  custom_order?: number; // set when the student moves programs by hand
+  preference_order?: number; // set by sortRecommendations
 }
 
 export interface AnswerSource {
@@ -138,6 +139,11 @@ export class ChatDatabase {
 
   saveUserRecommendations(recommendations: Recommendation[]): Done {
     return done(api('/recommendations', 'PUT', recommendations));
+  }
+
+  // The model orders the saved list by the student's preferences.
+  sortRecommendations(): Done {
+    return done(api('/recommendations/sort', 'POST'));
   }
 
   deleteUserRecommendations(): Done {

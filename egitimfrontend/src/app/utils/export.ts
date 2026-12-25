@@ -1,6 +1,7 @@
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { Message } from './chat';
+import { plainText } from './markdown';
 
 export interface ExportOptions {
   format: 'pdf' | 'image';
@@ -145,7 +146,7 @@ export class ChatExporter {
         // Content
           pdf.setFontSize(10);
           pdf.setTextColor(31, 41, 55);
-        const lines = wrapText(pdf, msg.text, contentWidth);
+        const lines = wrapText(pdf, plainText(msg.text), contentWidth);
         for (const line of lines) {
           if (y > pageHeight - margin - 20) {
             pdf.addPage();

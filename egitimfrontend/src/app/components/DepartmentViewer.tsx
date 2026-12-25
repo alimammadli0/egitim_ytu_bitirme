@@ -1,117 +1,20 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { atlasDataManager } from '../utils/atlasDataManager';
+import { loadPrograms, UNKNOWN, type Program } from '../utils/universityGuide';
 import { normalizeTurkishText } from '../utils/turkish';
-
-interface DepartmentData {
-  name: string;
-  faculty: string;
-  scoreType: string;
-  quota: string;
-  placementRate: string;
-  lastPersonScore: string;
-  averageScore: string;
-  averageDiploma: string;
-  osymCode: string;
-  scholarshipType: string;
-  universityType: string;
-  programType: 'lisans' | 'önlisans';
-  // Enhanced data
-  genderDistribution?: {
-    male: number;
-    female: number;
-    malePercentage: string;
-    femalePercentage: string;
-  };
-  topCities?: Array<{
-    city: string;
-    count: number;
-    percentage: number;
-  }>;
-  cityDistribution?: {
-    sameCity: { count: number; percentage: string; gender: string };
-    differentCity: { count: number; percentage: string; gender: string };
-  };
-  regionDistribution?: Array<{
-    region: string;
-    count: number;
-    percentage: string;
-  }>;
-  educationStatus?: Array<{
-    status: string;
-    count: number;
-    percentage: number;
-  }>;
-  graduationYears?: Array<{
-    year: string;
-    count: number;
-    percentage: number;
-  }>;
-  highSchoolFields?: Array<{
-    field: string;
-    count: number;
-    percentage: number;
-  }>;
-  highSchoolTypes?: {
-    general?: Array<{ type: string; count: number; percentage: number }>;
-    vocational?: Array<{ type: string; count: number; percentage: number }>;
-  };
-  quotaDetails?: Array<{
-    type: string;
-    quota: string;
-    placed: string | null;
-    placementRate: string | null;
-  }>;
-  topHighSchools?: Array<{
-    school: string;
-    total: number;
-    newGraduates: number;
-    previousGraduates: number;
-  }>;
-  // NEW: Additional comprehensive data
-  scoreStatistics?: {
-    lastPersonRanking: string;
-    lastPersonRankingWithBonus: string;
-    ceilingScore: string;
-    ceilingRanking: string;
-    historicalImprovement: string;
-  };
-  registrationData?: {
-    totalPlaced: string;
-    registeredStudents: string;
-    didNotRegister: string;
-    additionalPlacements: string;
-  };
-  enhancedQuotaDetails?: Array<{
-    type: string;
-    quota: string;
-    placed: string | null;
-    placementRate: string | null;
-    registeredStudents: string | null;
-    didNotRegister: string | null;
-  }>;
-  studentStatistics?: {
-    totalStudents: number;
-    averageScore: string;
-    averageDiploma: string;
-    scoreRange?: {
-      min: number;
-      max: number;
-    };
-  };
-}
 
 interface DepartmentViewerProps {
   universityName: string;
   isDarkTheme: boolean;
 }
 
+const TYPE_ICONS: Record<string, string> = { Devlet: '🏛️', Vakıf: '🏢', KKTC: '🏝️', Yurtdışı: '🌍' };
+
 export default function DepartmentViewer({ universityName, isDarkTheme }: DepartmentViewerProps) {
-  const [departments, setDepartments] = useState<DepartmentData[]>([]);
+  const [departments, setDepartments] = useState<Program[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [totalDepartments, setTotalDepartments] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedFaculty, setSelectedFaculty] = useState<string>('all');
   const [selectedProgramType, setSelectedProgramType] = useState<string>('all');
@@ -125,15 +28,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
     setError(null);
 
     try {
-      const summary = await atlasDataManager.getDepartmentSummary(universityName);
-      
-      if (summary) {
-        setDepartments(summary.departments);
-        setTotalDepartments(summary.totalDepartments);
-      } else {
-        setDepartments([]);
-        setTotalDepartments(0);
-      }
+      setDepartments(await loadPrograms(universityName));
     } catch (err) {
       console.error('Error loading department data:', err);
       setError('Bölüm bilgileri yüklenirken hata oluştu.');
@@ -154,7 +49,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
     const matchesSearch = normalizedDepartmentName.includes(normalizedSearchTerm) ||
                          normalizedFacultyName.includes(normalizedSearchTerm);
     const matchesFaculty = selectedFaculty === 'all' || dept.faculty === selectedFaculty;
-    const matchesProgramType = selectedProgramType === 'all' || dept.programType === selectedProgramType;
+    const matchesProgramType = selectedProgramType === 'all' || dept.level === selectedProgramType;
     return matchesSearch && matchesFaculty && matchesProgramType;
   });
 
@@ -162,8 +57,8 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
   const faculties = Array.from(new Set(departments.map(dept => dept.faculty))).sort();
   
   // Calculate program type counts
-  const lisansCount = departments.filter(dept => dept.programType === 'lisans').length;
-  const onlisansCount = departments.filter(dept => dept.programType === 'önlisans').length;
+  const lisansCount = departments.filter(dept => dept.level === 'lisans').length;
+  const onlisansCount = departments.filter(dept => dept.level === 'önlisans').length;
   
   // Get university type (should be the same for all programs in a university)
   const universityType = departments.length > 0 ? departments[0].universityType : null;
@@ -196,7 +91,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
       SÖZ: isDarkTheme 
         ? 'bg-gradient-to-r from-green-500/30 to-emerald-500/30 text-emerald-300 border border-emerald-400/50 shadow-lg shadow-green-500/20' 
         : 'bg-gradient-to-r from-green-100 to-emerald-100 text-green-700 border border-green-300 shadow-lg shadow-green-500/20',
-      EŞA: isDarkTheme 
+      EA: isDarkTheme 
         ? 'bg-gradient-to-r from-orange-500/30 to-amber-500/30 text-amber-300 border border-amber-400/50 shadow-lg shadow-orange-500/20' 
         : 'bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 border border-orange-300 shadow-lg shadow-orange-500/20',
       default: isDarkTheme 
@@ -281,7 +176,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
           </div>
           <h3 className={`text-lg font-bold ${themeStyles.text} mb-2`}>Bölüm Verisi Bulunamadı</h3>
           <p className={`text-sm ${themeStyles.subText}`}>
-            Bu üniversite için Atlas Yükseköğretim verileri henüz mevcut değil.
+            Bu üniversitenin 2026 kılavuzunda programı yok.
           </p>
         </div>
       </div>
@@ -299,7 +194,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
             </h3>
             <div className="flex items-center space-x-4">
               <p className={`text-sm ${themeStyles.colors.stats.quota} font-medium flex items-center`}>
-                🎯 {totalDepartments} bölüm
+                🎯 {departments.length} bölüm
               </p>
               {lisansCount > 0 && (
                 <p className={`text-sm ${themeStyles.colors.education.years} font-medium flex items-center`}>
@@ -313,16 +208,13 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
               )}
               {universityType && (
                 <p className={`text-sm ${
-                  universityType === 'Devlet' 
-                    ? themeStyles.colors.stats.score 
-                    : themeStyles.colors.schools.fields
+                  universityType === 'Vakıf'
+                    ? themeStyles.colors.schools.fields
+                    : themeStyles.colors.stats.score
                 } font-medium flex items-center`}>
-                  {universityType === 'Devlet' ? '🏛️ Devlet Üniversitesi' : '🏢 Vakıf Üniversite'}
+                  {TYPE_ICONS[universityType]} {universityType}
                 </p>
               )}
-              <p className={`text-sm ${themeStyles.colors.education.years} font-medium flex items-center`}>
-                📅 2024 Yılı Verileri
-              </p>
             </div>
           </div>
         </div>
@@ -383,16 +275,33 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
       {/* Department Cards */}
       <div className="space-y-4">
         {displayedDepartments.map((dept, index) => {
-          const isExpanded = expandedDept === dept.name;
-          const totalGender = (dept.genderDistribution?.male || 0) + (dept.genderDistribution?.female || 0);
+          const isExpanded = expandedDept === dept.code;
+          const statistics = dept.statistics;
+          const totalStudents = Math.max(1, (statistics?.educationStatus ?? []).reduce((total, { count }) => total + count, 0));
+          const genders = [
+            { share: statistics?.male, title: '👨 Erkek', color: themeStyles.colors.gender.male, text: themeStyles.colors.gender.maleText },
+            { share: statistics?.female, title: '👩 Kadın', color: themeStyles.colors.gender.female, text: themeStyles.colors.gender.femaleText },
+          ];
+          const scoreTiles = [
+            { color: isDarkTheme ? 'bg-purple-600/20 border border-purple-500/30' : 'bg-purple-50 border border-purple-200', label: isDarkTheme ? 'text-purple-300' : 'text-purple-600', text: isDarkTheme ? 'text-purple-200' : 'text-purple-700', title: 'Son Kişi Başarı Sırası', value: dept.ranking },
+            { color: isDarkTheme ? 'bg-indigo-600/20 border border-indigo-500/30' : 'bg-indigo-50 border border-indigo-200', label: isDarkTheme ? 'text-indigo-300' : 'text-indigo-600', text: isDarkTheme ? 'text-indigo-200' : 'text-indigo-700', title: 'Tavan Puan', value: statistics?.ceilingScore },
+            { color: isDarkTheme ? 'bg-cyan-600/20 border border-cyan-500/30' : 'bg-cyan-50 border border-cyan-200', label: isDarkTheme ? 'text-cyan-300' : 'text-cyan-600', text: isDarkTheme ? 'text-cyan-200' : 'text-cyan-700', title: 'Tavan Başarı Sırası', value: statistics?.ceilingRanking },
+            { color: isDarkTheme ? 'bg-emerald-600/20 border border-emerald-500/30' : 'bg-emerald-50 border border-emerald-200', label: isDarkTheme ? 'text-emerald-300' : 'text-emerald-600', text: isDarkTheme ? 'text-emerald-200' : 'text-emerald-700', title: 'Önceki Yıl Yerleşip Yeniden Yerleşen', value: statistics?.placedAgain && `${statistics.placedAgain} öğrenci` },
+          ].filter(({ value }) => value);
+          const registrationTiles = [
+            { color: isDarkTheme ? 'bg-green-600/20 border border-green-500/30' : 'bg-green-50 border border-green-200', label: isDarkTheme ? 'text-green-300' : 'text-green-600', text: isDarkTheme ? 'text-green-200' : 'text-green-700', title: 'Kayıt Yapan', value: statistics?.registered },
+            { color: isDarkTheme ? 'bg-red-600/20 border border-red-500/30' : 'bg-red-50 border border-red-200', label: isDarkTheme ? 'text-red-300' : 'text-red-600', text: isDarkTheme ? 'text-red-200' : 'text-red-700', title: 'Kayıt Yapmayan', value: statistics?.didNotRegister },
+            { color: isDarkTheme ? 'bg-purple-600/20 border border-purple-500/30' : 'bg-purple-50 border border-purple-200', label: isDarkTheme ? 'text-purple-300' : 'text-purple-600', text: isDarkTheme ? 'text-purple-200' : 'text-purple-700', title: 'Ek Yerleşen', value: statistics?.additionalPlacements },
+          ].filter(({ value }) => value);
+          const totalGender = genders.reduce((total, { share }) => total + (share?.count ?? 0), 0);
           
           return (
             <div
-              key={dept.name}
+              key={dept.code}
               className={`border rounded-xl p-6 transition-all duration-300 cursor-pointer ${
                 isExpanded ? themeStyles.expandedCard : themeStyles.card
               }`}
-              onClick={() => setExpandedDept(isExpanded ? null : dept.name)}
+              onClick={() => setExpandedDept(isExpanded ? null : dept.code)}
               style={{ animationDelay: `${index * 50}ms` }}
             >
               {/* Department Header */}
@@ -408,7 +317,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     <span className={`text-xs px-4 py-2 rounded-full border ${getBadgeStyle(dept.scoreType)} font-bold transform hover:scale-110 transition-all duration-300 shadow-lg`}>
                       📊 {dept.scoreType}
                     </span>
-                    {dept.programType === 'önlisans' && (
+                    {dept.level === 'önlisans' && (
                       <span className={`text-xs px-4 py-2 rounded-full border ${
                         isDarkTheme 
                           ? 'bg-gradient-to-r from-orange-600/30 to-amber-600/30 border-orange-400/50 text-orange-300' 
@@ -428,7 +337,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                             : 'bg-gradient-to-r from-emerald-100 to-teal-100 border-emerald-400/60 text-emerald-700')
                         : themeStyles.badge.default
                     } font-medium transform hover:scale-110 transition-all duration-300 shadow-lg`}>
-                      {dept.universityType === 'Devlet' ? '🏛️ DEVLET' : dept.universityType === 'Vakıf' ? '🏢 VAKIF' : dept.universityType}
+                      {TYPE_ICONS[dept.universityType]} {dept.universityType.toLocaleUpperCase('tr-TR')}
                     </span>
                     <span className={`text-xs px-4 py-2 rounded-full border ${themeStyles.badge.default} font-medium transform hover:scale-110 transition-all duration-300 shadow-lg`}>
                       🏛️ {dept.faculty}
@@ -442,15 +351,11 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                     <div className={`${themeStyles.sectionCard} hover:scale-105 transition-all duration-300 group`}>
                       <div className={`text-xs ${themeStyles.subText} mb-1 group-hover:${themeStyles.colors.stats.score} transition-colors`}>🎯 Son Kişi Puanı</div>
-                      <div className={`text-lg font-bold ${themeStyles.colors.stats.score} group-hover:scale-110 transition-all duration-300`}>{dept.lastPersonScore}</div>
+                      <div className={`text-lg font-bold ${themeStyles.colors.stats.score} group-hover:scale-110 transition-all duration-300`}>{dept.score}</div>
                     </div>
                     <div className={`${themeStyles.sectionCard} hover:scale-105 transition-all duration-300 group`}>
                       <div className={`text-xs ${themeStyles.subText} mb-1 group-hover:${themeStyles.colors.stats.score} transition-colors`}>🏆 Son Kişi Sıralaması</div>
-                      <div className={`text-lg font-bold ${themeStyles.colors.stats.score} group-hover:scale-110 transition-all duration-300`}>
-                        {dept.scoreStatistics?.lastPersonRanking && dept.scoreStatistics.lastPersonRanking !== 'N/A' && dept.scoreStatistics.lastPersonRanking !== 'Dolmadı'
-                          ? dept.scoreStatistics.lastPersonRanking.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-                          : dept.scoreStatistics?.lastPersonRanking || 'N/A'}
-                      </div>
+                      <div className={`text-lg font-bold ${themeStyles.colors.stats.score} group-hover:scale-110 transition-all duration-300`}>{dept.ranking}</div>
                     </div>
                     <div className={`${themeStyles.sectionCard} hover:scale-105 transition-all duration-300 group`}>
                       <div className={`text-xs ${themeStyles.subText} mb-1 group-hover:${themeStyles.colors.geography.cities} transition-colors`}>📊 Yerleşme Oranı</div>
@@ -458,7 +363,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     </div>
                     <div className={`${themeStyles.sectionCard} hover:scale-105 transition-all duration-300 group`}>
                       <div className={`text-xs ${themeStyles.subText} mb-1 group-hover:${themeStyles.colors.education.status} transition-colors`}>🎓 Ortalama Diploma</div>
-                      <div className={`text-lg font-bold ${themeStyles.colors.education.status} group-hover:scale-110 transition-all duration-300`}>{dept.averageDiploma}</div>
+                      <div className={`text-lg font-bold ${themeStyles.colors.education.status} group-hover:scale-110 transition-all duration-300`}>{statistics?.averageDiploma ?? UNKNOWN}</div>
                     </div>
                   </div>
                 </div>
@@ -488,11 +393,11 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                       <div className={`p-3 rounded-lg ${isDarkTheme ? 'bg-indigo-500/20 border border-indigo-400/30' : 'bg-indigo-50 border border-indigo-200'} hover:scale-105 transition-all duration-300`}>
                         <div className={`text-xs font-medium ${isDarkTheme ? 'text-indigo-300' : 'text-indigo-600'} mb-1`}>📌 ÖSYM Kodu</div>
-                        <div className={`font-bold ${isDarkTheme ? 'text-indigo-200' : 'text-indigo-700'}`}>{dept.osymCode}</div>
+                        <div className={`font-bold ${isDarkTheme ? 'text-indigo-200' : 'text-indigo-700'}`}>{dept.code}</div>
                       </div>
                       <div className={`p-3 rounded-lg ${isDarkTheme ? 'bg-purple-500/20 border border-purple-400/30' : 'bg-purple-50 border border-purple-200'} hover:scale-105 transition-all duration-300`}>
                         <div className={`text-xs font-medium ${isDarkTheme ? 'text-purple-300' : 'text-purple-600'} mb-1`}>💰 Burs Türü</div>
-                        <div className={`font-bold ${isDarkTheme ? 'text-purple-200' : 'text-purple-700'}`}>{dept.scholarshipType}</div>
+                        <div className={`font-bold ${isDarkTheme ? 'text-purple-200' : 'text-purple-700'}`}>{dept.scholarship}</div>
                       </div>
                       <div className={`p-3 rounded-lg ${
                         dept.universityType === 'Devlet' 
@@ -508,7 +413,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                             ? (isDarkTheme ? 'text-emerald-300' : 'text-emerald-600')
                             : (isDarkTheme ? 'text-pink-300' : 'text-pink-600')
                         } mb-1`}>
-                          {dept.universityType === 'Devlet' ? '🏛️' : dept.universityType === 'Vakıf' ? '🏢' : '🏛️'} Üniversite Türü
+                          {TYPE_ICONS[dept.universityType]} Üniversite Türü
                         </div>
                         <div className={`font-bold ${
                           dept.universityType === 'Devlet' 
@@ -517,14 +422,22 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                             ? (isDarkTheme ? 'text-emerald-200' : 'text-emerald-700')
                             : (isDarkTheme ? 'text-pink-200' : 'text-pink-700')
                         }`}>
-                          {dept.universityType === 'Devlet' ? '🏛️ DEVLET' : dept.universityType === 'Vakıf' ? '🏢 VAKIF' : dept.universityType}
+                          {TYPE_ICONS[dept.universityType]} {dept.universityType.toLocaleUpperCase('tr-TR')}
                         </div>
+                      </div>
+                      <div className={`p-3 rounded-lg ${isDarkTheme ? 'bg-cyan-500/20 border border-cyan-400/30' : 'bg-cyan-50 border border-cyan-200'} hover:scale-105 transition-all duration-300`}>
+                        <div className={`text-xs font-medium ${isDarkTheme ? 'text-cyan-300' : 'text-cyan-600'} mb-1`}>🗣️ Öğretim Dili</div>
+                        <div className={`font-bold ${isDarkTheme ? 'text-cyan-200' : 'text-cyan-700'}`}>{dept.language}</div>
+                      </div>
+                      <div className={`p-3 rounded-lg ${isDarkTheme ? 'bg-amber-500/20 border border-amber-400/30' : 'bg-amber-50 border border-amber-200'} hover:scale-105 transition-all duration-300`}>
+                        <div className={`text-xs font-medium ${isDarkTheme ? 'text-amber-300' : 'text-amber-600'} mb-1`}>🪑 Yerleşen / Kontenjan</div>
+                        <div className={`font-bold ${isDarkTheme ? 'text-amber-200' : 'text-amber-700'}`}>{dept.placed} / {dept.quota}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Gender Distribution */}
-                  {dept.genderDistribution && totalGender > 0 && (
+                  {totalGender > 0 && (
                     <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                       <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-full -mr-10 -mt-10"></div>
                       <h5 className={`text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
@@ -534,61 +447,31 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                         </span>
                       </h5>
                       <div className="space-y-4">
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="relative">
-                                <div className={`w-4 h-4 bg-gradient-to-r ${themeStyles.colors.gender.male} rounded-full shadow-lg`}></div>
-                                <div className={`absolute inset-0 w-4 h-4 bg-gradient-to-r ${themeStyles.colors.gender.male} rounded-full animate-ping opacity-20`}></div>
+                        {genders.map(({ share, title, color, text }) => (
+                          <div key={title} className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-3">
+                                <div className="relative">
+                                  <div className={`w-4 h-4 bg-gradient-to-r ${color} rounded-full shadow-lg`}></div>
+                                  <div className={`absolute inset-0 w-4 h-4 bg-gradient-to-r ${color} rounded-full animate-ping opacity-20`}></div>
+                                </div>
+                                <span className={`text-sm font-medium ${text}`}>{title}</span>
                               </div>
-                              <span className={`text-sm font-medium ${themeStyles.colors.gender.maleText}`}>👨 Erkek</span>
-                            </div>
-                            <div className="text-right">
-                              <div className={`text-sm font-bold ${themeStyles.colors.gender.maleText}`}>
-                                {dept.genderDistribution.male}
-                              </div>
-                              <div className={`text-xs ${themeStyles.subText}`}>
-                                {dept.genderDistribution.malePercentage}
+                              <div className="text-right">
+                                <div className={`text-sm font-bold ${text}`}>{share?.count ?? 0}</div>
+                                <div className={`text-xs ${themeStyles.subText}`}>{share?.percentage ?? '%0'}</div>
                               </div>
                             </div>
-                          </div>
-                          <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-3 overflow-hidden`}>
-                            <div 
-                              className={`bg-gradient-to-r ${themeStyles.colors.gender.male} h-3 rounded-full transition-all duration-1000 shadow-lg relative`}
-                              style={{ width: `${(dept.genderDistribution.male / totalGender) * 100}%` }}
-                            >
-                              <div className="absolute inset-0 bg-white/20 rounded-full animate-pulse"></div>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="relative">
-                                <div className={`w-4 h-4 bg-gradient-to-r ${themeStyles.colors.gender.female} rounded-full shadow-lg`}></div>
-                                <div className={`absolute inset-0 w-4 h-4 bg-gradient-to-r ${themeStyles.colors.gender.female} rounded-full animate-ping opacity-20`}></div>
-                              </div>
-                              <span className={`text-sm font-medium ${themeStyles.colors.gender.femaleText}`}>👩 Kadın</span>
-                            </div>
-                            <div className="text-right">
-                              <div className={`text-sm font-bold ${themeStyles.colors.gender.femaleText}`}>
-                                {dept.genderDistribution.female}
-                              </div>
-                              <div className={`text-xs ${themeStyles.subText}`}>
-                                {dept.genderDistribution.femalePercentage}
+                            <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-3 overflow-hidden`}>
+                              <div
+                                className={`bg-gradient-to-r ${color} h-3 rounded-full transition-all duration-1000 shadow-lg relative`}
+                                style={{ width: `${((share?.count ?? 0) / totalGender) * 100}%` }}
+                              >
+                                <div className="absolute inset-0 bg-white/20 rounded-full animate-pulse"></div>
                               </div>
                             </div>
                           </div>
-                          <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-3 overflow-hidden`}>
-                            <div 
-                              className={`bg-gradient-to-r ${themeStyles.colors.gender.female} h-3 rounded-full transition-all duration-1000 shadow-lg relative`}
-                              style={{ width: `${(dept.genderDistribution.female / totalGender) * 100}%` }}
-                            >
-                              <div className="absolute inset-0 bg-white/20 rounded-full animate-pulse"></div>
-                            </div>
-                          </div>
-                        </div>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -597,33 +480,33 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     
                     {/* Top Cities */}
-                    {dept.topCities && dept.topCities.length > 0 && (
+                    {statistics && statistics.topCities.length > 0 && (
                       <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                         <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-full -mr-8 -mt-8"></div>
                         <h5 className={`text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
                           🌍 En Çok Öğrenci Gelen Şehirler
                         </h5>
                         <div className="space-y-3">
-                          {dept.topCities.map((city, cityIndex) => (
+                          {statistics.topCities.map((city, cityIndex) => (
                             <div key={cityIndex} className="group hover:scale-105 transition-all duration-300">
                               <div className="flex items-center justify-between mb-1">
                                 <div className="flex items-center space-x-2">
                                   <div className={`w-2 h-2 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 group-hover:scale-150 transition-all duration-300`}></div>
                                   <span className={`text-sm font-medium ${themeStyles.colors.geography.cities} group-hover:font-bold transition-all`}>
-                                    {city.city}
+                                    {city.label}
                                   </span>
                                 </div>
                                 <div className="flex items-center space-x-2">
                                   <span className={`text-sm font-bold ${themeStyles.colors.geography.cities}`}>{city.count}</span>
                                   <span className={`text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-600'} font-medium`}>
-                                    {city.percentage}%
+                                    {city.percentage}
                                   </span>
                                 </div>
                               </div>
                               <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-1.5 overflow-hidden`}>
                                 <div 
                                   className="bg-gradient-to-r from-emerald-400 to-teal-400 h-1.5 rounded-full transition-all duration-1000 group-hover:shadow-lg"
-                                  style={{ width: `${Math.min(city.percentage, 100)}%` }}
+                                  style={{ width: `${(city.count / totalStudents) * 100}%` }}
                                 ></div>
                               </div>
                             </div>
@@ -633,7 +516,7 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     )}
 
                     {/* City Distribution */}
-                    {dept.cityDistribution && (
+                    {statistics && (statistics.sameCity || statistics.differentCity) && (
                       <div className={`${themeStyles.sectionCard}`}>
                         <h5 className={`text-sm font-bold ${themeStyles.text} mb-3 flex items-center`}>
                           📍 Şehir Dağılımı
@@ -642,13 +525,13 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                           <div className="flex items-center justify-between">
                             <span className={`text-xs ${themeStyles.text}`}>Aynı Şehir</span>
                             <div className={`text-xs ${themeStyles.subText}`}>
-                              {dept.cityDistribution.sameCity.count} ({dept.cityDistribution.sameCity.percentage})
+                              {statistics.sameCity?.count ?? 0} ({statistics.sameCity?.percentage ?? '%0'})
                             </div>
                           </div>
                           <div className="flex items-center justify-between">
                             <span className={`text-xs ${themeStyles.text}`}>Farklı Şehir</span>
                             <div className={`text-xs ${themeStyles.subText}`}>
-                              {dept.cityDistribution.differentCity.count} ({dept.cityDistribution.differentCity.percentage})
+                              {statistics.differentCity?.count ?? 0} ({statistics.differentCity?.percentage ?? '%0'})
                             </div>
                           </div>
                         </div>
@@ -657,15 +540,15 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   </div>
 
                   {/* Regional Distribution */}
-                  {dept.regionDistribution && dept.regionDistribution.length > 0 && (
+                  {statistics && statistics.regions.length > 0 && (
                     <div className={`${themeStyles.sectionCard}`}>
                       <h5 className={`text-sm font-bold ${themeStyles.text} mb-3 flex items-center`}>
                         🗺️ Coğrafi Bölge Dağılımı
                       </h5>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                        {dept.regionDistribution.map((region, regionIndex) => (
+                        {statistics.regions.map((region, regionIndex) => (
                           <div key={regionIndex} className="text-center">
-                            <div className={`text-xs font-medium ${themeStyles.text}`}>{region.region}</div>
+                            <div className={`text-xs font-medium ${themeStyles.text}`}>{region.label}</div>
                             <div className={`text-xs ${themeStyles.subText}`}>
                               {region.count} ({region.percentage})
                             </div>
@@ -679,33 +562,33 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     
                     {/* Education Status */}
-                    {dept.educationStatus && dept.educationStatus.length > 0 && (
+                    {statistics && statistics.educationStatus.length > 0 && (
                       <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                         <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-violet-500/10 to-purple-500/10 rounded-full -mr-10 -mt-10"></div>
                         <h5 className={`text-sm font-bold bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
                           🎯 Öğrenim Durumu
                         </h5>
                         <div className="space-y-3">
-                          {dept.educationStatus.map((status, statusIndex) => (
+                          {statistics.educationStatus.map((status, statusIndex) => (
                             <div key={statusIndex} className="group hover:scale-105 transition-all duration-300">
                               <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center space-x-2 flex-1">
                                   <div className={`w-2 h-2 rounded-full bg-gradient-to-r from-violet-400 to-purple-400 group-hover:scale-150 transition-all duration-300`}></div>
                                   <span className={`text-xs ${themeStyles.colors.education.status} group-hover:font-bold transition-all flex-1`}>
-                                    {status.status}
+                                    {status.label}
                                   </span>
                                 </div>
                                 <div className="flex items-center space-x-2">
                                   <span className={`text-sm font-bold ${themeStyles.colors.education.status}`}>{status.count}</span>
                                   <span className={`text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-violet-500/20 text-violet-300' : 'bg-violet-100 text-violet-600'} font-medium`}>
-                                    {status.percentage}%
+                                    {status.percentage}
                                   </span>
                                 </div>
                               </div>
                               <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-1.5 overflow-hidden`}>
                                 <div 
                                   className="bg-gradient-to-r from-violet-400 to-purple-400 h-1.5 rounded-full transition-all duration-1000 group-hover:shadow-lg"
-                                  style={{ width: `${status.percentage}%` }}
+                                  style={{ width: `${status.percentage}` }}
                                 ></div>
                               </div>
                             </div>
@@ -715,17 +598,17 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     )}
 
                     {/* Graduation Years */}
-                    {dept.graduationYears && dept.graduationYears.length > 0 && (
+                    {statistics && statistics.graduationYears.length > 0 && (
                       <div className={`${themeStyles.sectionCard}`}>
                         <h5 className={`text-sm font-bold ${themeStyles.text} mb-3 flex items-center`}>
                           📅 Mezuniyet Yılı Dağılımı
                         </h5>
                         <div className="space-y-2">
-                          {dept.graduationYears.slice(0, 5).map((year, yearIndex) => (
+                          {statistics.graduationYears.slice(0, 5).map((year, yearIndex) => (
                             <div key={yearIndex} className="flex items-center justify-between">
-                              <span className={`text-xs ${themeStyles.text}`}>{year.year}</span>
+                              <span className={`text-xs ${themeStyles.text}`}>{year.label}</span>
                               <span className={`text-xs font-medium ${themeStyles.text}`}>
-                                {year.count} ({year.percentage}%)
+                                {year.count} ({year.percentage})
                               </span>
                             </div>
                           ))}
@@ -738,33 +621,33 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     
                     {/* High School Fields */}
-                    {dept.highSchoolFields && dept.highSchoolFields.length > 0 && (
+                    {statistics && statistics.highSchoolFields.length > 0 && (
                       <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                         <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-amber-500/10 to-yellow-500/10 rounded-full -mr-8 -mt-8"></div>
                         <h5 className={`text-sm font-bold bg-gradient-to-r from-amber-600 to-yellow-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
                           📖 Lise Alanı Dağılımı
                         </h5>
                         <div className="space-y-3">
-                          {dept.highSchoolFields.map((field, fieldIndex) => (
+                          {statistics.highSchoolFields.map((field, fieldIndex) => (
                             <div key={fieldIndex} className="group hover:scale-105 transition-all duration-300">
                               <div className="flex items-center justify-between mb-1">
                                 <div className="flex items-center space-x-2">
                                   <div className={`w-2 h-2 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 group-hover:scale-150 transition-all duration-300`}></div>
                                   <span className={`text-sm font-medium ${themeStyles.colors.schools.fields} group-hover:font-bold transition-all`}>
-                                    {field.field.replace(/^\(\d+\)/, '')}
+                                    {field.label.replace(/^\(\d+\)/, '')}
                                   </span>
                                 </div>
                                 <div className="flex items-center space-x-2">
                                   <span className={`text-sm font-bold ${themeStyles.colors.schools.fields}`}>{field.count}</span>
                                   <span className={`text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-600'} font-medium`}>
-                                    {field.percentage}%
+                                    {field.percentage}
                                   </span>
                                 </div>
                               </div>
                               <div className={`w-full ${isDarkTheme ? 'bg-gray-600/30' : 'bg-gray-200'} rounded-full h-1.5 overflow-hidden`}>
                                 <div 
                                   className="bg-gradient-to-r from-amber-400 to-yellow-400 h-1.5 rounded-full transition-all duration-1000 group-hover:shadow-lg"
-                                  style={{ width: `${field.percentage}%` }}
+                                  style={{ width: `${field.percentage}` }}
                                 ></div>
                               </div>
                             </div>
@@ -774,22 +657,22 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                     )}
 
                     {/* High School Types */}
-                    {dept.highSchoolTypes && (dept.highSchoolTypes.general || dept.highSchoolTypes.vocational) && (
+                    {statistics && (statistics.generalHighSchools.length > 0 || statistics.vocationalHighSchools.length > 0) && (
                       <div className={`${themeStyles.sectionCard}`}>
                         <h5 className={`text-sm font-bold ${themeStyles.text} mb-3 flex items-center`}>
                           🏫 Lise Türü Dağılımı
                         </h5>
                         <div className="space-y-3">
                           
-                          {dept.highSchoolTypes.general && dept.highSchoolTypes.general.length > 0 && (
+                          {statistics.generalHighSchools.length > 0 && (
                             <div>
                               <h6 className={`text-xs font-medium ${themeStyles.subText} mb-2`}>Genel Liseler</h6>
                               <div className="space-y-1">
-                                {dept.highSchoolTypes.general.slice(0, 3).map((type, typeIndex) => (
+                                {statistics.generalHighSchools.slice(0, 3).map((type, typeIndex) => (
                                   <div key={typeIndex} className="flex items-center justify-between">
-                                    <span className={`text-xs ${themeStyles.text}`}>{type.type}</span>
+                                    <span className={`text-xs ${themeStyles.text}`}>{type.label}</span>
                                     <span className={`text-xs font-medium ${themeStyles.text}`}>
-                                      {type.count} ({type.percentage}%)
+                                      {type.count} ({type.percentage})
                                     </span>
                                   </div>
                                 ))}
@@ -797,15 +680,15 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                             </div>
                           )}
                           
-                          {dept.highSchoolTypes.vocational && dept.highSchoolTypes.vocational.length > 0 && (
+                          {statistics.vocationalHighSchools.length > 0 && (
                             <div>
                               <h6 className={`text-xs font-medium ${themeStyles.subText} mb-2`}>Meslek Liseleri</h6>
                               <div className="space-y-1">
-                                {dept.highSchoolTypes.vocational.slice(0, 3).map((type, typeIndex) => (
+                                {statistics.vocationalHighSchools.slice(0, 3).map((type, typeIndex) => (
                                   <div key={typeIndex} className="flex items-center justify-between">
-                                    <span className={`text-xs ${themeStyles.text}`}>{type.type}</span>
+                                    <span className={`text-xs ${themeStyles.text}`}>{type.label}</span>
                                     <span className={`text-xs font-medium ${themeStyles.text}`}>
-                                      {type.count} ({type.percentage}%)
+                                      {type.count} ({type.percentage})
                                     </span>
                                   </div>
                                 ))}
@@ -818,20 +701,16 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   </div>
 
                   {/* Quota Details */}
-                  {dept.quotaDetails && dept.quotaDetails.length > 0 && (
+                  {dept.quotas.length > 0 && (
                     <div className={`${themeStyles.sectionCard}`}>
                       <h5 className={`text-sm font-bold ${themeStyles.text} mb-3 flex items-center`}>
                         📊 Kontenjan Detayları
                       </h5>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {dept.quotaDetails.map((quota, quotaIndex) => (
-                          <div key={quotaIndex} className={`p-3 rounded-lg ${isDarkTheme ? 'bg-gray-500/20' : 'bg-gray-100/50'}`}>
-                            <div className={`text-xs font-medium ${themeStyles.text} mb-1`}>{quota.type}</div>
-                            <div className={`text-xs ${themeStyles.subText}`}>
-                              Kontenjan: {quota.quota}
-                              {quota.placed && <> • Yerleşen: {quota.placed}</>}
-                              {quota.placementRate && <> • Oran: {quota.placementRate}</>}
-                            </div>
+                        {dept.quotas.map(({ type, quota }) => (
+                          <div key={type} className={`p-3 rounded-lg ${isDarkTheme ? 'bg-gray-500/20' : 'bg-gray-100/50'}`}>
+                            <div className={`text-xs font-medium ${themeStyles.text} mb-1`}>{type}</div>
+                            <div className={`text-xs ${themeStyles.subText}`}>Kontenjan: {quota}</div>
                           </div>
                         ))}
                       </div>
@@ -839,17 +718,17 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   )}
 
                   {/* Top High Schools */}
-                  {dept.topHighSchools && dept.topHighSchools.length > 0 && (
+                  {statistics && statistics.topHighSchools.length > 0 && (
                     <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                       <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-yellow-500/10 to-orange-500/10 rounded-full -mr-12 -mt-12"></div>
                       <h5 className={`text-sm font-bold bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
-                        🏆 En Başarılı Liseler
+                        🏆 En Çok Öğrenci Gelen Liseler
                         <span className={`ml-3 text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-yellow-500/20 text-yellow-300' : 'bg-yellow-100 text-yellow-600'} font-medium`}>
-                          Top {Math.min(dept.topHighSchools.length, 5)}
+                          İlk {statistics.topHighSchools.length}
                         </span>
                       </h5>
                       <div className="space-y-3 max-h-60 overflow-y-auto custom-scrollbar">
-                        {dept.topHighSchools.slice(0, 5).map((school, schoolIndex) => (
+                        {statistics.topHighSchools.map((school, schoolIndex) => (
                           <div key={schoolIndex} className={`group p-4 rounded-xl transition-all duration-300 border ${
                             isDarkTheme 
                               ? 'bg-gradient-to-br from-gray-600/30 to-gray-700/30 border-gray-500/30 hover:border-yellow-400/50' 
@@ -888,159 +767,38 @@ export default function DepartmentViewer({ universityName, isDarkTheme }: Depart
                   )}
 
                   {/* Score Statistics & Rankings */}
-                  {dept.scoreStatistics && (
-                    <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 rounded-full -mr-10 -mt-10"></div>
-                      <h5 className={`text-sm font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
-                        📊 Puan ve Başarı Sırası İstatistikleri
-                      </h5>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-purple-600/20 border border-purple-500/30' : 'bg-purple-50 border border-purple-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-purple-300' : 'text-purple-600'} mb-1 font-medium`}>Son Kişi Başarı Sırası</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-purple-200' : 'text-purple-700'}`}>
-                            {dept.scoreStatistics.lastPersonRanking !== 'N/A' && dept.scoreStatistics.lastPersonRanking !== 'Dolmadı' 
-                              ? dept.scoreStatistics.lastPersonRanking.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-                              : dept.scoreStatistics.lastPersonRanking}
-                          </div>
+                  <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
+                    <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 rounded-full -mr-10 -mt-10"></div>
+                    <h5 className={`text-sm font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
+                      📊 Puan ve Başarı Sırası İstatistikleri
+                    </h5>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {scoreTiles.map(tile => (
+                        <div key={tile.title} className={`p-4 rounded-xl ${tile.color}`}>
+                          <div className={`text-xs ${tile.label} mb-1 font-medium`}>{tile.title}</div>
+                          <div className={`text-lg font-bold ${tile.text}`}>{tile.value}</div>
                         </div>
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-indigo-600/20 border border-indigo-500/30' : 'bg-indigo-50 border border-indigo-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-indigo-300' : 'text-indigo-600'} mb-1 font-medium`}>Tavan Puan</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-indigo-200' : 'text-indigo-700'}`}>
-                            {dept.scoreStatistics.ceilingScore !== 'N/A' ? dept.scoreStatistics.ceilingScore : 'Belirtilmemiş'}
-                          </div>
-                        </div>
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-cyan-600/20 border border-cyan-500/30' : 'bg-cyan-50 border border-cyan-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-cyan-300' : 'text-cyan-600'} mb-1 font-medium`}>Tavan Başarı Sırası</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-cyan-200' : 'text-cyan-700'}`}>
-                            {dept.scoreStatistics.ceilingRanking !== 'N/A' && dept.scoreStatistics.ceilingRanking 
-                              ? dept.scoreStatistics.ceilingRanking.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-                              : 'Belirtilmemiş'}
-                          </div>
-                        </div>
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-emerald-600/20 border border-emerald-500/30' : 'bg-emerald-50 border border-emerald-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-emerald-300' : 'text-emerald-600'} mb-1 font-medium`}>2023&apos;den Gelişim Gösteren</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-emerald-200' : 'text-emerald-700'}`}>
-                            {dept.scoreStatistics.historicalImprovement} öğrenci
-                          </div>
-                        </div>
-                      </div>
+                      ))}
                     </div>
-                  )}
+                  </div>
 
                   {/* Registration Data */}
-                  {dept.registrationData && (
+                  {registrationTiles.length > 0 && (
                     <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
                       <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-full -mr-8 -mt-8"></div>
                       <h5 className={`text-sm font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
                         📝 Kayıt İstatistikleri
                       </h5>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div className={`p-3 rounded-xl text-center ${isDarkTheme ? 'bg-blue-600/20 border border-blue-500/30' : 'bg-blue-50 border border-blue-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-blue-300' : 'text-blue-600'} mb-1 font-medium`}>Toplam Yerleşen</div>
-                          <div className={`text-xl font-bold ${isDarkTheme ? 'text-blue-200' : 'text-blue-700'}`}>{dept.registrationData.totalPlaced}</div>
-                        </div>
-                        <div className={`p-3 rounded-xl text-center ${isDarkTheme ? 'bg-green-600/20 border border-green-500/30' : 'bg-green-50 border border-green-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-green-300' : 'text-green-600'} mb-1 font-medium`}>Kayıt Yapan</div>
-                          <div className={`text-xl font-bold ${isDarkTheme ? 'text-green-200' : 'text-green-700'}`}>{dept.registrationData.registeredStudents}</div>
-                        </div>
-                        <div className={`p-3 rounded-xl text-center ${isDarkTheme ? 'bg-red-600/20 border border-red-500/30' : 'bg-red-50 border border-red-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-red-300' : 'text-red-600'} mb-1 font-medium`}>Kayıt Yapmayan</div>
-                          <div className={`text-xl font-bold ${isDarkTheme ? 'text-red-200' : 'text-red-700'}`}>{dept.registrationData.didNotRegister}</div>
-                        </div>
-                        <div className={`p-3 rounded-xl text-center ${isDarkTheme ? 'bg-purple-600/20 border border-purple-500/30' : 'bg-purple-50 border border-purple-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-purple-300' : 'text-purple-600'} mb-1 font-medium`}>Ek Yerleşen</div>
-                          <div className={`text-xl font-bold ${isDarkTheme ? 'text-purple-200' : 'text-purple-700'}`}>{dept.registrationData.additionalPlacements}</div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Enhanced Quota Details */}
-                  {dept.enhancedQuotaDetails && dept.enhancedQuotaDetails.length > 0 && (
-                    <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-orange-500/10 to-red-500/10 rounded-full -mr-10 -mt-10"></div>
-                      <h5 className={`text-sm font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
-                        🎯 Detaylı Kontenjan Analizi
-                        <span className={`ml-3 text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-orange-500/20 text-orange-300' : 'bg-orange-100 text-orange-600'} font-medium`}>
-                          {dept.enhancedQuotaDetails.length} kontenjan türü
-                        </span>
-                      </h5>
-                      <div className="space-y-3">
-                        {dept.enhancedQuotaDetails.map((quota, quotaIndex) => (
-                          <div key={quotaIndex} className={`p-4 rounded-xl border ${
-                            isDarkTheme 
-                              ? 'bg-gradient-to-r from-gray-600/20 to-gray-700/20 border-gray-500/30' 
-                              : 'bg-gradient-to-r from-white/80 to-gray-50/60 border-gray-200/50'
-                          }`}>
-                            <div className="flex items-center justify-between mb-3">
-                              <h6 className={`font-bold ${themeStyles.colors.stats.quota}`}>{quota.type}</h6>
-                              <div className={`text-sm px-3 py-1 rounded-full ${
-                                isDarkTheme ? 'bg-orange-600/30 text-orange-300' : 'bg-orange-100 text-orange-700'
-                              } font-medium`}>
-                                Kontenjan: {quota.quota}
-                              </div>
-                            </div>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-                              <div>
-                                <div className={`${themeStyles.subText} text-xs mb-1`}>Yerleşen</div>
-                                <div className={`font-bold ${themeStyles.colors.stats.score}`}>{quota.placed || '0'}</div>
-                              </div>
-                              <div>
-                                <div className={`${themeStyles.subText} text-xs mb-1`}>Kayıt Yapan</div>
-                                <div className={`font-bold ${themeStyles.colors.geography.cities}`}>{quota.registeredStudents || '0'}</div>
-                              </div>
-                              <div>
-                                <div className={`${themeStyles.subText} text-xs mb-1`}>Kayıt Yapmayan</div>
-                                <div className={`font-bold text-red-500`}>{quota.didNotRegister || '0'}</div>
-                              </div>
-                              <div>
-                                <div className={`${themeStyles.subText} text-xs mb-1`}>Yerleşme Oranı</div>
-                                <div className={`font-bold ${themeStyles.colors.education.status}`}>{quota.placementRate || '-%'}</div>
-                              </div>
-                            </div>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {registrationTiles.map(tile => (
+                          <div key={tile.title} className={`p-3 rounded-xl text-center ${tile.color}`}>
+                            <div className={`text-xs ${tile.label} mb-1 font-medium`}>{tile.title}</div>
+                            <div className={`text-xl font-bold ${tile.text}`}>{tile.value}</div>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
-
-                  {/* Student Statistics */}
-                  {dept.studentStatistics && (
-                    <div className={`${themeStyles.sectionCard} hover:shadow-xl transition-all duration-300 relative overflow-hidden`}>
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-full -mr-12 -mt-12"></div>
-                      <h5 className={`text-sm font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent mb-4 flex items-center relative`}>
-                        👥 Öğrenci Performans İstatistikleri
-                        <span className={`ml-3 text-xs px-2 py-1 rounded-full ${isDarkTheme ? 'bg-cyan-500/20 text-cyan-300' : 'bg-cyan-100 text-cyan-600'} font-medium`}>
-                          {dept.studentStatistics.totalStudents} öğrenci
-                        </span>
-                      </h5>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-cyan-600/20 border border-cyan-500/30' : 'bg-cyan-50 border border-cyan-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-cyan-300' : 'text-cyan-600'} mb-1 font-medium`}>0,12 Katsayı ile Yerleşen Son Kişinin Başarı Sırası</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-cyan-200' : 'text-cyan-700'}`}>
-                            {dept.scoreStatistics?.lastPersonRanking && dept.scoreStatistics.lastPersonRanking !== 'N/A' && dept.scoreStatistics.lastPersonRanking !== 'Dolmadı'
-                              ? dept.scoreStatistics.lastPersonRanking.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-                              : dept.scoreStatistics?.lastPersonRanking || 'N/A'}
-                          </div>
-                        </div>
-                        <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-blue-600/20 border border-blue-500/30' : 'bg-blue-50 border border-blue-200'}`}>
-                          <div className={`text-xs ${isDarkTheme ? 'text-blue-300' : 'text-blue-600'} mb-1 font-medium`}>Ortalama Diploma Notu</div>
-                          <div className={`text-lg font-bold ${isDarkTheme ? 'text-blue-200' : 'text-blue-700'}`}>
-                            {dept.studentStatistics.averageDiploma}
-                          </div>
-                        </div>
-                        {dept.studentStatistics.scoreRange && (
-                          <div className={`p-4 rounded-xl ${isDarkTheme ? 'bg-indigo-600/20 border border-indigo-500/30' : 'bg-indigo-50 border border-indigo-200'}`}>
-                            <div className={`text-xs ${isDarkTheme ? 'text-indigo-300' : 'text-indigo-600'} mb-1 font-medium`}>Puan Aralığı</div>
-                            <div className={`text-sm font-bold ${isDarkTheme ? 'text-indigo-200' : 'text-indigo-700'}`}>
-                              {dept.studentStatistics.scoreRange.min.toFixed(2)} - {dept.studentStatistics.scoreRange.max.toFixed(2)}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
                 </div>
               )}
             </div>

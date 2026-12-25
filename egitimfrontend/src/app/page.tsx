@@ -209,7 +209,7 @@ export default function LandingPage() {
                   </button>
                 </div>
                 <div className="mt-6 flex items-center gap-4 text-sm">
-                  <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>⚡ YÖK Atlas 2024–2026 verileri</div>
+                  <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>⚡ YÖK Atlas 2026 verileri</div>
                   <div className={`${isDarkTheme ? 'text-gray-500' : 'text-gray-400'}`}>•</div>
                   <div className={`${isDarkTheme ? 'text-gray-400' : 'text-gray-600'}`}>📄 Sohbet ve listeyi PDF olarak dışa aktarın</div>
                 </div>
@@ -584,7 +584,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2025 AI Rehberim. Tüm hakları saklıdır.</p>
+            <p>&copy; 2026 AI Rehberim. Tüm hakları saklıdır.</p>
           </div>
         </div>
       </footer>

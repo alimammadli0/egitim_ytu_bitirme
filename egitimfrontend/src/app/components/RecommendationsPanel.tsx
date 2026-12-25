@@ -396,24 +396,14 @@ export default function RecommendationsPanel({ isOpen, onCloseAction: onClose, i
   // Check if any recommendations have custom ordering
   const hasCustomOrder = recommendations.some(rec => rec.custom_order !== undefined);
 
-  const sortedRecommendations = recommendations
-    .sort((a, b) => {
-      // First check if we have custom ordering for both items
-      if (a.custom_order !== undefined && b.custom_order !== undefined) {
-        return a.custom_order - b.custom_order;
-      }
-      
-      // If one has custom order and other doesn't, prioritize custom ordered items
-      if (a.custom_order !== undefined && b.custom_order === undefined) {
-        return -1; // a comes first
-      }
-      if (a.custom_order === undefined && b.custom_order !== undefined) {
-        return 1; // b comes first
-      }
-      
-      // If neither has custom order, sort by ranking (lower = better)
-      return a.ranking - b.ranking;
-    });
+  // The student's own order first, then the order by preferences, then the ranking (lower = better).
+  // Programs without an order come after those that have one.
+  const compareOrder = (a?: number, b?: number) => (a ?? Infinity) - (b ?? Infinity);
+  const sortedRecommendations = [...recommendations].sort((a, b) =>
+    compareOrder(a.custom_order, b.custom_order) ||
+    compareOrder(a.preference_order, b.preference_order) ||
+    a.ranking - b.ranking
+  );
 
   // Export recommendations as PDF
   const handleExportRecommendations = async () => {

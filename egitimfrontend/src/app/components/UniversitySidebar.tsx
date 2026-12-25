@@ -2,41 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import DepartmentViewer from './DepartmentViewer';
-import { atlasDataManager } from '../utils/atlasDataManager';
+import { loadUniversities, type University } from '../utils/universityGuide';
 import { normalizeTurkishText } from '../utils/turkish';
-
-interface UniversityInfo {
-  kampusler: Array<{
-    isim: string;
-    adres: string;
-    durum?: string;
-  }>;
-  imkanlar: string;
-  web_sitesi: string;
-}
-
-interface DormInfo {
-  yurt_adi: string;
-  yurt_turu: string;
-  yurt_cinsiyeti: string;
-  yurt_adresi: string;
-  yurt_ozellikleri: string[];
-}
-
-interface UniversityDorms {
-  universite_adi: string;
-  yurtlar: DormInfo[];
-}
-
-interface University {
-  id: string;
-  name: string;
-  city: string;
-  type: string;
-  info?: UniversityInfo;
-  dorms?: DormInfo[];
-  hasAtlasData?: boolean;
-}
 
 interface UniversitySidebarProps {
   isOpen: boolean;
@@ -44,310 +11,11 @@ interface UniversitySidebarProps {
   isDarkTheme: boolean;
 }
 
-// Helper function to normalize university names for matching
-const normalizeUniversityName = (name: string): string => {
-  return name.toUpperCase().trim().replace(/\s+/g, ' ');
-};
-
-// Original university city mapping
-const universityCityMap: Record<string, string> = {
-  'ABDULLAH GÜL ÜNİVERSİTESİ': 'Kayseri',
-  'ACIBADEM MEHMET ALİ AYDINLAR ÜNİVERSİTESİ': 'İstanbul',
-  'ADANA ALPARSLAN TÜRKEŞ BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ': 'Adana',
-  'ADIYAMAN ÜNİVERSİTESİ': 'Adıyaman',
-  'AFYON KOCATEPE ÜNİVERSİTESİ': 'Afyonkarahisar',
-  'AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ': 'Ağrı',
-  'AKDENİZ ÜNİVERSİTESİ': 'Antalya',
-  'AKSARAY ÜNİVERSİTESİ': 'Aksaray',
-  'ALANYA ALAADDİN KEYKUBAT ÜNİVERSİTESİ': 'Antalya',
-  'AMASYA ÜNİVERSİTESİ': 'Amasya',
-  'ANADOLU ÜNİVERSİTESİ': 'Eskişehir',
-  'ANKARA BİLİM ÜNİVERSİTESİ': 'Ankara',
-  'ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ': 'Ankara',
-  'ANKARA MEDİPOL ÜNİVERSİTESİ': 'Ankara',
-  'ANKARA SOSYAL BİLİMLER ÜNİVERSİTESİ': 'Ankara',
-  'ANKARA ÜNİVERSİTESİ': 'Ankara',
-  'ANTALYA BİLİM ÜNİVERSİTESİ': 'Antalya',
-  'ARDAHAN ÜNİVERSİTESİ': 'Ardahan',
-  'ARTVIN ÇORUH ÜNİVERSİTESİ': 'Artvin',
-  'ATATÜRK ÜNİVERSİTESİ': 'Erzurum',
-  'ATILIM ÜNİVERSİTESİ': 'Ankara',
-  'AVRASYA ÜNİVERSİTESİ': 'Trabzon',
-  'AYDIN ADNAN MENDERES ÜNİVERSİTESİ': 'Aydın',
-  'BAHÇEŞEHİR ÜNİVERSİTESİ': 'İstanbul',
-  'BALIKESİR ÜNİVERSİTESİ': 'Balıkesir',
-  'BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ': 'Balıkesir',
-  'BARTIN ÜNİVERSİTESİ': 'Bartın',
-  'BAŞKENT ÜNİVERSİTESİ': 'Ankara',
-  'BATMAN ÜNİVERSİTESİ': 'Batman',
-  'BAYBURT ÜNİVERSİTESİ': 'Bayburt',
-  'BEYKOZ ÜNİVERSİTESİ': 'İstanbul',
-  'BEZM-İ ÂLEM VAKIF ÜNİVERSİTESİ': 'İstanbul',
-  'BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ': 'Bilecik',
-  'BİNGÖL ÜNİVERSİTESİ': 'Bingöl',
-  'BİRUNİ ÜNİVERSİTESİ': 'İstanbul',
-  'BİTLİS EREN ÜNİVERSİTESİ': 'Bitlis',
-  'BOĞAZIÇI ÜNİVERSİTESİ': 'İstanbul',
-  'BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ': 'Bolu',
-  'BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ': 'Burdur',
-  'BURSA TEKNİK ÜNİVERSİTESİ': 'Bursa',
-  'BURSA ULUDAĞ ÜNİVERSİTESİ': 'Bursa',
-  'ÇAĞ ÜNİVERSİTESİ': 'Mersin',
-  'ÇANAKKALE ONSEKİZ MART ÜNİVERSİTESİ': 'Çanakkale',
-  'ÇANKAYA ÜNİVERSİTESİ': 'Ankara',
-  'ÇANKIRI KARATEKİN ÜNİVERSİTESİ': 'Çankırı',
-  'ÇUKUROVA ÜNİVERSİTESİ': 'Adana',
-  'DEMİROĞLU BİLİM ÜNİVERSİTESİ': 'İstanbul',
-  'DİCLE ÜNİVERSİTESİ': 'Diyarbakır',
-  'DOĞUŞ ÜNİVERSİTESİ': 'İstanbul',
-  'DOKUZ EYLÜL ÜNİVERSİTESİ': 'İzmir',
-  'DÜZCE ÜNİVERSİTESİ': 'Düzce',
-  'EGE ÜNİVERSİTESİ': 'İzmir',
-  'ERCİYES ÜNİVERSİTESİ': 'Kayseri',
-  'ERZİNCAN BİNALİ YILDIRIM ÜNİVERSİTESİ': 'Erzincan',
-  'ERZURUM TEKNİK ÜNİVERSİTESİ': 'Erzurum',
-  'ESKİŞEHİR OSMANGAZİ ÜNİVERSİTESİ': 'Eskişehir',
-  'ESKİŞEHİR TEKNİK ÜNİVERSİTESİ': 'Eskişehir',
-  'FATİH SULTAN MEHMET VAKIF ÜNİVERSİTESİ': 'İstanbul',
-  'FENERBAHÇE ÜNİVERSİTESİ': 'İstanbul',
-  'FIRAT ÜNİVERSİTESİ': 'Elazığ',
-  'GALATASARAY ÜNİVERSİTESİ': 'İstanbul',
-  'GAZİ ÜNİVERSİTESİ': 'Ankara',
-  'GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ': 'Gaziantep',
-  'GAZİANTEP ÜNİVERSİTESİ': 'Gaziantep',
-  'GEBZE TEKNİK ÜNİVERSİTESİ': 'Kocaeli',
-  'GİRESUN ÜNİVERSİTESİ': 'Giresun',
-  'GÜMÜŞHANE ÜNİVERSİTESİ': 'Gümüşhane',
-  'HACETTEPE ÜNİVERSİTESİ': 'Ankara',
-  'HAKKARİ ÜNİVERSİTESİ': 'Hakkari',
-  'HALİÇ ÜNİVERSİTESİ': 'İstanbul',
-  'HARRAN ÜNİVERSİTESİ': 'Şanlıurfa',
-  'HASAN KALYONCU ÜNİVERSİTESİ': 'Gaziantep',
-  'HATAY MUSTAFA KEMAL ÜNİVERSİTESİ': 'Hatay',
-  'HİTİT ÜNİVERSİTESİ': 'Çorum',
-  'IĞDIR ÜNİVERSİTESİ': 'Iğdır',
-  'İBN HALDUN ÜNİVERSİTESİ': 'İstanbul',
-  'İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ': 'Ankara',
-  'İNÖNÜ ÜNİVERSİTESİ': 'Malatya',
-  'ISPARTA UYGULAMALI BİLİMLER ÜNİVERSİTESİ': 'Isparta',
-  'IŞIK ÜNİVERSİTESİ': 'İstanbul',
-  'İSKENDERUN TEKNİK ÜNİVERSİTESİ': 'Hatay',
-  'İSTANBUL 29 MAYIS ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL AREL ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL ATLAS ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL AYDIN ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL BEYKENT ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL BİLGİ ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL ESENYURT ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL GALATA ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL GEDİK ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL GELİŞİM ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL KENT ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL KÜLTÜR ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL MEDENİYET ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL MEDİPOL ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL NİŞANTAŞI ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL OKAN ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL RUMELİ ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL TEKNİK ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL TİCARET ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL TOPKAPI ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL ÜNİVERSİTESİ': 'İstanbul',
-  'İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA': 'İstanbul',
-  'İSTANBUL YENİ YÜZYIL ÜNİVERSİTESİ': 'İstanbul',
-  'İSTİNYE ÜNİVERSİTESİ': 'İstanbul',
-  'İZMİR BAKIRÇAY ÜNİVERSİTESİ': 'İzmir',
-  'İZMİR DEMOKRASİ ÜNİVERSİTESİ': 'İzmir',
-  'İZMİR EKONOMİ ÜNİVERSİTESİ': 'İzmir',
-  'İZMİR KATİP ÇELEBİ ÜNİVERSİTESİ': 'İzmir',
-  'İZMİR TINAZTEPE ÜNİVERSİTESİ': 'İzmir',
-  'İZMİR YÜKSEK TEKNOLOJİ ENSTİTÜSÜ': 'İzmir',
-  'KADİR HAS ÜNİVERSİTESİ': 'İstanbul',
-  'KAFKAS ÜNİVERSİTESİ': 'Kars',
-  'KAHRAMANMARAŞ İSTİKLAL ÜNİVERSİTESİ': 'Kahramanmaraş',
-  'KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ': 'Kahramanmaraş',
-  'KAPADOKYA ÜNİVERSİTESİ': 'Nevşehir',
-  'KARABÜK ÜNİVERSİTESİ': 'Karabük',
-  'KARADENİZ TEKNİK ÜNİVERSİTESİ': 'Trabzon',
-  'KARAMANOĞLU MEHMETBEY ÜNİVERSİTESİ': 'Karaman',
-  'KASTAMONU ÜNİVERSİTESİ': 'Kastamonu',
-  'KAYSERİ ÜNİVERSİTESİ': 'Kayseri',
-  'KIRIKKALE ÜNİVERSİTESİ': 'Kırıkkale',
-  'KIRKLARELİ ÜNİVERSİTESİ': 'Kırklareli',
-  'KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ': 'Kırşehir',
-  'KİLİS 7 ARALIK ÜNİVERSİTESİ': 'Kilis',
-  'KOCAELİ SAĞLIK VE TEKNOLOJİ ÜNİVERSİTESİ': 'Kocaeli',
-  'KOCAELİ ÜNİVERSİTESİ': 'Kocaeli',
-  'KOÇ ÜNİVERSİTESİ': 'İstanbul',
-  'KONYA GIDA VE TARIM ÜNİVERSİTESİ': 'Konya',
-  'KONYA TEKNİK ÜNİVERSİTESİ': 'Konya',
-  'KTO KARATAY ÜNİVERSİTESİ': 'Konya',
-  'KÜTAHYA DUMLUPINAR ÜNİVERSİTESİ': 'Kütahya',
-  'KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ': 'Kütahya',
-  'LOKMAN HEKİM ÜNİVERSİTESİ': 'Ankara',
-  'MALATYA TURGUT ÖZAL ÜNİVERSİTESİ': 'Malatya',
-  'MALTEPE ÜNİVERSİTESİ': 'İstanbul',
-  'MANİSA CELÂL BAYAR ÜNİVERSİTESİ': 'Manisa',
-  'MARDİN ARTUKLU ÜNİVERSİTESİ': 'Mardin',
-  'MARMARA ÜNİVERSİTESİ': 'İstanbul',
-  'MEF ÜNİVERSİTESİ': 'İstanbul',
-  'MERSİN ÜNİVERSİTESİ': 'Mersin',
-  'MİMAR SİNAN GÜZEL SANATLAR ÜNİVERSİTESİ': 'İstanbul',
-  'MUDANYA ÜNİVERSİTESİ': 'Bursa',
-  'MUĞLA SITKI KOÇMAN ÜNİVERSİTESİ': 'Muğla',
-  'MUNZUR ÜNİVERSİTESİ': 'Tunceli',
-  'MUŞ ALPARSLAN ÜNİVERSİTESİ': 'Muş',
-  'NECMETTİN ERBAKAN ÜNİVERSİTESİ': 'Konya',
-  'NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ': 'Nevşehir',
-  'NİĞDE ÖMER HALİSDEMİR ÜNİVERSİTESİ': 'Niğde',
-  'NUH NACİ YAZGAN ÜNİVERSİTESİ': 'Kayseri',
-  'ONDOKUZ MAYIS ÜNİVERSİTESİ': 'Samsun',
-  'ORDU ÜNİVERSİTESİ': 'Ordu',
-  'ORTA DOĞU TEKNİK ÜNİVERSİTESİ': 'Ankara',
-  'OSMANİYE KORKUT ATA ÜNİVERSİTESİ': 'Osmaniye',
-  'OSTİM TEKNİK ÜNİVERSİTESİ': 'Ankara',
-  'ÖZYEĞİN ÜNİVERSİTESİ': 'İstanbul',
-  'PAMUKKALE ÜNİVERSİTESİ': 'Denizli',
-  'PİRİ REİS ÜNİVERSİTESİ': 'İstanbul',
-  'RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ': 'Rize',
-  'SABANCI ÜNİVERSİTESİ': 'İstanbul',
-  'SAĞLIK BİLİMLERİ ÜNİVERSİTESİ': 'İstanbul',
-  'SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ': 'Sakarya',
-  'SAKARYA ÜNİVERSİTESİ': 'Sakarya',
-  'SAMSUN ÜNİVERSİTESİ': 'Samsun',
-  'SANKO ÜNİVERSİTESİ': 'Gaziantep',
-  'SELÇUK ÜNİVERSİTESİ': 'Konya',
-  'SİİRT ÜNİVERSİTESİ': 'Siirt',
-  'SİNOP ÜNİVERSİTESİ': 'Sinop',
-  'SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ': 'Sivas',
-  'SİVAS CUMHURİYET ÜNİVERSİTESİ': 'Sivas',
-  'SÜLEYMAN DEMİREL ÜNİVERSİTESİ': 'Isparta',
-  'ŞIRNAK ÜNİVERSİTESİ': 'Şırnak',
-  'TARSUS ÜNİVERSİTESİ': 'Mersin',
-  'TED ÜNİVERSİTESİ': 'Ankara',
-  // Additional universities to improve coverage
-  'ALTINBAŞ ÜNİVERSİTESİ': 'İstanbul',
-  'ALANYA ÜNİVERSİTESİ': 'Antalya',
-  'ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ': 'Ankara',
-  'ANTALYA BELEK ÜNİVERSİTESİ': 'Antalya',
-  'YAŞAR ÜNİVERSİTESİ': 'İzmir',
-  'UFUK ÜNİVERSİTESİ': 'Ankara',
-  'TÜRK-ALMAN ÜNİVERSİTESİ': 'İstanbul',
-  'TON ÜNİVERSİTESİ': 'Bartın',
-  'TRAKYA ÜNİVERSİTESİ': 'Edirne',
-  'UŞAK ÜNİVERSİTESİ': 'Uşak',
-  'VAN YÜZÜNCÜ YIL ÜNİVERSİTESİ': 'Van',
-  'YALOVA ÜNİVERSİTESİ': 'Yalova',
-  'YILDIZ TEKNİK ÜNİVERSİTESİ': 'İstanbul',
-  'ZONGULDAK BÜLENT ECEVİT ÜNİVERSİTESİ': 'Zonguldak'
-};
-
-// Helper function to get city from mapping or extract from address
-const getCityForUniversity = (name: string, info: UniversityInfo): string => {
-  // First try the mapping
-  const normalizedName = normalizeUniversityName(name);
-  const mappedCity = universityCityMap[normalizedName];
-  
-  if (mappedCity) {
-    return mappedCity;
-  }
-  
-  // Extract from campus address since addresses do contain city names
-  if (info.kampusler && info.kampusler.length > 0) {
-    const address = info.kampusler[0].adres;
-    
-    // Split by comma and look for city names
-    const parts = address.split(',').map(part => part.trim());
-    
-    // Common Turkish city names to look for
-    const turkishCities = [
-      'İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya', 'Adana', 'Konya', 'Gaziantep', 
-      'Kayseri', 'Mersin', 'Eskişehir', 'Samsun', 'Denizli', 'Malatya', 'Trabzon', 
-      'Erzurum', 'Van', 'Kocaeli', 'Sakarya', 'Diyarbakır', 'Afyonkarahisar', 
-      'Elazığ', 'Balıkesir', 'Isparta', 'Manisa', 'Tokat', 'Kütahya', 'Çorum',
-      'Adıyaman', 'Ağrı', 'Aksaray', 'Amasya', 'Ardahan', 'Artvin', 'Aydın',
-      'Bartın', 'Batman', 'Bayburt', 'Bilecik', 'Bingöl', 'Bitlis', 'Bolu',
-      'Burdur', 'Çanakkale', 'Çankırı', 'Düzce', 'Giresun', 'Gümüşhane',
-      'Hakkari', 'Hatay', 'Iğdır', 'Kahramanmaraş', 'Karabük', 'Karaman',
-      'Kastamonu', 'Kırıkkale', 'Kırklareli', 'Kırşehir', 'Kilis', 'Mardin',
-      'Muğla', 'Nevşehir', 'Niğde', 'Ordu', 'Osmaniye', 'Rize', 'Siirt',
-      'Sinop', 'Sivas', 'Şanlıurfa', 'Şırnak', 'Tunceli', 'Uşak', 'Yalova',
-      'Zonguldak', 'Edirne', 'Kars', 'Tekirdağ'
-    ];
-    
-    // Look for Turkish city names in the address parts
-    for (const part of parts) {
-      const cleanPart = part.replace(/\d+/g, '').trim();
-      
-      // Check if this part matches a known Turkish city
-      for (const city of turkishCities) {
-        if (cleanPart.toUpperCase() === city.toUpperCase() || 
-            cleanPart.toUpperCase().includes(city.toUpperCase())) {
-          return city;
-        }
-      }
-    }
-    
-    // If no known city found, try the last meaningful part before "Turkey"
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const part = parts[i];
-      if (part.toUpperCase() === 'TURKEY') continue;
-      if (/^\d+$/.test(part)) continue; // Skip postal codes
-      
-      const cleanPart = part.replace(/\d+/g, '').trim();
-      if (cleanPart.length > 2) {
-        return cleanPart;
-      }
-    }
-  }
-  
-  return 'Bilinmiyor';
-};
-
-// Function to determine university type (Devlet/Özel)
-const determineUniversityType = (name: string): string => {
-  // Common patterns for private universities
-  const privatePatterns = [
-    'VAKIF', 'VAKFI', 'ÖZEL', 'FOUNDATION', 'MEDİPOL', 'AYDINLAR', 
-    'BİLİM', 'SANAT', 'TECHNOLOGY', 'INTERNATIONAL', 'COLLEGE'
-  ];
-  
-  const normalizedName = name.toUpperCase();
-  
-  // Check if it's likely a private university
-  for (const pattern of privatePatterns) {
-    if (normalizedName.includes(pattern)) {
-      return 'Özel';
-    }
-  }
-  
-  // Special cases for known private universities
-  const knownPrivate = [
-    'ABDULLAH GÜL', 'ACIBADEM', 'ALTINBAŞ', 'ANKARA BİLİM', 'ANKARA MEDİPOL',
-    'ANTALYA BİLİM', 'BAHÇEŞEHIR', 'BAŞKENT', 'BEYKOZ', 'BEZM-İ ÂLEM',
-    'BİRUNİ', 'ÇAĞ', 'ÇANKAYA', 'DEMİROĞLU BİLİM', 'DOĞUŞ', 'FATİH SULTAN MEHMET',
-    'FENERBAHÇE', 'HALİÇ', 'HASAN KALYONCU', 'İBN HALDUN', 'BİLKENT',
-    'IŞIK', 'İSTANBUL 29 MAYIS', 'İSTANBUL AREL', 'İSTANBUL ATLAS',
-    'İSTANBUL AYDIN', 'İSTANBUL BEYKENT', 'İSTANBUL BİLGİ', 'İSTANBUL ESENYURT',
-    'İSTANBUL GALATA', 'İSTANBUL GEDİK', 'İSTANBUL GELİŞİM', 'İSTANBUL KENT',
-    'İSTANBUL KÜLTÜR', 'İSTANBUL MEDİPOL', 'İSTANBUL NİŞANTAŞI', 'İSTANBUL OKAN',
-    'İSTANBUL RUMELİ', 'İSTANBUL SABAHATTİN ZAİM', 'İSTANBUL SAĞLIK VE TEKNOLOJİ',
-    'İSTANBUL TİCARET', 'İSTANBUL TOPKAPI', 'İSTANBUL YENİ YÜZYIL', 'İSTİNYE',
-    'İZMİR EKONOMİ', 'İZMİR TINAZTEPE', 'KADİR HAS', 'KAPADOKYA', 'KAYSERİ',
-    'KOCAELI SAĞLIK VE TEKNOLOJİ', 'KOÇ', 'KTO KARATAY', 'LOKMAN HEKİM',
-    'MALTEPE', 'MEF', 'MUDANYA', 'NUH NACİ YAZGAN', 'OSTİM TEKNİK',
-    'ÖZYEĞİN', 'PİRİ REİS', 'SABANCI', 'SANKO', 'TED', 'UFUK', 'YAŞAR'
-  ];
-  
-  for (const privateName of knownPrivate) {
-    if (normalizedName.includes(privateName)) {
-      return 'Özel';
-    }
-  }
-  
-  return 'Devlet';
+const TYPE_LABELS: Record<string, string> = {
+  Devlet: '🏛️ Devlet',
+  Vakıf: '🏢 Vakıf',
+  KKTC: '🏝️ KKTC',
+  Yurtdışı: '🌍 Yurt dışı',
 };
 
 // Component to render markdown-style text with bold formatting
@@ -377,10 +45,17 @@ const MarkdownText = ({ text, className }: { text: string; className?: string })
   );
 };
 
+// "X, Ankara ilinde yer alan bir devlet üniversitesidir."
+const introduction = ({ name, city, type }: University): string => {
+  if (type === 'KKTC') return `${name}, Kuzey Kıbrıs Türk Cumhuriyeti'nde yer alan bir üniversitedir.`;
+  if (type === 'Yurtdışı') return `${name}, yurt dışında yer alan bir üniversitedir.`;
+  const kind = name.includes('MESLEK YÜKSEKOKULU') ? 'meslek yüksekokuludur' : 'üniversitesidir';
+  return `${name}, ${city} ilinde yer alan bir ${type.toLocaleLowerCase('tr-TR')} ${kind}.`;
+};
+
 // Function to generate AI response using rich university data
 const getUniversityResponse = (university: University): string => {
-  const typeText = university.type === 'Devlet' ? 'devlet' : 'vakıf';
-  let response = `${university.name}, ${university.city} ilinde yer alan ${typeText} bir üniversitedir.\n\n`;
+  let response = `${introduction(university)}\n\n`;
 
   // Add campus information
   if (university.info?.kampusler && university.info.kampusler.length > 0) {
@@ -422,7 +97,7 @@ const getUniversityResponse = (university: University): string => {
       response += `**📋 KYK Yurtları (${kykDorms.length} adet):**\n\n`;
       kykDorms.forEach((dorm, index) => {
         response += `${index + 1}. **${dorm.yurt_adi}** (${dorm.yurt_cinsiyeti})\n`;
-        response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
+        if (dorm.yurt_adresi) response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
         if (dorm.yurt_ozellikleri.length > 0) {
           response += `   ✨ **Özellikler:** ${dorm.yurt_ozellikleri.join(', ')}\n`;
         }
@@ -436,7 +111,7 @@ const getUniversityResponse = (university: University): string => {
       response += `**🏢 Üniversite Yurtları (${uniDorms.length} adet):**\n\n`;
       uniDorms.forEach((dorm, index) => {
         response += `${index + 1}. **${dorm.yurt_adi}** (${dorm.yurt_cinsiyeti})\n`;
-        response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
+        if (dorm.yurt_adresi) response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
         if (dorm.yurt_ozellikleri.length > 0) {
           response += `   ✨ **Özellikler:** ${dorm.yurt_ozellikleri.join(', ')}\n`;
         }
@@ -450,7 +125,7 @@ const getUniversityResponse = (university: University): string => {
       response += `**🏨 Özel Yurtlar (${privateDorms.length} adet):**\n\n`;
       privateDorms.forEach((dorm, index) => {
         response += `${index + 1}. **${dorm.yurt_adi}** (${dorm.yurt_cinsiyeti})\n`;
-        response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
+        if (dorm.yurt_adresi) response += `   📍 **Adres:** ${dorm.yurt_adresi}\n`;
         if (dorm.yurt_ozellikleri.length > 0) {
           response += `   ✨ **Özellikler:** ${dorm.yurt_ozellikleri.join(', ')}\n`;
         }
@@ -462,7 +137,7 @@ const getUniversityResponse = (university: University): string => {
   }
 
   // Add closing recommendation
-  response += `**🎓 Sonuç:**\nBu üniversite, ${typeText} üniversite statüsüyle kaliteli eğitim imkanları sunmaktadır. Detaylı bilgi için üniversitenin resmi web sitesini ziyaret edebilirsiniz.`;
+  response += `**🎓 Sonuç:**\nDetaylı bilgi için üniversitenin resmi web sitesini ziyaret edebilirsiniz.`;
 
   return response;
 };
@@ -475,67 +150,14 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
   const [showDetailView, setShowDetailView] = useState(false);
   const [dataLoading, setDataLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
-  const [hasAtlasData, setHasAtlasData] = useState<boolean>(false);
-  const [checkingAtlasData, setCheckingAtlasData] = useState<boolean>(false);
 
-  // Load data from JSON files
   useEffect(() => {
     const loadUniversityData = async () => {
       try {
         setDataLoading(true);
         setDataError(null);
 
-        // Load university info and dorm data
-        const [uniResponse, dormResponse, typesResponse] = await Promise.all([
-          fetch('/data/uni_bilgi.json'),
-          fetch('/data/yurt_bilgileri.json'),
-          fetch('/data/university-types.json')
-        ]);
-
-        if (!uniResponse.ok || !dormResponse.ok || !typesResponse.ok) {
-          throw new Error('Failed to load university data');
-        }
-
-        const uniData: Record<string, UniversityInfo> = await uniResponse.json();
-        const dormData: UniversityDorms[] = await dormResponse.json();
-        const types: Record<string, string> = await typesResponse.json();
-
-        // Create a map of normalized university names to dorm data for quick lookup
-        const dormMap = new Map<string, DormInfo[]>();
-        dormData.forEach(dormEntry => {
-          const normalizedName = normalizeUniversityName(dormEntry.universite_adi);
-          dormMap.set(normalizedName, dormEntry.yurtlar);
-        });
-
-        // Initialize atlas data manager
-        await atlasDataManager.initialize();
-
-        // Convert the university data to our University interface
-        const universityList: University[] = await Promise.all(
-          Object.entries(uniData).map(async ([name, info], index) => {
-            const normalizedName = normalizeUniversityName(name);
-            const dorms = dormMap.get(normalizedName) || [];
-            const city = getCityForUniversity(name, info);
-            
-            const type = types[name] ?? determineUniversityType(name);
-            const hasAtlasData = await atlasDataManager.hasUniversityData(name); // reads only the small index
-
-            return {
-              id: (index + 1).toString(),
-              name: name,
-              city: city,
-              type: type,
-              info: info,
-              dorms: dorms,
-              hasAtlasData: hasAtlasData
-            };
-          })
-        );
-
-        // Sort universities alphabetically by name using Turkish locale
-        universityList.sort((a, b) => a.name.localeCompare(b.name, 'tr-TR'));
-
-        setUniversities(universityList);
+        setUniversities(await loadUniversities());
       } catch (error) {
         console.error('Error loading university data:', error);
         setDataError('Üniversite verileri yüklenirken bir hata oluştu.');
@@ -556,22 +178,10 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
            normalizedCityName.includes(normalizedSearchTerm);
   });
 
-  const handleUniversitySelect = async (university: University) => {
+  const handleUniversitySelect = (university: University) => {
     setIsLoading(true);
-    setCheckingAtlasData(true);
     setSelectedUniversity(university);
     setShowDetailView(true);
-    
-    // Check if atlas data is available for this university
-    try {
-      const hasData = await atlasDataManager.hasUniversityData(university.name);
-      setHasAtlasData(hasData);
-    } catch (error) {
-      console.error('Error checking atlas data:', error);
-      setHasAtlasData(false);
-    } finally {
-      setCheckingAtlasData(false);
-    }
     
     // Simulate API call delay
     setTimeout(() => {
@@ -583,8 +193,6 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
     setShowDetailView(false);
     setSelectedUniversity(null);
     setSearchTerm('');
-    setHasAtlasData(false);
-    setCheckingAtlasData(false);
   };
 
   const themeStyles = {
@@ -794,7 +402,7 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
                   <div className="space-y-3">
                     {filteredUniversities.map((university, index) => (
                       <div
-                        key={university.id}
+                        key={university.name}
                         onClick={() => handleUniversitySelect(university)}
                         className={`group p-6 rounded-2xl cursor-pointer border backdrop-blur-sm ${themeStyles.universityItem} relative overflow-hidden`}
                         style={{
@@ -841,15 +449,8 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
                                       ? isDarkTheme ? 'bg-gradient-to-r from-blue-600/40 to-indigo-600/40 text-blue-200 border border-blue-400/60' : 'bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 border border-blue-300'
                                       : isDarkTheme ? 'bg-gradient-to-r from-emerald-600/40 to-green-600/40 text-emerald-200 border border-emerald-400/60' : 'bg-gradient-to-r from-emerald-100 to-green-100 text-emerald-700 border border-emerald-300'
                                   } group-hover:scale-105`}>
-                                    {university.type === 'Devlet' ? '🏛️ Devlet' : '🏢 Vakıf'}
+                                    {TYPE_LABELS[university.type]}
                                   </span>
-                                  {university.hasAtlasData && (
-                                    <span className={`text-xs px-3 py-1.5 rounded-full font-bold transition-all duration-300 shadow-md ${
-                                      isDarkTheme ? 'bg-gradient-to-r from-purple-600/40 to-indigo-600/40 text-purple-200 border border-purple-400/60' : 'bg-gradient-to-r from-purple-100 to-indigo-100 text-purple-700 border border-purple-300'
-                                    } group-hover:scale-105 animate-pulse`}>
-                                      ✨ Atlas Verisi
-                                    </span>
-                                  )}
                                 </div>
                               </div>
                             </div>
@@ -898,7 +499,7 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
                           ? isDarkTheme ? 'bg-blue-600/40 text-blue-200 border border-blue-500/50' : 'bg-blue-100 text-blue-700 border border-blue-200'
                           : isDarkTheme ? 'bg-emerald-600/40 text-emerald-200 border border-emerald-500/50' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                       }`}>
-                        {selectedUniversity?.type === 'Devlet' ? '🏛️ Devlet Üniversitesi' : '🏢 Vakıf Üniversite'}
+                        {selectedUniversity && TYPE_LABELS[selectedUniversity.type]}
                       </span>
                     </div>
                   </div>
@@ -973,35 +574,7 @@ export default function UniversitySidebar({ isOpen, onClose, isDarkTheme }: Univ
 
               {/* Atlas Department Data Section */}
               {selectedUniversity && (
-                <div className="relative">
-                  {checkingAtlasData ? (
-                    <div className={`rounded-2xl border ${themeStyles.aiResponse} p-6 backdrop-blur-sm`}>
-                      <div className="flex items-center justify-center space-x-3 py-8">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-purple-500"></div>
-                        <span className={themeStyles.subText}>Atlas verileri kontrol ediliyor...</span>
-                      </div>
-                    </div>
-                  ) : hasAtlasData ? (
-                    <DepartmentViewer 
-                      universityName={selectedUniversity.name}
-                      isDarkTheme={isDarkTheme}
-                    />
-                  ) : (
-                    <div className={`rounded-2xl border ${themeStyles.aiResponse} p-6 backdrop-blur-sm`}>
-                      <div className="text-center py-8">
-                        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gray-500/20 border border-gray-500/30 flex items-center justify-center">
-                          <svg className="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                          </svg>
-                        </div>
-                        <h3 className={`text-lg font-bold ${themeStyles.text} mb-2`}>Atlas Verisi Bulunamadı</h3>
-                        <p className={`text-sm ${themeStyles.subText}`}>
-                          Bu üniversite için Atlas Yükseköğretim verileri henüz mevcut değil.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <DepartmentViewer universityName={selectedUniversity.name} isDarkTheme={isDarkTheme} />
               )}
             </div>
           )}
